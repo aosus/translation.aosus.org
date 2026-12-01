@@ -9,17 +9,21 @@ site_description = "صفحة مخصصة لجهود البرمجة في مجتم�
 
 nav = [
   { "الرئيسية" = "index.md" },
+  
   { "البوابة العامة للتوطين" = [
   "localization/index.md",
   "localization/i18n.md",
   "localization/l10n.md",
-  
   ] },
+  
   { "بوابة المشاريع" = [
   "projects/index.md",
   "projects/gnome/index.md",
   "projects/gnome/guidelines.md",
   ] },
+  
+  { "المعجم" = "https://www.noureddin.dev/ysmu/" },
+
 ]
 
 # extra_css = ["stylesheets/extra.css"]
