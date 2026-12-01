@@ -1,0 +1,156 @@
+[project]
+site_name = "ترجمة أسس"
+site_url = "https://translation.aosus.org"
+repo_name = "aosus/translation.aosus.org"
+repo_url = "https://github.com/aosus/translation.aosus.org"
+edit_uri = "edit/main/docs/"
+site_description = "صفحة مخصصة لجهود البرمجة في مجتمع أسس."
+
+
+nav = [
+  { "الرئيسية" = "index.md" },
+  { "البوابة العامة للتوطين" = [
+  "localization/index.md",
+  "localization/i18n.md",
+  "localization/l10n.md",
+  
+  ] },
+  { "بوابة المشاريع" = [
+  "projects/index.md",
+  "projects/gnome/index.md",
+  "projects/gnome/guidelines.md",
+  ] },
+]
+
+# extra_css = ["stylesheets/extra.css"]
+# extra_javascript = ["javascripts/extra.js"]
+
+[project.theme]
+# variant = "classic"
+# custom_dir = "overrides"
+# favicon = "images/favicon.png"
+language = "ar"
+features = [
+  "announce.dismiss",
+  "content.action.edit",
+  # "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  # "header.autohide",
+  # "navigation.expand",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  # "navigation.instant.progress",
+  "navigation.path",
+  # "navigation.prune",
+  "navigation.sections",
+  # "navigation.tabs",
+  # "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  # "toc.follow",
+  # "toc.integrate",
+]
+
+# logo = "assets/logo.png"
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[project.plugins.glightbox]
+[project.plugins.tags]
+[project.plugins.git-revision-date-localized]
+type = "timeago"
+[project.plugins.minify]
+minify_html = true
+
+[project.theme.font]
+text = "IBM Plex Sans Arabic"
+code = "Cascadia Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "بدِّل إلى الوضع النهاري"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "بدِّل إلى الوضع الليلي"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "بدِّل إلى تفضيل النظام"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/aosus"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/x-twitter"
+link = "https://twitter.com/aosusdotorg"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/mastodon"
+link = "https://mastodon.online/@aosus"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/bluesky"
+link = "https://bsky.app/profile/aosus.org"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/telegram"
+link = "https://t.me/aosus"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/matrix"
+link = "https://matrix.to/#/#aosus:aosus.org"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/discord"
+link = "https://discord.com/invite/YJUzEhU955"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/company/aosus/"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+# pymdownx.snippets.base_path = "includes"
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
