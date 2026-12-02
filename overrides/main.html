@@ -1,0 +1,22 @@
+{#- شريط التبويبات: «الرئيسية» (الموقع كله عدا المعجم) ثم «المعجم». التنقّل الجانبي المعتاد يبقى كما هو. -#}
+{% extends "base.html" %}
+{#- تطبيق خيار «تثبيت شريط التنقل» قبل أول رسم، فلا يومض الشريط مثبَّتًا لمن ألغى التثبيت -#}
+{% block extrahead %}
+{{ super() }}
+<script>try{if(localStorage.getItem('gl-pin')==='off')document.documentElement.setAttribute('data-gl-pin','off')}catch(e){}</script>
+{% endblock %}
+{% block tabs %}
+{% set in_glossary = page and page.url and page.url[:9] == 'glossary/' %}
+<nav class="md-tabs" aria-label="أقسام الموقع" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      <li class="md-tabs__item{% if not in_glossary %} md-tabs__item--active{% endif %}">
+        <a href="{{ (nav.homepage.url if nav and nav.homepage else '') | url }}" class="md-tabs__link"{% if not in_glossary %} aria-current="page"{% endif %}>الرئيسية</a>
+      </li>
+      <li class="md-tabs__item{% if in_glossary %} md-tabs__item--active{% endif %}">
+        <a href="{{ 'glossary/' | url }}" class="md-tabs__link"{% if in_glossary %} aria-current="page"{% endif %}>المعجم</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+{% endblock %}

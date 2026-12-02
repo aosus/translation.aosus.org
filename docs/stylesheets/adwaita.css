@@ -1,0 +1,111 @@
+/*
+ * ألوان libadwaita مأخوذة من لقطات Adwaita Demo (عيّنات بكسلات فعلية)، بأسماء متغيراتها الأصلية.
+ * عيّنات الوضع الفاتح: النافذة #fafafb، الشريط الجانبي #ebebed، البطاقة #ffffff، الزر العادي #e6e6e7،
+ *   الفاصل #eeeeee، المجرى المطفأ للمفتاح #e1e1e1، المقبض #ffffff، المقطع النشط #ffffff، التمييز #3584e4.
+ * عيّنات الوضع الداكن: النافذة #222226، الشريط الجانبي #2e2e32، الحوار #222226، البطاقة #333337،
+ *   الزر العادي #38383b، الفاصل #212125، المجرى المطفأ #515155، المقبض #d2d2d3، المقطع النشط #606062.
+ * https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1-latest/css-variables.html
+ * ثم تُربط بمتغيرات القالب (--md-*) دون اشتقاق ألوان جديدة.
+ */
+
+html body[data-md-color-scheme="default"] {
+  color-scheme: light;
+  --accent-bg-color: #3584e4; --accent-fg-color: #ffffff; --accent-color: #0461be;
+  --destructive-bg-color: #e01b24; --destructive-fg-color: #ffffff; --destructive-color: #c30000;
+  --success-bg-color: #2ec27e; --success-fg-color: #ffffff; --success-color: #007c3d;
+  --warning-bg-color: #e5a50a; --warning-fg-color: rgb(0 0 0 / 80%); --warning-color: #905400;
+  --error-bg-color: #e01b24; --error-fg-color: #ffffff; --error-color: #c30000;
+  --window-bg-color: #fafafb; --window-fg-color: rgb(0 0 6 / 80%);
+  --view-bg-color: #ffffff; --view-fg-color: rgb(0 0 6 / 80%);
+  --headerbar-bg-color: #ffffff; --headerbar-fg-color: rgb(0 0 6 / 80%);
+  --headerbar-border-color: rgb(0 0 6 / 80%); --headerbar-backdrop-color: #fafafb;
+  --headerbar-shade-color: rgb(0 0 6 / 12%); --headerbar-darker-shade-color: rgb(0 0 6 / 12%);
+  --sidebar-bg-color: #ebebed; --sidebar-fg-color: rgb(0 0 6 / 80%); --sidebar-backdrop-color: #f2f2f4;
+  --sidebar-border-color: rgb(0 0 6 / 7%); --sidebar-shade-color: rgb(0 0 6 / 7%);
+  --secondary-sidebar-bg-color: #f3f3f5; --secondary-sidebar-fg-color: rgb(0 0 6 / 80%);
+  --card-bg-color: #ffffff; --card-fg-color: rgb(0 0 6 / 80%); --card-shade-color: rgb(0 0 6 / 7%);
+  --dialog-bg-color: #fafafb; --dialog-fg-color: rgb(0 0 6 / 80%);
+  --popover-bg-color: #ffffff; --popover-fg-color: rgb(0 0 6 / 80%); --popover-shade-color: rgb(0 0 6 / 7%);
+  --shade-color: rgb(0 0 6 / 7%);
+  /* ودجات (مقيسة): زر/حقل #e6e6e7، مقطع نشط أبيض، مجرى مفتاح #e1e1e1 على الأبيض، مقبض أبيض */
+  --gl-fill: rgb(0 0 6 / 8%); --gl-fill-hover: rgb(0 0 6 / 12%);
+  --gl-toggle-active: #ffffff; --gl-switch-track: rgb(0 0 6 / 12%); --gl-switch-knob: #ffffff;
+  --gl-card-shadow: 0 0 0 1px rgb(0 0 6 / 3%), 0 1px 3px 1px rgb(0 0 6 / 7%), 0 2px 6px 2px rgb(0 0 6 / 3%);
+}
+html body[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+  --accent-bg-color: #3584e4; --accent-fg-color: #ffffff; --accent-color: #81d0ff;
+  --destructive-bg-color: #c01c28; --destructive-fg-color: #ffffff; --destructive-color: #ff938c;
+  --success-bg-color: #26a269; --success-fg-color: #ffffff; --success-color: #78e9ab;
+  --warning-bg-color: #cd9309; --warning-fg-color: rgb(0 0 0 / 80%); --warning-color: #ffc252;
+  --error-bg-color: #c01c28; --error-fg-color: #ffffff; --error-color: #ff938c;
+  --window-bg-color: #222226; --window-fg-color: #ffffff;
+  --view-bg-color: #1d1d20; --view-fg-color: #ffffff;
+  --headerbar-bg-color: #2e2e32; --headerbar-fg-color: #ffffff;
+  --headerbar-border-color: #ffffff; --headerbar-backdrop-color: #222226;
+  --headerbar-shade-color: rgb(0 0 6 / 36%); --headerbar-darker-shade-color: rgb(0 0 6 / 90%);
+  --sidebar-bg-color: #2e2e32; --sidebar-fg-color: #ffffff; --sidebar-backdrop-color: #28282c;
+  --sidebar-border-color: rgb(0 0 6 / 36%); --sidebar-shade-color: rgb(0 0 6 / 25%);
+  --secondary-sidebar-bg-color: #28282c; --secondary-sidebar-fg-color: #ffffff;
+  --card-bg-color: rgb(255 255 255 / 8%); --card-fg-color: #ffffff; --card-shade-color: rgb(0 0 6 / 36%);
+  --dialog-bg-color: #222226; --dialog-fg-color: #ffffff;
+  --popover-bg-color: #36363a; --popover-fg-color: #ffffff; --popover-shade-color: rgb(0 0 6 / 25%);
+  --shade-color: rgb(0 0 6 / 25%);
+  /* ودجات (مقيسة): زر/حقل #38383b، مقطع نشط #606062، مجرى مفتاح #515155 على البطاقة، مقبض #d2d2d3 */
+  --gl-fill: rgb(255 255 255 / 10%); --gl-fill-hover: rgb(255 255 255 / 15%);
+  --gl-toggle-active: rgb(255 255 255 / 20%); --gl-switch-track: rgb(255 255 255 / 15%); --gl-switch-knob: #d2d2d3;
+  --gl-card-shadow: 0 0 0 1px rgb(0 0 6 / 10%), 0 1px 3px 1px rgb(0 0 6 / 15%);
+}
+
+html body:is([data-md-color-scheme="default"], [data-md-color-scheme="slate"]):is([data-md-color-scheme], [data-md-color-primary], [data-md-color-accent]) {
+  /* المتغيرات المساعدة في libadwaita */
+  --border-opacity: 15%;
+  --dim-opacity: 55%;
+  --disabled-opacity: 50%;
+  --border-color: color-mix(in srgb, currentColor var(--border-opacity), transparent);
+  --window-radius: 15px;
+  /* زوايا libadwaita: البطاقات 12px، الأزرار والحقول 9px */
+  --gl-radius-card: 12px;
+  --gl-radius-widget: 9px;
+  --gl-radius-pill: 9999px;
+
+  --md-default-bg-color: var(--window-bg-color);
+  --md-default-bg-color--light: var(--headerbar-bg-color);
+  --md-default-bg-color--lighter: var(--popover-bg-color);
+  --md-default-fg-color: var(--window-fg-color);
+  --md-default-fg-color--light: color-mix(in srgb, var(--window-fg-color) var(--dim-opacity), transparent);
+  --md-default-fg-color--lighter: var(--card-shade-color);
+  --md-default-fg-color--lightest: var(--shade-color);
+
+  --md-typeset-color: var(--window-fg-color);
+  --md-typeset-a-color: var(--accent-color);
+  --md-accent-fg-color: var(--accent-color);
+  --md-accent-fg-color--transparent: var(--shade-color);
+
+  --md-primary-fg-color: var(--accent-bg-color);
+  --md-primary-fg-color--light: var(--accent-bg-color);
+  --md-primary-fg-color--dark: var(--accent-bg-color);
+  --md-primary-bg-color: var(--accent-fg-color);
+  --md-primary-bg-color--light: var(--accent-fg-color);
+  --md-accent-bg-color: var(--accent-fg-color);
+
+  --md-code-bg-color: var(--shade-color);
+  --md-code-fg-color: var(--view-fg-color);
+
+  --md-footer-bg-color: var(--sidebar-bg-color);
+  --md-footer-bg-color--dark: var(--sidebar-bg-color);
+  --md-footer-fg-color: var(--sidebar-fg-color);
+  --md-footer-fg-color--light: var(--sidebar-fg-color);
+  --md-footer-fg-color--lighter: var(--sidebar-fg-color);
+}
+
+.md-header, .md-tabs { box-shadow: 0 1px 0 var(--headerbar-shade-color); }
+.md-typeset a:hover { text-decoration: underline; }
+
+/* الترويسة والتبويبات بألوان headerbar */
+.md-header { background-color: var(--headerbar-bg-color); color: var(--headerbar-fg-color); }
+.md-tabs { color: var(--headerbar-fg-color); }
+/* حالات التحويم التي تقلب ألوان التمييز */
+.md-typeset .md-tag[href]:hover, .md-typeset .md-tag[href]:focus, .md-top:hover, .md-top:focus,
+.md-sidebar--secondary .md-sidebar-button:hover { background-color: var(--accent-bg-color); color: var(--accent-fg-color); }
+.md-footer-meta { background-color: var(--sidebar-bg-color); }
