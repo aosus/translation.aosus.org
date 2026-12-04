@@ -38,6 +38,12 @@ jobs:
           key: pip-${{ runner.os }}-zensical-0.1.4
           restore-keys: pip-${{ runner.os }}-
 
+      - name: Check and build glossary
+        run: |
+          python scripts/build_glossary.py --check
+          python scripts/build_glossary.py
+          git diff --exit-code -- docs/glossary || (echo "::error::صفحات المعجم الناتجة قديمة؛ شغّل python scripts/build_glossary.py وأضف docs إلى الإيداع" && exit 1)
+
       - name: Install Zensical
         run: |
           python -m pip install --upgrade pip
