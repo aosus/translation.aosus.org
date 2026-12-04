@@ -109,7 +109,7 @@ repository
 
 ####
 committer
-commtted
+committed
 ```
 
 | الجزء | الوظيفة |
@@ -142,7 +142,7 @@ commtted
 [`stable`](https://github.com/aosus/translation.aosus.org/blob/main/glossary/agreed/stable):
 
 ```
-الصفة: مستقِّر.
+الصفة: مُسْتَقِرّ.
 الاسم: إصدارة مستقرة، نسخة مستقرة، إصدار مستقر.
 ```
 
