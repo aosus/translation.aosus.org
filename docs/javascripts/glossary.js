@@ -141,6 +141,31 @@
     setTimeout(function () { if (keepScrollY === y) keepScrollY = null; }, 700);
   }
 
+  // الانتقال إلى مصطلح محدَّد بالرابط (#مصطلح) تُفسده أحيانًا حزمة القالب نفسها: فهي تستدعي scrollTo(0, 0)
+  // بعد أجزاء من الثانية من تحميل الصفحة (سباق بين السكربتين، يظهر في نحو ٤٠٪ من الفتحات الباردة).
+  // لذا نعيد الانتقال إلى المصطلح بضع مرات في أول ثانيتين، ونتوقف فور أن يحرّك المستخدم الصفحة بنفسه.
+  var userMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { userMoved = true; }, { passive: true, capture: true });
+  });
+  function holdTarget(id) {
+    userMoved = false;
+    var apply = function () {
+      if (userMoved) return;
+      var el = document.getElementById(id);
+      if (!el || !el.scrollIntoView) return;
+      var art = el.closest ? el.closest('article') : null;
+      if (art && art.classList.contains('hidden')) return;
+      var top = el.getBoundingClientRect().top;
+      var want = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      if (Math.abs(top - want) > 2) el.scrollIntoView();
+    };
+    apply();
+    if (window.requestAnimationFrame) requestAnimationFrame(apply);
+    [30, 60, 120, 250, 500, 900, 1500].forEach(function (ms) { setTimeout(apply, ms); });
+    window.addEventListener('load', function () { setTimeout(apply, 0); }, { once: true });
+  }
+
   function init() {
     var root = document.querySelector('.glossary[data-stage]');
     if (!root || root.dataset.glInit) return;
@@ -356,6 +381,13 @@
       try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
       var el = id ? document.getElementById(id) : null;
       var art = el && el.closest ? el.closest('.gl-terms article') : null;
+      // رابط (#مصطلح) إلى بطاقة تُخفيها تصفية البحث الحالية: نلغي البحث لتظهر البطاقة ثم ننتقل إليها،
+      // وإلا بقي الرابط بلا أثر ظاهر. (البحث وتحديد المصطلح بالرابط أمران منفصلان، كما عند تحميل الصفحة.)
+      if (art && art.classList.contains('hidden') && input.value) {
+        input.value = ''; uiState.q = '';
+        run(false);
+        if (typeof el.scrollIntoView === 'function') { el.scrollIntoView(); holdTarget(id); }
+      }
       if (art) art.classList.add('gl-target');
     }
     if (activeMark) window.removeEventListener('hashchange', activeMark);
@@ -403,8 +435,10 @@
     run();
     // الانتقال إلى المصطلح بعد إظهار الصفحة كاملة (قد تُخفى بطاقته بالتصفية)
     if (location.hash) {
-      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (t && typeof t.scrollIntoView === 'function') t.scrollIntoView();
+      var tid = '';
+      try { tid = decodeURIComponent(location.hash.slice(1)); } catch (e) { tid = location.hash.slice(1); }
+      var t = tid ? document.getElementById(tid) : null;
+      if (t && typeof t.scrollIntoView === 'function') { t.scrollIntoView(); holdTarget(tid); }
     }
     markTarget();
   }
