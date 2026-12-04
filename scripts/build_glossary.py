@@ -45,10 +45,11 @@ STAGES = [
 ]
 NOTES = ("notes", "notes.md", "notes/", "الموارد", "موارد وإرشادات",
          "مراجع ومعاجم وإرشادات ومعايير يعتمد عليها المعجم.")
+LMMA = "<a href=\"https://www.m-a-arabia.com/site/29268.html\">ل\u200dمّا</a>"
 ALERTS = {
-    "candidate": "هذه المصطلحات مرشحة للاتفاق لكن <a href=\"https://www.m-a-arabia.com/site/29268.html\">ل‍مّا</a> يُتفقْ&nbsp;عليها؛",
-    "experimental": "هذه المصطلحات تجريبية و<a href=\"https://www.m-a-arabia.com/site/29268.html\">ل‍مّا</a> يُجمِع عليها المجتمع؛",
-    "unstaged": "هذه المصطلحات مؤجلة و<a href=\"https://www.m-a-arabia.com/site/29268.html\">ل‍مّا</a> تُناقش في المجتمع؛",
+    "candidate": f"هذه المصطلحات مرشحة للاتفاق، فهي في مرحلة التصويت أو آخر مراحل النقاش، وغالبًا ما يُتفق عليها بعد أيام؛ لكنها {LMMA} يُتفق عليها بعد.",
+    "experimental": f"هذه المصطلحات تجريبية؛ لم يتفق عليها المجتمع بعد، وقد يكون نقاشها في بدايته أو رُشّحت ثم لم يُتفق عليها؛ فهي {LMMA} يُجمع عليها المجتمع.",
+    "unstaged": f"هذه المصطلحات مؤجلة؛ لن يبدأ النقاش فيها قريبًا، إذ أُبعدت قليلًا للتركيز على غيرها، وهي {LMMA} تُناقش في المجتمع.",
 }
 # (لم تعد التسميات المختصرة تُستعمل: في الهاتف يلتف شريط المراحل إلى سطرين بتسمياته الكاملة)
 SHORT = {"agreed": "المتفقة", "candidate": "المرشحة", "experimental": "التجريبية", "unstaged": "المؤجلة", "notes": "الموارد"}
@@ -246,10 +247,14 @@ def page(key, title, desc, counts, inner, with_search):
                      f'<span class="gl-stage-pill"><span class="gl-l">{NOTES[3]}</span></span></a>')
     stage_nav.append("</div>")
     stage_nav.append("</nav>")
+    main_title, main_desc = STAGES[0][5], STAGES[0][6]  # العنوان الرئيس موحَّد في كل الصفحات؛ والمرحلة يبيّنها شريط المراحل
+    page_title = NOTES[4] if key == "notes" else main_title
     return "\n".join([
-        "---", f"title: {title if key != 'agreed' else 'المعجم'}", f"description: {desc}",
+        "---", f"title: {page_title}", f"description: {NOTES[5] if key == 'notes' else main_desc}",
         "search:", "  exclude: true", "hide:", "  - toc", "---", "",
-        f"# {title}", "", desc, "", "\n".join(stage_nav), "", inner, "",
+        f"# {main_title}", "", main_desc, "",
+        *([f"## {NOTES[4]}", "", NOTES[5], ""] if key == "notes" else []),
+        "\n".join(stage_nav), "", inner, "",
         f'<p class="gl-credit">المحتوى من <a href="{UPSTREAM_SITE}">معجم يسمو</a> (<a href="{UPSTREAM_REPO}">المستودع</a>) '
         f'برخصة <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ar">CC0</a>. '
         f'نزّل <a href="ysmu.tsv" download>الجدول المختصر (TSV)</a> للتطبيقات والمعاجم.</p>', ""])
@@ -289,13 +294,21 @@ def main():
                 '<div class="gl-field"><input id="gl-q" type="search" dir="rtl" autocomplete="off" '
                 'placeholder="ابحث في المعجم بالعربية أو الإنجليزية" aria-label="ابحث في المعجم" aria-controls="gl-terms"></div>',
                 "</div>",
-                '<div class="gl-opts">',
-                '<label class="gl-opt"><input id="gl-body" class="gl-switch" type="checkbox" role="switch"> <span>البحث في الشروح</span></label>',
-                '<label class="gl-opt"><input id="gl-hamza" class="gl-switch" type="checkbox" role="switch" checked> <span>توحيد الهمزات في البحث</span></label>',
-                '<label class="gl-opt"><input id="gl-diacritics" class="gl-switch" type="checkbox" role="switch" checked> <span>تجاهل التشكيل في البحث</span></label>',
-                '<label class="gl-opt"><input id="gl-other-stage" class="gl-switch" type="checkbox" role="switch" checked> <span>عرض المصطلحات من مراحل أخرى</span></label>',
-                '<label class="gl-opt"><input id="gl-pin" class="gl-switch" type="checkbox" role="switch" checked> <span>تثبيت شريط التنقل</span></label>',
+                '<details class="gl-preferences" dir="rtl">',
+                '<summary class="gl-preferences-title" aria-label="إظهار أو إخفاء التفضيلات"><span>التفضيلات</span></summary>',
+                '<div class="gl-pref-section-label">المظهر</div>',
+                '<div class="gl-opts" dir="rtl">',
+                '<label class="gl-opt"><span>تثبيت شريط التنقل</span><input id="gl-pin" class="gl-switch" type="checkbox" role="switch" checked></label>',
                 "</div>",
+                '<div class="gl-pref-section-label">البحث</div>',
+                '<div class="gl-opts" dir="rtl">',
+                '<label class="gl-opt"><span>البحث في الشروح</span><input id="gl-body" class="gl-switch" type="checkbox" role="switch"></label>',
+                '<label class="gl-opt"><span>توحيد الهمزات في البحث</span><input id="gl-hamza" class="gl-switch" type="checkbox" role="switch" checked></label>',
+                '<label class="gl-opt"><span>تجاهل التشكيل في البحث</span><input id="gl-diacritics" class="gl-switch" type="checkbox" role="switch" checked></label>',
+                '<label class="gl-opt"><span>مطابقة حالة الأحرف (<bdi dir="ltr">Case sensitive</bdi>)</span><input id="gl-case-sensitive" class="gl-switch" type="checkbox" role="switch"></label>',
+                '<label class="gl-opt"><span>عرض المصطلحات من مراحل أخرى</span><input id="gl-other-stage" class="gl-switch" type="checkbox" role="switch" checked></label>',
+                "</div>",
+                "</details>",
                 '<p class="gl-status" aria-live="polite"></p>', '<div class="gl-other" hidden></div>',
                 f'<section class="gl-toc" aria-label="فهرس المصطلحات">{clean(toc)}</section>',
                 f'<div class="gl-terms" id="gl-terms">{clean(text).replace(chr(10) + chr(10), chr(10))}</div>',
