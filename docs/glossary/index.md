@@ -53,7 +53,7 @@ hide:
   <a href="#application_programming_interface" title="اسم: واجهة برمجية، واجهة برمجة التطبيقات." data-spell="">application programming interface (API)</a>
   <a href="#attach" title="الاسم: مُرْفَق (ج: مرفقات).  الفعل: أرْفَق يُرْفِق إرفاقًا فهو مُرْفِق، والأمر: أَرْفِق، والمفعول: أُرْفِق يُرْفَق فهو مُرْفَق." data-spell="">attach, attachment</a>
   <a href="#attribute" title="اسم: سِمَة (ج: سمات)." data-spell="">attribute</a>
-  <a href="#authenticate" title="الاسم: اسْتِيثَاق (ج: اسْتِيثَاقَات).  الفعل: استَوثَق يَستَوثِق استيثاقًا، والأمر: استَوثِق، والمفعول: اُستُوثِق يُستُوثَق فهو مُستَوثَق." data-spell="">authenticate, authentication</a>
+  <a href="#authenticate" title="الاسم: اسْتِيثَاق (ج: اسْتِيثَاقَات).  الفعل: استَوثَق يَستَوثِق استيثاقًا، والأمر: استَوثِق، والمفعول: اُستُوثِق يُستَوثَق فهو مُستَوثَق." data-spell="">authenticate, authentication</a>
   <a href="#backup" title="صفة: احتياطيّ، احتياطيّة.  اسم: نسخة احتياطية (ج: نُسَخ احتياطية).  فعل: نَسَخ احتياطيًّا ينسخ نسخًا فهو ناسِخٌ احتياطيًّا، والأمر: انسخ احتياطيًّا، والمفعول: نُسخ احتياطيًّا يُنسَخ فهو منسوخٌ احتياطيًّا." data-spell="back_up back-up backed_up backing_up">backup</a>
   <a href="#badge" title="اسم: شارة (ج: شارات)." data-spell="">badge</a>
   <a href="#binary_search" title="الاسم: بحث تنصيفي.  الفعل: بَحَثَ تنصيفيًّا يبحَث بحثًا تنصيفيًّا فهو باحثٌ تنصيفيًّا، والأمر: ابحث تنصيفيًّا، والمفعول: بُحث عنه تنصيفيًّا يُبحث فهو مبحوثٌ عنه تنصيفيًّا." data-spell="half-interval_search logarithmic_search binary_chop bisection_method interval_halving_method dichotomy_method">binary search</a>
@@ -66,7 +66,7 @@ hide:
   <a href="#central_processing_unit" title="اسم: مُعالِج (ج: معالجات)، معالج مركزي (ج: معالجات مركزية)." data-spell="">central processing unit (CPU)</a>
   <a href="#check_in" title="⸨في أنظمة إدارة النسخ⸩  الاسم: إيداع (ج: إيداعات).  الفعل: أَوْدَع يُودِع إيداعًا فهو مُودِع، والأمر أَوْدِع، والمفعول: أُودِع يُودَع فهو مُودَع." data-spell="">check in</a>
   <a href="#chip" title="اسم: رُقاقة (ج: رقاقات)." data-spell="">chip</a>
-  <a href="#click" title="الاسم: نَقْرة (ج: نقرات).  الفعل: نَقَر يَنقِر نَقْرًا. والأمر: انقِر." data-spell="">click</a>
+  <a href="#click" title="الاسم: نَقْرة (ج: نقرات).  الفعل: نَقَر يَنقِر نَقْرًا، والأمر: انقِر." data-spell="">click</a>
   <a href="#clone" title="الاسم: استِنساخ (ج: استِنساخات).  الفعل: استَنسَخ يَستَنسِخ استِنساخًا فهو مُستَنسِخ، والأمر: استَنسِخ، والمفعول: اُستُنسِخ يُستَنسَخ فهو مُستَنسَخ." data-spell="">clone</a>
   <a href="#color_scheme" title="اسم: نَسَق ألوان (ج: أنساق ألوان)." data-spell="colour_scheme colourscheme colorscheme">color scheme</a>
   <a href="#column" title="اسم: عَمود (ج: أعمدة)." data-spell="">column</a>
@@ -91,7 +91,7 @@ hide:
   <a href="#feature" title="اسم: مِيزة (ج: ميزات)." data-spell="">feature</a>
   <a href="#federated" title="الصفة: اتِّحاديّ، اتِّحاديَّة.  الاسم: اتِّحاد (ج: اتِّحادات)." data-spell="">federated, federation</a>
   <a href="#file" title="اسم: ملف (ج: ملفات)." data-spell="">file</a>
-  <a href="#filter" title="الاسم: تصفيَة (ج: تصفيات، أو لا يُجمع).  الفعل: صَفَّى يُصَفِّي تصفيَةً فهو مُصفِّي، والأمر: صَفِّ. والمفعول: صُفِّيَ يُصَفَّى فهو مُصَفَّى.  اسم الآلة: مِصفاة (ج: مِصفاوات)." data-spell="">filter</a>
+  <a href="#filter" title="الاسم: تصفيَة (ج: تصفيات، أو لا يُجمع).  الفعل: صَفَّى يُصَفِّي تصفيَةً فهو مُصفِّي، والأمر: صَفِّ، والمفعول: صُفِّيَ يُصَفَّى فهو مُصَفَّى.  اسم الآلة: مِصفاة (ج: مِصفاوات)." data-spell="">filter</a>
   <a href="#firewall" title="اسم: جِدار حماية (ج: جُدران حماية)." data-spell="">firewall</a>
   <a href="#folder" title="اسم: مُجَلَّد (ج: مجلدات)." data-spell="">folder</a>
   <a href="#forum" title="اسم: منتدى (ج: منتديات)." data-spell="">forum, fora</a>
@@ -133,7 +133,7 @@ hide:
   <a href="#position" title="الاسم: مَوْضِع (ج: مَواضِع).  الفعل: وَضَعَ يَضَع وَضْعًا فهو واضع، والأمر: ضَعْ، والمفعول: وُضِعَ يُوضَع فهو مُوضَع.  أو: مَوْضَعَ يُمَوْضِع مَوْضَعةً فهو مُمَوْضِع، والأمر: مَوْضِعْ، والمفعول: مُوضِعَ يُمَوْضَع فهو مُمَوْضَع." data-spell="">position</a>
   <a href="#positive" title="صفة: مُوجِب، موجِبة." data-spell="">positive</a>
   <a href="#precision" title="اسم: دِقّة." data-spell="">precision</a>
-  <a href="#press" title="فعل: ضَغَط يَضْغَط ضَغْطًا فهو ضاغط، والأمر: اضغَط، والمفعول: ضَغِط يُضْغَط فهو مَضغوط." data-spell="">press</a>
+  <a href="#press" title="فعل: ضَغَط يَضْغَط ضَغْطًا فهو ضاغط، والأمر: اضغَط، والمفعول: ضُغِط يُضْغَط فهو مَضغوط." data-spell="">press</a>
   <a href="#privacy" title="اسم: خُصوصيّة." data-spell="">privacy</a>
   <a href="#procedure" title="اسم: إجراء (ج: إجراءات)." data-spell="">procedure</a>
   <a href="#program" title="الاسم: برنامج (ج: برامج).  الفعل: بَرْمَج يُبَرْمِج برمجةً فهو مُبَرْمِج، والأمر: بَرْمِج، والمفعول: بُرْمِج يُبَرْمَج فهو مُبَرْمَج." data-spell="">program</a>
@@ -150,7 +150,7 @@ hide:
   <a href="#search" title="الاسم: بحث.  الفعل: بَحَث يَبحَث بَحْثًا فهو باحث، والأمر: ابحَث، والمفعول: بُحِثَ عنه يُبحَث فهو مبحوث عنه." data-spell="">search</a>
   <a href="#site" title="اسم: مَوْقِع (ج: مواقع)." data-spell="">site</a>
   <a href="#software" title="اسم: برمجيات (تستعمل بالجمع غالبا. وعند الضرورة مفردها: بَرْمَجِيّة)." data-spell="">software</a>
-  <a href="#stable" title="⸨في إصدارات البرمجيات⸩  الصفة: مستقِّر.  الاسم: إصدارة مستقرة، نسخة مستقرة، إصدار مستقر." data-spell="">stable</a>
+  <a href="#stable" title="⸨في إصدارات البرمجيات⸩  الصفة: مُسْتَقِرّ.  الاسم: إصدارة مستقرة، نسخة مستقرة، إصدار مستقر." data-spell="">stable</a>
   <a href="#stopwatch" title="اسم: ساعة إيقاف (ج: ساعات إيقاف)." data-spell="">stopwatch</a>
   <a href="#system" title="اسم: نِظام (ج: أنظمة، نُظُم)." data-spell="">system</a>
   <a href="#system_administrator" title="اسم: مدير النظام (ج: مديرو النظام)." data-spell="">system administrator (sysadmin)</a>
@@ -160,7 +160,7 @@ hide:
   <a href="#timer" title="اسم: مُؤَقِّت (ج: مؤقِّتات)." data-spell="">timer</a>
   <a href="#two-factor_authentication" title="اسم: استيثاق ثنائي." data-spell="">two-factor authentication (2FA)</a>
 <h3>U V W X Y Z</h3>
-  <a href="#upgrade" title="الاسم: ترقية (ج: ترقيات).  الفعل: رَقّى يُرَقّي ترقيةً فهو مُرَقِّي، والأمر: رَقِّ، والمفعول: رُقِّي يُرَقَى فهو مُرَقَّى." data-spell="">upgrade</a>
+  <a href="#upgrade" title="الاسم: ترقية (ج: ترقيات).  الفعل: رَقّى يُرَقّي ترقيةً فهو مُرَقِّي، والأمر: رَقِّ، والمفعول: رُقِّي يُرَقَّى فهو مُرَقَّى." data-spell="">upgrade</a>
   <a href="#variable" title="صفة واسم: مُتَغَيِّر (ج: متغيرات)." data-spell="">variable</a>
   <a href="#warning" title="الاسم: تحذير (ج: تحذيرات).  الفعل: حذّر [أحدًا من شيء] يُحذّر تحذيرًا فهو مُحذِّر، والأمر: حَذِّر، والمفعول: حُذِّر يُحَذَّر فهو مُحذَّر." data-spell="">warning</a>
   <a href="#window" title="اسم: نافذة (ج: نوافذ)." data-spell="">window</a></section>
@@ -221,7 +221,7 @@ hide:
   <li><a dir="ltr" href="#feature">feature</a></li>
 </ul></footer></article>
 <article><span class="anch" id="authenticate"><span class="anch" id="authentication"><h2><a dir="ltr" href="#authenticate">authenticate, authentication</a></h2></span></span>
-<table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>اسْتِيثَاق (ج: اسْتِيثَاقَات).</td></tr><tr class=""><th scope="row">الفعل</th><td>استَوثَق يَستَوثِق استيثاقًا، والأمر: استَوثِق، والمفعول: اُستُوثِق يُستُوثَق فهو مُستَوثَق.</td></tr></tbody></table><div class="gl-note"><p><a rel="noreferrer noopener" href="https://islamic-content.com/dictionary/word/981">الاستيثاق</a> لغةً هو «طلب الوثيقة، وهي كل ما يوثّق الشيء من خطاب ونحوه». وفي لسان العرب والصحاح في اللغة: «واستوثقت منه أي أخذت منه الوثيقة». وفي القاموس المحيط مثل ذلك.</p>
+<table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>اسْتِيثَاق (ج: اسْتِيثَاقَات).</td></tr><tr class=""><th scope="row">الفعل</th><td>استَوثَق يَستَوثِق استيثاقًا، والأمر: استَوثِق، والمفعول: اُستُوثِق يُستَوثَق فهو مُستَوثَق.</td></tr></tbody></table><div class="gl-note"><p><a rel="noreferrer noopener" href="https://islamic-content.com/dictionary/word/981">الاستيثاق</a> لغةً هو «طلب الوثيقة، وهي كل ما يوثّق الشيء من خطاب ونحوه». وفي لسان العرب والصحاح في اللغة: «واستوثقت منه أي أخذت منه الوثيقة». وفي القاموس المحيط مثل ذلك.</p>
 <p>فيناسب هذا المعنى استعماله في التقانة بمعنى طلب ما يثبت أن المستخدم هو المستخدم نفسه وليس منتحلًا، فيطلب منه غالبًا اسم المستخدم وكلمة السر. وبعض الأنظمة تستوثق بطرائق أخرى مثل مفتاح SSH عمومي أو صفة حيوية مثل بصمة الإصبع أو ملامح الوجه.</p>
 <p>وهذا اختيار عربآيز، وتبعته غنوم (Gnome) وكدي (KDE) وموزيلا (Mozilla).</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="#two-factor_authentication">two-factor authentication (2FA)</a></li>
@@ -281,7 +281,7 @@ hide:
 <article><span class="anch" id="chip"><h2><a dir="ltr" href="#chip">chip</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>رُقاقة (ج: رقاقات).</td></tr></tbody></table></article>
 <article><span class="anch" id="click"><h2><a dir="ltr" href="#click">click</a></h2></span>
-<table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>نَقْرة (ج: نقرات).</td></tr><tr class=""><th scope="row">الفعل</th><td>نَقَر يَنقِر نَقْرًا. والأمر: انقِر.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+<table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>نَقْرة (ج: نقرات).</td></tr><tr class=""><th scope="row">الفعل</th><td>نَقَر يَنقِر نَقْرًا، والأمر: انقِر.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="#press">press</a></li>
 </ul></footer></article>
 <article><span class="anch" id="clone"><h2><a dir="ltr" href="#clone">clone</a></h2></span>
@@ -416,7 +416,7 @@ hide:
   <li><a dir="ltr" href="#directory">directory</a></li>
 </ul></footer></article>
 <article><span class="anch" id="filter"><h2><a dir="ltr" href="#filter">filter</a></h2></span>
-<table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>تصفيَة (ج: تصفيات، أو لا يُجمع).</td></tr><tr class=""><th scope="row">الفعل</th><td>صَفَّى يُصَفِّي تصفيَةً فهو مُصفِّي، والأمر: صَفِّ. والمفعول: صُفِّيَ يُصَفَّى فهو مُصَفَّى.</td></tr><tr class=""><th scope="row">اسم الآلة</th><td>مِصفاة (ج: مِصفاوات).</td></tr></tbody></table><div class="gl-note"><p>تستعمل في خيارات البحث، وفي البرمجة.</p>
+<table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>تصفيَة (ج: تصفيات، أو لا يُجمع).</td></tr><tr class=""><th scope="row">الفعل</th><td>صَفَّى يُصَفِّي تصفيَةً فهو مُصفِّي، والأمر: صَفِّ، والمفعول: صُفِّيَ يُصَفَّى فهو مُصَفَّى.</td></tr><tr class=""><th scope="row">اسم الآلة</th><td>مِصفاة (ج: مِصفاوات).</td></tr></tbody></table><div class="gl-note"><p>تستعمل في خيارات البحث، وفي البرمجة.</p>
 <p>ويأتي المصدر مفردا مكان الاسم filter غالبا، وأحيانا يُجمع، فنقول:</p>
 <div style="margin: -1em"></div>
 <ul>
@@ -641,7 +641,7 @@ A general state, usually used with an adjective describing the state. Use of the
   <li><a dir="ltr" href="#accuracy">accuracy</a></li>
 </ul></footer></article>
 <article><span class="anch" id="press"><h2><a dir="ltr" href="#press">press</a></h2></span>
-<table class="gl-def"><tbody><tr class=""><th scope="row">فعل</th><td>ضَغَط يَضْغَط ضَغْطًا فهو ضاغط، والأمر: اضغَط، والمفعول: ضَغِط يُضْغَط فهو مَضغوط.</td></tr></tbody></table></article>
+<table class="gl-def"><tbody><tr class=""><th scope="row">فعل</th><td>ضَغَط يَضْغَط ضَغْطًا فهو ضاغط، والأمر: اضغَط، والمفعول: ضُغِط يُضْغَط فهو مَضغوط.</td></tr></tbody></table></article>
 <article><span class="anch" id="privacy"><h2><a dir="ltr" href="#privacy">privacy</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>خُصوصيّة.</td></tr></tbody></table></article>
 <article><span class="anch" id="procedure"><h2><a dir="ltr" href="#procedure">procedure</a></h2></span>
@@ -747,7 +747,7 @@ A general state, usually used with an adjective describing the state. Use of the
   <li><a dir="ltr" href="#hardware">hardware</a></li>
 </ul></footer></article>
 <article><span class="anch" id="stable"><h2><a dir="ltr" href="#stable">stable</a></h2></span>
-<table class="gl-def"><tbody><tr class="gl-full"><td colspan="2">⸨في إصدارات البرمجيات⸩</td></tr><tr class=""><th scope="row">الصفة</th><td>مستقِّر.</td></tr><tr class=""><th scope="row">الاسم</th><td>إصدارة مستقرة، نسخة مستقرة، إصدار مستقر.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+<table class="gl-def"><tbody><tr class="gl-full"><td colspan="2">⸨في إصدارات البرمجيات⸩</td></tr><tr class=""><th scope="row">الصفة</th><td>مُسْتَقِرّ.</td></tr><tr class=""><th scope="row">الاسم</th><td>إصدارة مستقرة، نسخة مستقرة، إصدار مستقر.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="experimental.md#beta">beta</a></li>
   <li><a dir="ltr" href="experimental.md#alpha">alpha</a></li>
 </ul></footer></article>
@@ -811,7 +811,7 @@ A general state, usually used with an adjective describing the state. Use of the
   <li><a dir="ltr" href="#multi-factor_authentication">multi-factor authentication (MFA)</a></li>
 </ul></footer></article>
 <article><span class="anch" id="upgrade"><h2><a dir="ltr" href="#upgrade">upgrade</a></h2></span>
-<table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>ترقية (ج: ترقيات).</td></tr><tr class=""><th scope="row">الفعل</th><td>رَقّى يُرَقّي ترقيةً فهو مُرَقِّي، والأمر: رَقِّ، والمفعول: رُقِّي يُرَقَى فهو مُرَقَّى.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+<table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>ترقية (ج: ترقيات).</td></tr><tr class=""><th scope="row">الفعل</th><td>رَقّى يُرَقّي ترقيةً فهو مُرَقِّي، والأمر: رَقِّ، والمفعول: رُقِّي يُرَقَّى فهو مُرَقَّى.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="experimental.md#update">update</a></li>
 </ul></footer></article>
 <article><span class="anch" id="variable"><h2><a dir="ltr" href="#variable">variable</a></h2></span>

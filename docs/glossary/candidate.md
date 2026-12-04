@@ -91,7 +91,6 @@ hide:
   <a href="#unit" title="اسم: وَحْدة (ج: وَحدات)." data-spell="">unit</a></section>
 <div class="gl-terms" id="gl-terms"><article><span class="anch" id="application"><h2><a dir="ltr" href="#application">application</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>تطبيق (ج: تطبيقات).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
-  <li>form</li>
   <li><a dir="ltr" href="index.md#program">program</a></li>
 </ul></footer></article>
 <article><span class="anch" id="architecture"><h2><a dir="ltr" href="#architecture">architecture</a></h2></span>
