@@ -234,8 +234,9 @@ html[data-gl-pin="off"] .gl-stages { position: static; }
 /* صفحات المعجم مولَّدة آليًّا: لا فائدة من زر «عدّل الصفحة» */
 .md-content__button[href*="/docs/glossary/"] { display: none; }
 
-/* المعجم بلا شريط جانبي (يبقى درج القائمة في الشاشات الصغيرة) */
-@media screen and (min-width: 60em) {
+/* المعجم بلا شريط جانبي ثابت (يبقى درج القائمة في الشاشات الأصغر).
+   76.25em هي نقطة التحوّل نفسها في القالب: فوقها الشريط عمود ثابت، ودونها درج يُفتح بزر القائمة */
+@media screen and (min-width: 76.25em) {
   .md-main__inner:has(.glossary) .md-sidebar--primary { display: none; }
 }
 
@@ -323,9 +324,10 @@ html body .md-typeset blockquote:not(#gl) blockquote:not(#gl) {
   border-inline-start-color: color-mix(in srgb, var(--window-fg-color) 18%, transparent);
 }
 
-/* زر «المعجم» في القائمة الجانبية: يُخفى ما دامت تبويبات الأعلى ظاهرة (من 60em فأكثر، وتختفي دونها)؛
-   فإذا اختفت التبويبات بقي الزر طريقًا إلى المعجم */
-@media screen and (min-width: 60em) {
+/* زر «المعجم» في القائمة الجانبية: يُخفى ما دامت تبويبات الأعلى ظاهرة.
+   القالب يُظهر التبويبات من 76.25em فأكثر فقط ويخفيها دونها، فيجب أن تطابقها هذه النقطة؛
+   فإذا اختفت التبويبات بقي الزر في الدرج طريقًا إلى المعجم */
+@media screen and (min-width: 76.25em) {
   .md-nav--primary .md-nav__item:has(> .md-nav__link[href$="glossary/"]) { display: none; }
 }
 
