@@ -23,8 +23,8 @@ nav = [
   { "المعجم" = "glossary/index.md" },
 ]
 
-extra_css = ["stylesheets/adwaita.css", "stylesheets/glossary.css"]
-extra_javascript = ["javascripts/glossary.js", "javascripts/bidi.js"]
+extra_css = ["stylesheets/adwaita.css", "stylesheets/widgets.css", "stylesheets/glossary.css"]
+extra_javascript = ["javascripts/widgets.js", "javascripts/glossary.js", "javascripts/bidi.js"]
 
 [project.theme]
 # variant = "classic"

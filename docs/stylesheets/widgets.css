@@ -1,0 +1,272 @@
+/* ودجات المعجم المشتركة بين صفحات المعجم (glossary.css) ومحرِّر المعجم (glossary/editor): كبسولة التبديل .gl-seg، حقل البحث .gl-field مع زر المسح .gl-clear، ومفتاح input.gl-switch، وخانة الاختيار input.gl-check، وقائمة الخيارات المحاطة .gl-opts وصفوفها .gl-opt، وبطاقة المصطلح .gl-terms article.
+   تعتمد على متغيرات adwaita.css فقط (--gl-fill وأخواتها، --gl-radius-*، --accent-*، --dim-opacity…)، وتعمل عناصرها أزرارًا أو روابط. ما يخص الموقع وحده (الشريط الملصق، التفضيلات) يبقى في glossary.css. */
+
+/* ───── كبسولة التبديل ───── */
+/* الكبسولة بمظهر AdwToggleGroup (مجموعة أزرار تبديل بتسميات)؛ في الشاشات العريضة صف واحد،
+   وفي الهاتف سطران (انظر أدناه) */
+.gl-seg {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem .3rem;
+  width: fit-content; max-width: 100%; margin-inline: auto; padding: .2rem;
+  overflow-x: auto; scrollbar-width: none;
+  background: var(--gl-fill); border-radius: var(--gl-radius-pill);
+}
+.gl-seg::-webkit-scrollbar { display: none; }
+.gl-seg > :is(a, button) {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  padding: 0; border-radius: var(--gl-radius-pill);
+  color: var(--window-fg-color);
+  font-size: .75rem; font-weight: 700; line-height: 1.2rem; white-space: nowrap; text-decoration: none;
+  position: relative;
+}
+.gl-stage-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  width: auto; min-width: 0; max-width: 100%; box-sizing: border-box;
+  padding: .25rem .9rem; border-radius: var(--gl-radius-pill);
+  transition: background-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+/* فواصل في منتصف المسافة بين الأزرار؛ تختفي على جانبي النشط أو المحوم/المركّز */
+.gl-seg > :is(a, button) + :is(a, button)::before, .gl-seg > i + :is(a, button)::before {
+  content: ""; position: absolute; inset-inline-start: -.15rem; top: 25%; height: 50%;
+  border-inline-start: 1px solid color-mix(in srgb, var(--window-fg-color) 22%, transparent);
+  pointer-events: none;
+}
+.gl-seg > :is(a, button):is([aria-current="page"], :hover, :focus-visible)::before,
+.gl-seg > :is(a, button):is([aria-current="page"], :hover, :focus-visible) + :is(a, button)::before,
+.gl-seg > :is(a, button):is([aria-current="page"], :hover, :focus-visible) + .gl-brk + :is(a, button)::before { display: none; }
+.gl-brk { display: none; }
+/* الشاشات الصغيرة (الهاتف): يلتف الشريط إلى سطرين (٣ أزرار فوق وزرّان تحت) بالخط نفسه دون تصغير،
+   كل سطر متوسّط بمسافات متساوية بين أزراره، وارتفاع الشريط الملصق يزيد بمقدار سطر. */
+@media screen and (max-width: 40em) {
+  .gl-seg {
+    box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
+    width: fit-content; max-width: 100%; gap: .15rem .35rem; overflow: visible; border-radius: var(--gl-radius-card);
+  }
+  .gl-brk { display: block; flex: 0 0 100%; height: 0; }
+  .gl-brk + :is(a, button)::before { display: none; }
+  .gl-seg > :is(a, button) {
+    /* أعمدة متساوية، بينما يقتصر التحديد على كبسولة داخلية تحيط بالاسم والعدد. */
+    flex: 0 1 auto; min-width: 0; box-sizing: border-box; height: 1.7rem;
+    line-height: 1.7rem; text-align: center; font-size: .7rem; overflow: visible;
+  }
+  /* الكبسولة تضم الاسم والعدد معًا؛ لا نمدّ خلفيتها على عرض العمود كله. */
+  .gl-stage-pill {
+    /* كبسولة منكمشة حول الاسم والعدد؛ لا تملأ عرض العمود الفارغ. */
+    display: inline-flex; flex: 0 1 auto; direction: rtl;
+    align-items: center; justify-content: center; gap: .22rem;
+    box-sizing: border-box; height: 1.7rem; width: auto;
+    max-width: 100%; min-width: 0; margin-inline: auto;
+    padding: 0 .42rem; overflow: hidden; white-space: nowrap;
+  }
+  .gl-stage-pill .gl-l {
+    display: block; flex: 0 1 auto; min-width: 0; max-width: 100%;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .gl-stage-pill .gl-n {
+    display: inline-flex; position: static; flex: 0 0 auto;
+    width: auto; min-width: max-content; white-space: nowrap; margin: 0;
+  }
+  /* السطر الثاني بالمسافة نفسها بين الأزرار كالسطر الأول، متوسّطًا تحته؛ لا نمدّ الزرّين على عرض الشريط
+     (كان ذلك يترك فراغًا واسعًا بين «المؤجلة» و«الموارد» وفاصلهما). */
+}
+/* على الشاشات الأضيق جدًا نترك العناصر تلتف طبيعيًا بدل فرض ثلاثة أزرار في سطر واحد. */
+@media screen and (max-width: 22.5em) {
+  .gl-seg { column-gap: .15rem; }
+  .gl-seg > :is(a, button) { font-size: .61rem; }
+  .gl-stage-pill { width: auto; max-width: 100%; padding-inline: .28rem; gap: .12rem; }
+  .gl-stage-pill .gl-l { min-width: 0; }
+  .gl-stage-pill .gl-n { font-size: .58rem; }
+}
+/* لا خطوط تحت روابط المراحل في أي حالة تفاعل. */
+.gl-seg > :is(a, button), .gl-seg > :is(a, button):hover, .gl-seg > :is(a, button):focus, .gl-seg > :is(a, button):active,
+.gl-seg > :is(a, button) .gl-stage-pill { text-decoration: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  .gl-seg > :is(a, button):hover .gl-stage-pill { background: var(--gl-fill); }
+}
+.gl-seg > :is(a, button)[aria-current="page"] { color: var(--window-fg-color); }
+.gl-seg > :is(a, button)[aria-current="page"] .gl-stage-pill {
+  background: var(--gl-toggle-active); box-shadow: 0 1px 2px var(--shade-color);
+  animation: gl-stage-select .24s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes gl-stage-select {
+  from { opacity: .72; transform: scale(.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-stage-pill, .gl-seg > :is(a, button)[aria-current="page"] .gl-stage-pill { transition: none; animation: none; }
+}
+.gl-seg > :is(a, button):focus-visible .gl-stage-pill { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+.gl-n { font-size: .7rem; font-weight: 400; line-height: 1; opacity: var(--dim-opacity); }
+.gl-seg > button { border: 0; background: transparent; font-family: inherit; cursor: pointer; }
+/* أزرار المراحل تملأ عرض الشريط في الهاتف فقط: كل زر يأخذ حصة متساوية من السطر وكبسولته تملأ حصته */
+@media screen and (max-width: 40em) {
+  .gl-seg { width: 100%; }
+  .gl-seg > :is(a, button) { flex: 1 1 0; min-width: 0; }
+  .gl-stage-pill { flex: 1 1 auto; width: 100%; margin-inline: 0; }
+}
+
+/* ───── حقل البحث ───── */
+.gl-field { position: relative; display: block; min-width: 0; }
+.gl-field::before {
+  content: ""; position: absolute; top: 50%; inset-inline-start: .8rem;
+  width: 1rem; height: 1rem; margin-top: -.5rem; pointer-events: none;
+  background-color: currentColor;
+  -webkit-mask: var(--gl-search-icon) center / contain no-repeat;
+  mask: var(--gl-search-icon) center / contain no-repeat;
+}
+:root {
+  --gl-search-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m21 21-4.34-4.34'/><circle cx='11' cy='11' r='8'/></svg>");
+}
+.gl-field input[type="search"] {
+  box-sizing: border-box; width: 100%; height: 2rem; margin: 0;
+  padding: 0 2.4rem;
+  font: inherit; font-size: .75rem; text-align: start;
+  color: inherit;
+  background-color: var(--gl-fill);
+  border: 0; border-radius: var(--gl-radius-pill);
+  transition: background-color .2s;
+  -webkit-appearance: none; appearance: none;
+}
+.gl-field input[type="search"]::placeholder { color: inherit; opacity: var(--dim-opacity); }
+.gl-field input[type="search"]:hover { background-color: var(--gl-fill-hover); }
+.gl-field input[type="search"]:focus { background-color: var(--gl-fill); outline: 2px solid var(--accent-color); outline-offset: -2px; }
+.gl-field input[type="search"]::-webkit-search-cancel-button,
+.gl-field input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.gl-field input[type="search"]::-ms-clear { display: none; }
+.gl-clear {
+  position: absolute; top: 50%; inset-inline-end: .35rem; transform: translateY(-50%);
+  width: 1.4rem; height: 1.4rem; padding: 0; border: 0; border-radius: 50%;
+  font: inherit; font-size: 1.1rem; line-height: 1.4rem; text-align: center;
+  color: inherit; opacity: var(--dim-opacity); background: transparent; cursor: pointer;
+}
+.gl-clear:hover { opacity: 1; background: var(--shade-color); }
+.gl-clear[hidden] { display: none; }
+
+/* ───── مفتاح التبديل (AdwSwitch) ───── */
+input.gl-switch {
+  -webkit-appearance: none; appearance: none; position: relative; flex: none;
+  width: 2.4rem; height: 1.4rem; margin: 0; border-radius: 9999px; cursor: pointer;
+  background: var(--gl-switch-track);
+  transition: background-color .2s;
+}
+input.gl-switch:hover { background: var(--gl-switch-track); }
+input.gl-switch::before {
+  content: ""; position: absolute; top: .1rem; inset-inline-start: .1rem;
+  width: 1.2rem; height: 1.2rem; border-radius: 50%;
+  background: var(--gl-switch-knob);
+  box-shadow: 0 1px 3px var(--shade-color);
+  transition: inset-inline-start .2s;
+}
+input.gl-switch:checked { background: var(--accent-bg-color); }
+input.gl-switch:checked::before { background: var(--accent-fg-color); }
+input.gl-switch:checked::before { inset-inline-start: calc(100% - 1.3rem); }
+input.gl-switch:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+/* ───── خانة الاختيار (GtkCheckButton في libadwaita) ───── */
+input.gl-check {
+  -webkit-appearance: none; appearance: none; position: relative; flex: none;
+  width: 1.25rem; height: 1.25rem; margin: 0; border-radius: .25rem; cursor: pointer;
+  background: var(--gl-fill); color: var(--accent-fg-color);
+  transition: background-color .2s;
+}
+input.gl-check:hover { background: var(--gl-fill-hover); }
+input.gl-check:checked, input.gl-check:indeterminate { background: var(--accent-bg-color); }
+input.gl-check:checked::after, input.gl-check:indeterminate::after {
+  content: ""; position: absolute; inset: 0; background: currentColor;
+  -webkit-mask: var(--gl-check-icon) center / 1rem no-repeat; mask: var(--gl-check-icon) center / 1rem no-repeat;
+}
+input.gl-check:checked { --gl-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+input.gl-check:indeterminate { --gl-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+input.gl-check:disabled { opacity: .5; cursor: default; }
+input.gl-check:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+/* ───── قائمة محاطة وصفوفها (AdwPreferencesGroup وAdwActionRow وAdwSwitchRow) ───── */
+.gl-pref-section-label { margin: .9rem .3rem .35rem; font-size: .75rem; font-weight: 700; line-height: 1.5; text-align: start; }
+.gl-opts { display: flex; flex-direction: column; margin: 0 0 .4rem; overflow: hidden; border-radius: var(--gl-radius-card); background: var(--gl-fill); }
+.gl-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem; box-sizing: border-box;
+  min-height: 2.8rem; padding: .4rem 1rem; font-size: .8rem; line-height: 1.5; text-align: start; cursor: pointer;
+  transition: background-color .2s;
+}
+.gl-opt + .gl-opt { border-top: 1px solid var(--card-shade-color); }
+.gl-opt:hover { background: var(--gl-fill); }
+.gl-opt > span { flex: 1 1 auto; min-width: 0; }
+.gl-opt bdi[dir="ltr"] { unicode-bidi: isolate; }
+.gl-opt > input { flex: none; }
+
+/* ───── بطاقة المصطلح: رأس ← تعريفات ← ملاحظات ← مصطلحات ذات صلة ───── */
+.gl-terms article {
+  margin: 1.5rem 0; padding: 0; overflow: hidden;
+  border: 0; border-radius: var(--gl-radius-card);
+  background: var(--card-bg-color); color: var(--card-fg-color, inherit);
+  box-shadow: var(--gl-card-shadow);
+  transition: box-shadow .2s;
+}
+.gl-terms .anch { display: block; }
+.gl-terms article.gl-target { box-shadow: 0 0 0 2px var(--accent-color), var(--gl-card-shadow); }
+.gl-terms h2 {
+  margin: 0; padding: .55rem 1rem;
+  font-family: var(--md-code-font-family, "Cascadia Mono", ui-monospace, monospace); font-size: 1.05rem; font-weight: 600;
+  direction: ltr; text-align: center;
+  background: none; border-bottom: 1px solid var(--card-shade-color);
+}
+.gl-terms h2 a { color: var(--md-typeset-a-color, var(--accent-color)); text-decoration: none; }
+.gl-terms .seealso { margin-bottom: 0; font-size: .75rem; color: var(--window-fg-color); opacity: var(--dim-opacity); }
+.gl-terms .seealso + ul { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .3rem; margin: .3rem 0 0; padding: 0; list-style: none; }
+.gl-terms .seealso + ul li { margin: 0; }
+.gl-terms .seealso + ul a {
+  display: inline-block; padding: .05rem .6rem; font-size: .75rem; direction: rtl; unicode-bidi: isolate;
+  background: var(--md-code-bg-color, var(--shade-color)); border-radius: var(--gl-radius-pill); text-decoration: none;
+}
+.gl-def { width: 100%; margin: 0; border-collapse: collapse; display: table; font-size: inherit; }
+.gl-def tr + tr > * { border-top: 1px solid var(--card-shade-color); }
+.gl-def tr.gl-gap > * { border-top-color: var(--border-color); }
+.gl-def th, .gl-def td { padding: .5rem 1rem; line-height: 1.9; vertical-align: baseline; text-align: start; background: none; border: 0; }
+.gl-def th { width: 5.5rem; font-size: .75rem; font-weight: 700; white-space: nowrap; color: var(--window-fg-color); opacity: var(--dim-opacity); }
+.gl-note { padding: .4rem 1rem .6rem; border-top: 1px solid var(--card-shade-color); }
+.gl-note > :first-child { margin-top: .5rem; }
+.gl-note > :last-child { margin-bottom: 0; }
+.gl-rel {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem;
+  padding: .55rem 1rem; border-top: 1px solid var(--card-shade-color);
+}
+.gl-rel .seealso { margin: 0; }
+.gl-rel .seealso + ul { margin: 0; }
+.gl-rel .seealso + ul a { background: var(--gl-fill); }
+.gl-rel .seealso + ul a:hover { background: var(--gl-fill-hover); }
+@media screen and (max-width: 30em) {
+  .gl-def, .gl-def tbody, .gl-def tr { display: block; width: 100%; }
+  .gl-def th, .gl-def td { display: block; width: auto; box-sizing: border-box; }
+  .gl-def th { padding-bottom: 0; }
+  .gl-def tr > td { padding-top: 0; }
+  .gl-def tr.gl-full > td { padding-top: .5rem; }
+  .gl-def tr + tr > td { border-top: 0; }
+  .gl-def tr + tr > th { border-top: 1px solid var(--card-shade-color); }
+}
+/* نص الملاحظات خارج قالب الموقع (داخله يتولاه Material): خصوصيتها صفر فلا تغلبه */
+:where(.gl-terms .gl-note) :where(p, ul, ol) { margin-block: 1em; }
+:where(.gl-terms .gl-note) :where(ul, ol) { padding-inline-start: 1.875em; }
+:where(.gl-terms) code { padding: 0 .29em; border-radius: .3em; background: var(--md-code-bg-color, var(--shade-color)); font-family: var(--md-code-font-family, "Cascadia Mono", ui-monospace, monospace); font-size: .85em; }
+:where(.gl-terms) a { color: var(--md-typeset-a-color, var(--accent-color)); }
+/* الاقتباس (كلاسيكي) — في بطاقة المصطلح وفي كل صفحات الموقع: شريط رمادي في جهة البداية، وخلفية محايدة خفيفة، ونص بلون النافذة الكامل */
+.gl-terms blockquote, html body .md-typeset blockquote:not(#gl) {
+  margin: 1.2rem 0; padding: .7rem 1.1rem;
+  color: var(--window-fg-color); line-height: 1.9;
+  border: 0; border-inline-start: .25rem solid color-mix(in srgb, var(--window-fg-color) 30%, transparent);
+  background: var(--shade-color);
+  border-start-start-radius: 0; border-end-start-radius: 0;
+  border-start-end-radius: var(--gl-radius-widget); border-end-end-radius: var(--gl-radius-widget);
+}
+/* اقتباس داخل اقتباس: شريط أخفّ */
+.gl-terms blockquote blockquote, html body .md-typeset blockquote:not(#gl) blockquote:not(#gl) {
+  margin: .6rem 0;
+  border-inline-start-color: color-mix(in srgb, var(--window-fg-color) 18%, transparent);
+}
+@media screen and (max-width: 40em) {
+  .gl-terms article { margin-block: 1rem; border-radius: var(--gl-radius-widget); }
+  .gl-terms h2 { overflow-wrap: anywhere; padding-inline: .65rem; }
+  .gl-def { table-layout: fixed; }
+  .gl-def th, .gl-def td { overflow-wrap: anywhere; word-break: normal; }
+  .gl-def th { text-align: start; }
+  .gl-note, .gl-rel { padding-inline: .75rem; }
+  .gl-terms .seealso + ul { justify-content: flex-start; }
+}

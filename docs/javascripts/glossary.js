@@ -200,14 +200,7 @@
       }
       holdScroll(y);
     }
-    var clear = document.createElement('button');
-    clear.type = 'button';
-    clear.className = 'gl-clear';
-    clear.setAttribute('aria-label', 'مسح البحث');
-    clear.textContent = '\u00D7';
-    clear.hidden = true;
-    input.parentNode.appendChild(clear);
-    clear.addEventListener('click', function () { input.value = ''; run(true); input.focus(); });
+    var clear = GlWidgets.clearable(input, function () { run(true); });
 
     // تثبيت شريط التنقل (شريط المراحل): مفعّل مبدئيًا، ويُحفظ اختيار المستخدم في المتصفح.
     // الحالة تُحمل على <html> (data-gl-pin="off") فتبقى عبر التنقّل الفوري بين الصفحات.

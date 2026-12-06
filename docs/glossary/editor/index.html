@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محرِّر المعجم — ترجمة أسس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../stylesheets/widgets.css">
+<script>
+/* السمة: تلقائي | فاتح | داكن. تُقرأ من اختيار الموقع (المفتاح نفسه الذي يحفظه زر الترويسة) إن وُجد، وإلا من مفتاح المحرِّر. */
+window.glTheme=(function(){
+  var KEY='gl-ed-theme',ORDER=['auto','light','dark'];
+  var PAL={auto:{index:0,color:{media:'(prefers-color-scheme)',scheme:'default',primary:'indigo',accent:'indigo'}},
+    light:{index:1,color:{media:'(prefers-color-scheme: light)',scheme:'default',primary:'indigo',accent:'indigo'}},
+    dark:{index:2,color:{media:'(prefers-color-scheme: dark)',scheme:'slate',primary:'indigo',accent:'indigo'}}};
+  var m=location.pathname.match(/^(.*\/)glossary\/editor\/(?:index\.html)?$/);
+  var SITE=m?m[1]+'.__palette':null;
+  function rd(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function wr(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function get(){
+    var v=SITE&&rd(SITE);
+    if(v){try{var i=JSON.parse(v).index;if(ORDER[i])return ORDER[i]}catch(e){}}
+    v=rd(KEY);return ORDER.indexOf(v)>=0?v:'auto';
+  }
+  function apply(t){
+    var r=document.documentElement;
+    if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
+  }
+  function set(t){apply(t);wr(KEY,t);if(SITE)wr(SITE,JSON.stringify(PAL[t]))}
+  function next(t){return ORDER[(ORDER.indexOf(t)+1)%3]}
+  apply(get());
+  return{get:get,set:set,next:next};
+})();
+</script>
+<style>
+/* ألوان libadwaita نفسها المستعملة في adwaita.css بالموقع */
+:root{color-scheme:light dark;
+--accent-bg-color:#3584e4;--accent-fg-color:#fff;--accent-color:#0461be;--destructive-bg-color:#e01b24;--destructive-color:#c30000;--warning-color:#905400;--success-color:#007c3d;--purple-color:#813d9c;
+--window-bg-color:#fafafb;--window-fg-color:rgb(0 0 6/80%);--headerbar-bg-color:#fff;--headerbar-shade-color:rgb(0 0 6/12%);
+--sidebar-bg-color:#ebebed;--card-bg-color:#fff;--card-shade-color:rgb(0 0 6/7%);--shade-color:rgb(0 0 6/7%);
+--gl-fill:rgb(0 0 6/8%);--gl-fill-hover:rgb(0 0 6/12%);--gl-toggle-active:#fff;
+--gl-card-shadow:0 0 0 1px rgb(0 0 6/3%),0 1px 3px 1px rgb(0 0 6/7%),0 2px 6px 2px rgb(0 0 6/3%);
+--dim-opacity:55%;--border-color:color-mix(in srgb,currentColor 15%,transparent);
+--r-card:12px;--r-widget:9px;--r-pill:9999px;
+--gl-radius-card:12px;--gl-radius-widget:9px;--gl-radius-pill:9999px;--gl-switch-track:rgb(0 0 6/12%);--gl-switch-knob:#fff}
+/* السمة: «تلقائي» يتبع النظام، و data-theme على الجذر يفرض الفاتح أو الداكن (يضبطه السكربت في الرأس) */
+:root[data-theme=light]{color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--accent-color:#81d0ff;--destructive-color:#ff938c;--warning-color:#ffc252;--success-color:#78e9ab;--purple-color:#dc8add;--destructive-bg-color:#c01c28;
+--window-bg-color:#222226;--window-fg-color:#fff;--headerbar-bg-color:#2e2e32;--headerbar-shade-color:rgb(0 0 6/36%);
+--sidebar-bg-color:#2e2e32;--card-bg-color:rgb(255 255 255/8%);--card-shade-color:rgb(0 0 6/36%);--shade-color:rgb(0 0 6/25%);
+--gl-fill:rgb(255 255 255/10%);--gl-fill-hover:rgb(255 255 255/15%);--gl-toggle-active:rgb(255 255 255/20%);--gl-switch-track:rgb(255 255 255/15%);--gl-switch-knob:#d2d2d3;
+--gl-card-shadow:0 0 0 1px rgb(0 0 6/10%),0 1px 3px 1px rgb(0 0 6/15%)}}
+:root[data-theme=dark]{color-scheme:dark;
+--accent-color:#81d0ff;--destructive-color:#ff938c;--warning-color:#ffc252;--success-color:#78e9ab;--purple-color:#dc8add;--destructive-bg-color:#c01c28;
+--window-bg-color:#222226;--window-fg-color:#fff;--headerbar-bg-color:#2e2e32;--headerbar-shade-color:rgb(0 0 6/36%);
+--sidebar-bg-color:#2e2e32;--card-bg-color:rgb(255 255 255/8%);--card-shade-color:rgb(0 0 6/36%);--shade-color:rgb(0 0 6/25%);
+--gl-fill:rgb(255 255 255/10%);--gl-fill-hover:rgb(255 255 255/15%);--gl-toggle-active:rgb(255 255 255/20%);--gl-switch-track:rgb(255 255 255/15%);--gl-switch-knob:#d2d2d3;
+--gl-card-shadow:0 0 0 1px rgb(0 0 6/10%),0 1px 3px 1px rgb(0 0 6/15%)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:400 .85rem/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--window-bg-color);color:var(--window-fg-color)}
+button,input,textarea{font:inherit;color:inherit}
+.dim{opacity:var(--dim-opacity)}
+.mono{font-family:"Cascadia Mono",ui-monospace,monospace}
+svg.i{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}
+a{color:var(--accent-color)}
+
+/* الهيكل: شريط جانبي + محتوى (AdwNavigationSplitView) */
+.app{display:grid;grid-template-columns:var(--side-w,22rem) 1fr;height:100%}
+.app[data-side=hidden]{grid-template-columns:1fr}.app[data-side=hidden] .side{display:none}
+.side{position:relative;container:side/inline-size;background:var(--sidebar-bg-color);display:flex;flex-direction:column;min-height:0;border-inline-end:1px solid var(--headerbar-shade-color)}
+.rs{position:absolute;inset-block:0;inset-inline-end:-5px;width:10px;cursor:col-resize;z-index:6;touch-action:none}
+.rs::after{content:"";position:absolute;inset-block:0;inset-inline-start:4px;width:2px;background:transparent;transition:background-color .15s}
+.rs:hover::after,.rs.on::after,.rs:focus-visible::after{background:var(--accent-bg-color)}
+.rs:focus-visible{outline:none}
+.main>.hb{position:relative;z-index:6}
+/* اسم المصطلح في منتصف الشريط تمامًا مهما اختلف عدد الأزرار على جانبيه */
+.main>.hb .sp{flex:1}
+.main>.hb h1{position:absolute;inset-inline:0;margin-inline:auto;width:fit-content;max-width:calc(100% - 24rem);pointer-events:none}
+@media(max-width:70em){.main>.hb h1{max-width:calc(100% - 16rem)}}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.hb{display:flex;align-items:center;gap:.4rem;height:2.9rem;padding:0 .5rem;background:var(--headerbar-bg-color);box-shadow:0 1px 0 var(--headerbar-shade-color);flex:none}
+.side .hb{background:transparent;box-shadow:none}
+.hb h1{flex:1;margin:0;font-size:.9rem;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2rem;padding:0 .8rem;border:0;border-radius:var(--r-widget);background:var(--gl-fill);font-weight:600;font-size:.8rem;cursor:pointer;transition:background-color .2s;white-space:nowrap;text-decoration:none;color:inherit}
+.btn:hover{background:var(--gl-fill-hover)}
+.btn.ic{width:2rem;padding:0}
+.btn.pri{background:var(--accent-bg-color);color:var(--accent-fg-color)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.pri:disabled{filter:none;background:var(--gl-fill);color:inherit;opacity:.5;cursor:default}
+.btn.bad{background:var(--destructive-bg-color);color:#fff}
+.btn.flat{background:transparent}.btn.flat:hover{background:var(--gl-fill)}
+.btn[hidden]{display:none}
+
+/* الشريط الجانبي */
+.search{margin:.2rem .6rem .4rem}
+.stg{padding:0 .6rem .5rem}
+.gl-seg button:focus-visible{outline:none}
+/* في الشريط الجانبي: شبكة ٢×٢ بأعمدة متساوية ما دام ضيقًا (كل كبسولة تملأ حصتها كما في الهاتف بالموقع)، وسطر واحد إذا اتسع */
+.stg .gl-brk{display:none}
+.stg .gl-seg{display:grid;grid-template-columns:1fr 1fr;gap:.15rem;width:100%;overflow:visible;border-radius:var(--gl-radius-card)}
+.stg .gl-seg>button{display:block;min-width:0;height:1.9rem;line-height:1.9rem}
+.stg .gl-seg>button::before{display:none}
+/* فاصل بين عمودي الشبكة في كل صف كما في الصف الواحد؛ يختفي على جانبي النشط أو المحوم/المركّز كما في widgets.css */
+.stg .gl-seg>button:nth-of-type(even)::before{display:block;inset-inline-start:-.075rem;top:25%;height:50%}
+.stg .gl-seg>button:nth-of-type(n+2):is([aria-current=page],:hover,:focus-visible)::before,
+.stg .gl-seg>button:is([aria-current=page],:hover,:focus-visible)+button:nth-of-type(n+2)::before,
+.stg .gl-seg>button:is([aria-current=page],:hover,:focus-visible)+i+button::before{display:none}
+.stg .gl-stage-pill{width:100%;height:1.9rem;min-width:0;padding:0 .5rem;gap:.35rem;overflow:hidden}
+.stg .gl-stage-pill .gl-l{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stg .gl-stage-pill .gl-n{flex:none}
+@container side (min-width:33rem){
+  .stg .gl-seg{display:flex;width:fit-content;gap:.15rem .3rem;overflow-x:auto;border-radius:var(--gl-radius-pill)}
+  .stg .gl-seg>button{display:inline-flex;height:auto;line-height:1.2rem}
+  .stg .gl-seg>button:nth-of-type(n+2)::before{display:block;inset-inline-start:-.15rem}
+  .stg .gl-stage-pill{width:auto;height:auto;padding:.25rem .9rem;overflow:visible}
+}
+.btn:disabled:not(.pri){opacity:.4;cursor:default;pointer-events:none}
+.list{flex:1;overflow:auto;padding:.25rem .6rem .6rem;margin:0;list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.list li button{display:block;width:100%;padding:.45rem .8rem;border:0;border-radius:var(--r-widget);-webkit-appearance:none;appearance:none;background:transparent;box-shadow:none;text-align:start;cursor:pointer;line-height:1.5}
+.list li button:hover{background:var(--gl-fill)}
+.list li button[aria-current=true]{background:var(--gl-toggle-active);box-shadow:0 0 0 2px var(--accent-color)}
+.list .t{display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;direction:ltr;unicode-bidi:plaintext}
+.list .s{display:block;font-size:.72rem;opacity:var(--dim-opacity);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent-bg-color);flex:none}
+/* كبسولات الحالة: جديد (أخضر) · معدَّل (أزرق) · منقول (برتقالي) · مُعاد تسميته (بنفسجي) · محذوف (أحمر) */
+.pill{display:inline-flex;align-items:center;padding:.02rem .6rem;border-radius:var(--r-pill);font-size:.68rem;font-weight:700;line-height:1.6;white-space:nowrap;direction:rtl;unicode-bidi:isolate;flex:none;color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 32%,transparent)}
+.pill.n{--pc:var(--success-color)}.pill.m{--pc:var(--accent-color)}.pill.v{--pc:var(--warning-color)}.pill.r{--pc:var(--purple-color)}.pill.d{--pc:var(--destructive-color)}
+.list .pills{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.2rem;margin-left:auto;max-width:65%}.list .nm{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.list button.gone .nm{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--destructive-color) 60%,transparent);opacity:var(--dim-opacity)}
+h1.gone{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--destructive-color) 60%,transparent)}
+.grp[inert]{opacity:.45}
+svg.mir{transform:scaleX(-1)}
+.er{position:relative}
+.fr{display:inline-flex;align-items:center;gap:.25rem;padding:.05rem .6rem;border:0;border-radius:var(--r-pill);background:var(--gl-fill);font-size:.68rem;font-weight:700;line-height:1.5;cursor:pointer;white-space:nowrap}
+.fr:hover{background:var(--gl-fill-hover)}
+.fr[hidden]{display:none}
+.fr svg.i{width:.8rem;height:.8rem}
+.er>.fr{position:absolute;top:.3rem;inset-inline-end:.7rem}
+.row2 .fr{margin-inline-start:auto}
+#rev .chg{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;padding:.5rem 1rem;white-space:normal;background:var(--card-bg-color);border-bottom:1px solid var(--card-shade-color);font-size:.72rem}
+#rev .chg .chip{display:inline-flex;align-items:center;gap:.3rem}
+#rev .chg .chip svg.i{width:.8rem;height:.8rem}
+.banner .acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.6rem}
+.banner .btn{background:color-mix(in srgb,currentColor 14%,transparent)}
+.banner .btn svg.i{flex:none}
+.banner .btn:hover{background:color-mix(in srgb,currentColor 24%,transparent)}
+.toast.on{pointer-events:auto}
+.toast button{margin-inline-start:.8rem;padding:0 .8rem;min-height:1.6rem;border:0;border-radius:var(--r-pill);background:rgb(255 255 255/20%);color:#fff;font-weight:700;font-size:.78rem;cursor:pointer}
+.toast button:hover{background:rgb(255 255 255/32%)}
+.wrn{display:inline-flex;align-items:center;justify-content:center;width:1rem;height:1rem;border-radius:50%;background:var(--destructive-bg-color);color:#fff;font:700 .65rem/1 system-ui;flex:none}
+.empty{padding:2rem 1rem;text-align:center;opacity:var(--dim-opacity)}
+.list li.empty{display:block}
+.list li.hint button{background:transparent;box-shadow:none;color:var(--accent-color);font-size:.75rem;text-align:center;opacity:1}
+
+/* المحتوى */
+.scroll{flex:1;overflow:auto;scroll-padding-top:calc(var(--stk-h,0px) + .6rem)}
+.page{max-width:44rem;margin:0 auto;padding:0 1rem 3rem}
+.status{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;height:100%;padding:2rem;text-align:center}
+.status svg{width:4rem;height:4rem;opacity:.4;stroke-width:1.4}
+.status h2{margin:0;font-size:1.5rem}
+.status p{margin:0 0 .6rem;max-width:26rem}
+.status .row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.stk{position:sticky;top:0;z-index:4;margin:0 -1rem;padding:.7rem 1rem;background:var(--window-bg-color);box-shadow:0 1px 0 var(--headerbar-shade-color)}
+.stk #msgs{max-height:9rem;overflow:auto}
+.stk:has(#msgs:empty){padding:0;box-shadow:none}.stk #msgs:empty{margin:0}
+.stk .banner{margin:0}.stk .banner+.banner{margin-top:.4rem}
+.pvs{display:none;position:relative;container:pv/inline-size;flex-direction:column;min-width:0;min-height:0;background:var(--sidebar-bg-color);border-inline-start:1px solid var(--headerbar-shade-color)}
+.pvs .hb{background:transparent;box-shadow:none}
+.pvs .hb h2{flex:1;margin:0;font-size:.9rem;font-weight:700;text-align:center}
+.pv{flex:1;min-height:0;overflow:auto;padding:.4rem .6rem 1.2rem;scrollbar-width:thin;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.4rem),transparent);mask-image:linear-gradient(#000 calc(100% - 1.4rem),transparent)}
+.prs{display:none;position:absolute;inset-block:0;inset-inline-start:-5px;width:10px;cursor:col-resize;z-index:6;touch-action:none}
+.prs::after{content:"";position:absolute;inset-block:0;inset-inline-start:4px;width:2px;background:transparent;transition:background-color .15s}
+.prs:hover::after,.prs.on::after,.prs:focus-visible::after{background:var(--accent-bg-color)}
+.prs:focus-visible{outline:none}
+@media(min-width:70.01em){
+.app:has(#pane .page){grid-template-columns:var(--side-w,22rem) minmax(0,1fr) minmax(0,min(var(--pv-w,26rem),45vw))}
+.app[data-side=hidden]:has(#pane .page){grid-template-columns:minmax(0,1fr) minmax(0,min(var(--pv-w,26rem),45vw))}
+.app:has(#pane .page) .pvs{display:flex}.app:has(#pane .page) .prs{display:block}}
+.grp{margin:1.3rem 0 0}
+.grp>h3{margin:0 .3rem .1rem;font-size:.85rem;font-weight:700}
+.grp>p{margin:0 .3rem .4rem;font-size:.75rem;opacity:var(--dim-opacity)}
+.box{background:var(--card-bg-color);color:inherit;border-radius:var(--r-card);box-shadow:var(--gl-card-shadow);overflow:hidden}
+.box>*+*{border-top:1px solid var(--card-shade-color)}
+.er{display:block;padding:.35rem 1rem .45rem;cursor:text;border-radius:0}
+.er:focus-within{outline:2px solid var(--accent-color);outline-offset:-2px}
+.box>.er:first-child{border-start-start-radius:var(--r-card);border-start-end-radius:var(--r-card)}
+.box>.er:last-child{border-end-start-radius:var(--r-card);border-end-end-radius:var(--r-card)}
+.box>.er:only-child{border-radius:var(--r-card)}
+.two>.er:first-child{border-start-start-radius:var(--r-card)}
+.two>.er:last-child{border-start-end-radius:var(--r-card)}
+.er>span{display:block;font-size:.7rem;font-weight:700;opacity:var(--dim-opacity)}
+.er input,.er textarea{display:block;width:100%;padding:0;border:0;outline:0;background:transparent;line-height:1.9;resize:vertical}
+.er textarea{min-height:3.2rem}
+.er .ltr{direction:ltr;text-align:start}
+.two{display:grid;grid-template-columns:1fr 1fr 1fr}
+.two>*+*{border-inline-start:1px solid var(--card-shade-color)}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.5rem 1rem}
+.row2{flex-wrap:wrap}.row2 .gl-seg{margin:0;border-radius:var(--r-pill);order:3;flex:1 1 100%;width:100%;display:flex}.row2 .gl-seg>button{flex:1 1 0;min-width:0;display:block;height:1.9rem;line-height:1.9rem}.row2 .gl-seg>button::before{top:.45rem;bottom:.45rem}.row2 .gl-stage-pill{width:100%;height:1.9rem;min-width:0;padding:0 .5rem;overflow:hidden}.row2 .gl-stage-pill .gl-l{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;padding:.5rem 1rem}
+.chip{padding:.05rem .7rem;border:0;border-radius:var(--r-pill);background:var(--gl-fill);font-size:.75rem;cursor:pointer}
+.chip:hover{background:var(--gl-fill-hover)}
+.chips .lbl2{font-size:.7rem;opacity:var(--dim-opacity);align-self:center;margin-inline-end:.2rem}
+.chips .brk{flex:0 0 100%;height:0;margin:0}
+.chip.mk{font-family:"Cascadia Mono",ui-monospace,monospace;font-size:.68rem;direction:ltr}
+.fn{padding:.5rem 1rem;font-size:.72rem;direction:ltr;text-align:start;opacity:var(--dim-opacity);word-break:break-all}
+.fn .ren{display:block;direction:rtl;color:var(--warning-color);opacity:1}
+.banner{margin:.8rem 0 0;padding:.6rem 1rem;border-radius:var(--r-card);font-size:.8rem;background:color-mix(in srgb,var(--destructive-color) 14%,transparent)}
+.banner.w{background:color-mix(in srgb,var(--warning-color) 16%,transparent)}
+.banner b{display:block;margin-bottom:.1rem}
+.hl{position:relative}
+.hlb,.hl textarea{margin:0;padding:0;border:0;font:inherit;line-height:1.9;white-space:pre-wrap;overflow-wrap:break-word;text-align:start;letter-spacing:normal}
+.er textarea[dir=auto]{text-align:start}
+.hlb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hl textarea{position:relative;background:transparent;color:transparent;caret-color:var(--window-fg-color)}
+.hl textarea::selection{background:color-mix(in srgb,var(--accent-bg-color) 35%,transparent);color:transparent}
+.hlb .miss{color:var(--destructive-color)}
+.banner div+div{margin-top:.2rem}
+.banner[hidden]{display:none}
+
+/* معاينة البطاقة: بطاقة الموقع نفسها (.gl-terms في widgets.css) يبنيها الكود نفسه الذي يبني الموقع */
+.pv .gl-terms article{margin:.4rem 0}
+/* الفاصل كما في الموقع (.md-typeset hr في قالب Zensical): خط بعرض ٠٫٠٥rem بلون الظل، بلا إطار المتصفح المنقوش */
+.pv hr{box-sizing:initial;display:flow-root;height:.05rem;margin:1.5em 0;padding:0;overflow:visible;border:0;border-bottom:.05rem solid var(--shade-color)}
+.pv .gl-note blockquote[lang=en]{direction:ltr;text-align:start}
+.pv .ph{margin:.4rem;padding:1.2rem;text-align:center;opacity:var(--dim-opacity);border-radius:var(--r-card);background:var(--card-bg-color);box-shadow:var(--gl-card-shadow)}
+
+/* مراجعة ما سيُحفَظ: حوار عائم (AdwDialog) وقائمة محاطة (boxed list) صفوفها AdwActionRow بخانة اختيار */
+#rev{width:fit-content;min-width:min(32rem,calc(100% - 2rem));max-width:min(70rem,calc(100% - 2rem))}
+#rev .dsc,#rev .kill,#rev .df,#refs .dsc{width:0;min-width:100%}
+#rev .dh,#refs .dh{display:grid;grid-template-columns:2rem 1fr 2rem;align-items:center;margin:-.4rem -.4rem .4rem}
+#rev .dh h2,#refs .dh h2{margin:0;text-align:center;font-size:1rem}
+#rev .dsc,#refs .dsc{margin:0 0 .8rem;text-align:center;font-size:.85rem}
+#rev .all,#refs .all{display:flex;align-items:center;gap:.6rem;margin:0 .2rem .5rem;font-size:.85rem;cursor:pointer}
+#rev .items,#refs .items{max-height:50vh;overflow:auto}
+#rev .rw,#refs .rw{display:flex;align-items:center;gap:.15rem;padding-inline-end:.7rem}
+#rev .ih,#refs .ih{flex:1;min-width:0;display:flex;align-items:center;gap:.8rem;padding:.55rem 1rem;cursor:pointer}
+#rev .tx,#refs .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+#rev .t,#refs .t{font-size:.85rem;direction:ltr;unicode-bidi:plaintext;text-align:right}
+#rev .s,#refs .s{font-size:.72rem;opacity:var(--dim-opacity);direction:ltr;unicode-bidi:plaintext;text-align:right;overflow-wrap:anywhere}
+#rev .s.r,#refs .s.r{direction:rtl;unicode-bidi:isolate}
+#refs .s.hit{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;opacity:1;margin-top:.15rem}
+#refs .hk{display:inline-flex;align-items:baseline;gap:.35rem;padding:0 .6rem;border-radius:var(--r-pill);unicode-bidi:isolate;font-size:.75rem;line-height:1.6;background:var(--gl-fill)}
+#refs .hk bdi{font-family:"Cascadia Mono",ui-monospace,monospace}
+#refs .hk.o{color:var(--destructive-color);background:color-mix(in srgb,var(--destructive-color) 12%,transparent)}
+#refs .hk.o bdi,#refs .hk.o .lt{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--destructive-color) 60%,transparent)}
+#refs .hk.n{color:var(--success-color);background:color-mix(in srgb,var(--success-color) 14%,transparent)}
+#refs .ar{opacity:var(--dim-opacity)}
+#rev .s.er{opacity:1;color:var(--destructive-color);direction:rtl;text-align:right}
+#rev .pills{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem;flex:none;max-width:14rem}
+#rev .s.wn{opacity:1;color:var(--warning-color);direction:rtl;text-align:right}
+#rev .gone .t{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--destructive-color) 60%,transparent)}
+#rev .kill{margin:0 0 .5rem;font-size:.8rem;font-weight:700;color:var(--destructive-color);text-align:center}
+#rev .kill[hidden]{display:none}
+#rev .exp,#rev .rvt,#rev .go{margin-inline-end:.2rem}#rev .go{margin-inline-start:.2rem}
+#refs{width:fit-content;min-width:min(30rem,calc(100% - 2rem));max-width:min(48rem,calc(100% - 2rem))}
+#refs .go{margin-inline:.2rem}#refs [hidden]{display:none}
+#rev .exp svg{transition:transform .2s}
+#rev .exp[aria-expanded=true] svg{transform:rotate(180deg)}
+#rev .df{max-height:14rem;overflow:auto;background:var(--card-shade-color);font-size:.75rem}
+#rev .df[hidden]{display:none}
+#rev .df div{padding:0 1rem;white-space:pre-wrap;unicode-bidi:plaintext;line-height:1.7;min-height:1.7em}
+#rev .df .p{background:color-mix(in srgb,var(--success-color) 18%,transparent)}
+#rev .df .m{background:color-mix(in srgb,var(--destructive-color) 16%,transparent);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--destructive-color) 50%,transparent)}
+dialog{border:0;border-radius:var(--r-card);padding:1.2rem;max-width:24rem;width:calc(100% - 2rem);background:var(--window-bg-color);color:inherit;box-shadow:0 8px 30px rgb(0 0 6/30%)}
+dialog::backdrop{background:rgb(0 0 6/40%)}
+dialog h2{margin:0 0 .3rem;font-size:1.1rem}
+dialog .row{display:flex;gap:.5rem;margin-top:1rem}dialog .row .btn{flex:1}
+dialog .search{margin:.6rem 0}
+dialog .list{max-height:18rem;padding:.2rem;margin:0 -.2rem}
+.toast{position:fixed;z-index:60;inset-inline:0;bottom:1.2rem;margin:auto;width:fit-content;max-width:90vw;padding:.5rem 1.2rem;border-radius:var(--r-pill);background:#2e2e32;color:#fff;font-weight:600;font-size:.8rem;box-shadow:0 2px 8px rgb(0 0 6/35%);opacity:0;transform:translateY(.5rem);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:none}
+.back,.pvt,.pvx,.pvb{display:none}
+@media(max-width:70em){
+.app{grid-template-columns:1fr}.rs,#tog{display:none}
+/* المعاينة شريط جانبي منزلق (في الجهة نفسها التي يقع فيها عمودها في التخطيط العريض: طرف السطر، أي اليسار في RTL)؛ يفتحه زر الترويسة ويغلقه زر × أو الستار أو Esc */
+body[data-v=edit] .pvt,.pvx{display:inline-flex}
+.pvs{display:flex;position:fixed;z-index:40;inset-block:0;inset-inline-end:0;width:min(26rem,88vw);border-inline-start:0;background:var(--window-bg-color);box-shadow:0 0 30px rgb(0 0 6/30%);transform:translateX(-105%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+body[data-pv=open] .pvs{transform:none;visibility:visible;transition:transform .25s}
+.pvb{display:block;position:fixed;inset:0;z-index:39;background:rgb(0 0 6/40%);opacity:0;pointer-events:none;transition:opacity .25s}
+body[data-pv=open] .pvb{opacity:1;pointer-events:auto}
+body[data-v=list] .main,body[data-v=edit] .side{display:none}
+.back{display:inline-flex}
+.two{grid-template-columns:1fr}.two>*+*{border-inline-start:0;border-top:1px solid var(--card-shade-color)}
+.row2{flex-direction:row;align-items:center}.row2 .gl-seg{margin:0;border-radius:var(--r-card);display:grid;grid-template-columns:1fr 1fr;gap:.15rem}.row2 .gl-seg>button::before{display:none}.row2 .gl-seg>button:nth-of-type(even)::before{display:block;inset-inline-start:-.075rem;top:25%;height:50%}
+.row2 .gl-seg>button:nth-of-type(even):is([aria-current=page],:hover,:focus-visible)::before,.row2 .gl-seg>button:is([aria-current=page],:hover,:focus-visible)+button:nth-of-type(even)::before{display:none}
+.hb .lbl{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-v="list">
+<div class="app">
+<aside class="side">
+  <div class="hb">
+    <button class="btn ic flat" id="reload" title="أعد تحميل المعجم من القرص" disabled><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg></button>
+    <h1>محرِّر المعجم</h1>
+    <button class="btn ic flat" id="theme" type="button"><svg class="i" viewBox="0 0 24 24"></svg></button>
+    <button class="btn ic flat" id="new" title="أضف مصطلحًا" disabled><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+  <div class="gl-field search"><input type="search" id="q" dir="rtl" placeholder="ابحث بالعربية أو الإنجليزية" aria-label="ابحث بالعربية أو الإنجليزية" autocomplete="off"><button type="button" class="gl-clear" aria-label="امسح البحث" hidden>×</button></div>
+  <nav class="stg" aria-label="مراحل المعجم"><div class="gl-seg" id="stages"></div></nav>
+  <ul class="list" id="list"></ul>
+  <div class="rs" id="rs" role="separator" aria-orientation="vertical" aria-label="عرض الشريط الجانبي" tabindex="0" title="اسحب لتغيير العرض، وانقر مَرَّتين للإعادة"></div>
+</aside>
+<main class="main">
+  <div class="hb">
+    <button class="btn ic flat" id="tog" title="أخفِ الشريط الجانبي" aria-expanded="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+    <button class="btn ic flat back" id="back" title="ارجع"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <h1 id="title" class="mono">&nbsp;</h1><span class="sp" aria-hidden="true"></span>
+    <button class="btn ic flat pvt" id="pvt" title="أظهر المعاينة" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+    <button class="btn ic flat" id="gh" title="افتح في GitHub" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button>
+    <button class="btn flat" id="rv" title="تراجع" hidden><svg class="i mir" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg><span class="lbl">تراجع</span></button>
+    <button class="btn ic flat" id="del" title="احذف المصطلح" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+    <button class="btn pri" id="save" disabled><svg class="i" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"/></svg><span class="lbl" id="saveL">راجع واحفظ</span></button>
+  </div>
+  <div class="scroll" id="pane"></div>
+</main>
+<aside class="pvs" aria-label="المعاينة">
+  <div class="prs" id="prs" role="separator" aria-orientation="vertical" aria-label="عرض المعاينة" tabindex="0" title="اسحب لتغيير العرض، وانقر مَرَّتين للإعادة"></div>
+  <div class="hb"><button type="button" class="btn ic flat pvx" id="pvx" title="أغلق المعاينة" aria-label="أغلق المعاينة"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button><h2>المعاينة</h2></div>
+  <div class="pv" id="pv"></div>
+</aside>
+</div>
+<div class="pvb" id="pvb"></div>
+<dialog id="rev">
+  <div class="dh"><span></span><h2>مراجعة ما سيُحفَظ</h2><button class="btn ic flat" id="revX" title="أغلق" aria-label="أغلق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <p class="dsc dim">هذه تغييراتك المُعَلَّقة. اختر ما تريد حفظه الآن، وما تتركه يبقى مُعَلَّقًا ولا يُحفَظ.</p>
+  <p class="kill" id="revKill" hidden></p>
+  <label class="all"><input type="checkbox" class="gl-check" id="revAll"><span>تحديد الكُلِّ</span></label>
+  <div class="box items" id="revL"></div>
+  <div class="row"><button class="btn" id="revNo">ألغِ</button><button class="btn" id="revUndo">تراجع</button><button class="btn pri" id="revYes">احفظ</button></div></dialog>
+<dialog id="pick"><h2>اختر مصطلحًا</h2>
+  <div class="gl-field search"><input type="search" id="pq" dir="rtl" placeholder="ابحث في المصطلحات" aria-label="ابحث في المصطلحات" autocomplete="off"><button type="button" class="gl-clear" aria-label="امسح البحث" hidden>×</button></div>
+  <ul class="list" id="pl"></ul>
+  <div class="row"><button class="btn" id="pc">ألغِ</button></div></dialog>
+<dialog id="refs">
+  <div class="dh"><span></span><h2 id="refsT"></h2><button class="btn ic flat" id="refsX" title="أغلق" aria-label="أغلق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <p class="dsc dim" id="refsD"></p>
+  <label class="all" id="refsAllL"><input type="checkbox" class="gl-check" id="refsAll"><span>تحديد الكُلِّ</span></label>
+  <div class="box items" id="refsL"></div>
+  <div class="row"><button class="btn" id="refsNo">أغلق</button><button class="btn pri" id="refsYes">حَدِّث الروابط</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<template id="tpl-empty"><div class="status">
+<svg class="i" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+<h2>الخادوم المحلي غير متصل</h2>
+<p></p>
+<div class="row"><bdi dir="ltr" class="mono">python scripts/serve_editor.py</bdi></div></div></template>
+
+<template id="tpl-blank"><div class="status">
+<svg class="i" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5zM14 2v6h6M8 13h8M8 17h8"/></svg>
+<h2>المعجم فارغ</h2>
+<p>لا ملفات في <bdi dir="ltr" class="mono">glossary/</bdi> على القرص؛ أضف مصطلحًا لتبدأ.</p>
+<div class="row"><button class="btn pri" data-a="new">أضف مصطلحًا</button></div></div></template>
+
+<template id="tpl-pick"><div class="status">
+<svg class="i" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5zM14 2v6h6M8 13h8M8 17h8"/></svg>
+<h2>اختر مصطلحًا</h2>
+<p>اختر مصطلحًا من القائمة لتُحَرِّرَه، أو أضف مصطلحًا جديدًا.</p>
+<div class="row"><button class="btn pri" data-a="new">أضف مصطلحًا</button></div></div></template>
+
+<template id="tpl-edit"><div class="page">
+<div class="stk" id="stk"><div id="msgs"></div></div>
+<section class="grp"><h3>المصطلح</h3><p>اسم الملف يُشتَقُّ من هذه الحقول.</p>
+<div class="box"><div class="two">
+<label class="er"><span>المصطلح الإنجليزي</span><input class="ltr" data-f="t" autocomplete="off" spellcheck="false"></label>
+<label class="er"><span>صيغة ثانية (اختياري)</span><input class="ltr" data-f="alt" autocomplete="off" spellcheck="false"></label>
+<label class="er"><span>الاختصار (اختياري)</span><input class="ltr" data-f="short" autocomplete="off" spellcheck="false"></label></div>
+<div class="row2"><span>المرحلة</span><div class="gl-seg" id="stSel" role="group" aria-label="المرحلة"></div></div>
+<div class="fn mono" id="fn"></div></div></section>
+<section class="grp"><h3>الترجمة المختصرة</h3><p>سطر لكُلِّ صيغة، وينتهي كُلُّ سطر بنقطة.</p>
+<div class="box"><label class="er"><span>الأسطر</span><div class="hl"><div class="hlb" dir="auto" aria-hidden="true"></div><textarea dir="auto" data-f="trans" rows="4" placeholder="اسم: إيداع (ج: إيداعات)."></textarea></div></label>
+<div class="chips" id="ins"></div></div></section>
+<section class="grp"><h3>الشرح</h3><p>سبب اختيار اللفظ وأمثلته.</p>
+<div class="box"><label class="er"><span>الفقرات</span><div class="hl"><div class="hlb" dir="auto" aria-hidden="true"></div><textarea dir="auto" data-f="expl" rows="6"></textarea></div></label>
+<div class="chips" id="fx"></div></div></section>
+<section class="grp"><h3>مصطلحات مرتبطة</h3>
+<div class="box"><label class="er"><span>انظر أيضًا (مصطلح إنجليزي في كُلِّ سطر)</span><div class="hl"><div class="hlb ltr" aria-hidden="true"></div><textarea class="ltr" data-f="rel" rows="2" spellcheck="false"></textarea></div></label>
+<div class="chips" id="relfx"></div>
+<label class="er"><span>صيغ إملائية أخرى للبحث (سطر لكُلِّ صيغة، لا تظهر في البطاقة)</span><textarea class="ltr" data-f="sp" rows="1" spellcheck="false"></textarea></label></div></section>
+</div></template>
+
+<script src="../../javascripts/widgets.js"></script>
+<script>
+const CORE=(function(){
+'use strict';
+  var H = '[ \\t\\u00a0\\u1680\\u180e\\u2000-\\u200a\\u202f\\u205f\\u3000]';
+  var LINKS_SHORT = {
+    'لسان': function (x) { return 'https://wiki.dorar-aliraq.net/lisan-alarab/' + x; },
+    'سوري': function (x) { return 'https://scs.org.sy/scs/qamous/search?q=scs/qamous/showterm/' + x; },
+    '٠٠سوري': function (x) { return 'https://archive.org/details/SOI2000ENAR/page/' + x + '/mode/1up'; },
+    '١٢مصري': function (x) { return 'https://archive.org/details/CAI2012AREN/page/' + x + '/mode/1up'; },
+    'تنسيق': function (x) { return 'https://archive.org/details/BUR2000ENFRAR/page/' + x + '/mode/1up'; },
+    'عربآيز': function (x) { return 'https://www.arabeyes.org/techdict:' + x; },
+    'مصطلح': function (x) { return 'https://mostalah.org/search?q=' + x; }
+  };
+  var SHORTLINK = Object.keys(LINKS_SHORT).sort().join('|');
+
+  function YsmarkError(msg) { this.message = msg; this.name = 'YsmarkError'; }
+  YsmarkError.prototype = Object.create(Error.prototype);
+
+  function rx(src, flags) { return new RegExp(src, flags || 'g'); }
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function parseLine(s) {
+    s = s.replace(/</g, '\x02').replace(/>/g, '\x03');
+    s = s.replace(/\*\*(.*?)\*\*/g, function (m, a) { return '<strong>' + a + '</strong>'; });
+    s = s.replace(/\x02\x02([^:>]+)::([^:>]+)\x03\x03/g, function (m, a, b) { return '<a href="#' + b + '">' + a + '</a>'; });
+    s = s.replace(/\x02\x02::(.*?)\x03\x03/g, function (m, a) { return '<a dir="ltr" href="#' + a + '"><<title_of:' + a + '>></a>'; });
+    s = s.replace(/\x02\x02([^|\x03]*)[|]{2}([^|\x03]*)\x03\x03/g, function (m, a, b) { return '<a rel="noreferrer noopener" href="' + b + '">' + a + '</a>'; });
+    s = s.replace(/\x02\x02(.*?)\x03\x03/g, function (m, a) { return '<a dir="ltr" rel="noreferrer noopener" href="' + a + '">' + a + '</a>'; });
+    s = s.replace(rx('(<a[^<>]*href=")(' + SHORTLINK + '):([^"]+)'), function (m, a, k, x) { return a + LINKS_SHORT[k](x); });
+    s = s.replace(/\{\{##(.*?)##\}\}/g, function (m, a) { return '<span dir="ltr" style="font-variant:small-caps">' + a + '</span>'; });
+    s = s.replace(/\{\{(.*?)\}\}/g, function (m, a) { return '<span dir="ltr">' + a + '</span>'; });
+    s = s.replace(/``(.*?)``/g, function (m, a) { return '<code dir="ltr">' + a + '</code>'; });
+    s = s.replace(/~~(.*?)~~/g, function (m, a) { return '<s>' + a + '</s>'; });
+    s = s.replace(/\x02/g, '&lt;').replace(/\x03/g, '&gt;');
+    s = s.replace(/(?<=.)\+\+(?=.)/g, '&nbsp;');
+    // في بايثون يطابق $ قبل آخر سطر جديد إن وُجد
+    s = s.charAt(s.length - 1) === '\n' ? s.slice(0, -1) + '<br>\n' : s + '<br>';
+    return s.replace(rx(H + '+'), ' ');
+  }
+
+  function trimTrailingEmpty(lines) {
+    while (lines.length && lines[lines.length - 1] === '') lines.pop();
+    return lines;
+  }
+
+  function transformSeeAlso(t) {
+    var items = [];
+    trimTrailingEmpty(t.split('\n')).forEach(function (l) {
+      if (rx('#' + H, '').test(l)) return;
+      l = l.replace('<br>', '').replace(/ /g, '_');
+      items.push('  <li><a dir="ltr" href="#' + l + '"><<title_of:' + l + '>></a></li>');
+    });
+    return '<p class="seealso">انظر أيضا:</p><ul>\n' + items.join('\n') + '\n</ul>';
+  }
+
+  function transformExternalResources(t) {
+    var items = [];
+    trimTrailingEmpty(t.split('\n')).forEach(function (l) {
+      var s = l.replace('<br>', '').replace(/^\s+/, ''), i = s.search(/\s/);
+      var parts = i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i).replace(/^\s+/, '')];
+      items.push('  <li><a rel="noreferrer noopener" href="' + parts[0] + '">' + parts[1] + '</a></li>');
+    });
+    return '<p class="seealso">اقرأ للاستزادة:</p><ul class="ext">\n' + items.join('\n') + '\n</ul>';
+  }
+
+  function blockquote(t, lang) {
+    t = t.replace(/<br>\n$/, '');
+    return '<blockquote' + (lang ? ' lang="' + lang + '"' : '') + '>\n' + t + '\n</blockquote>';
+  }
+
+  function transformList(t) {
+    t = t.replace(rx('^<p>--' + H + '+(.*)</p>$', 'gm'), function (m, a) { return '<li>' + a + '</li>'; });
+    t = t.replace(rx('^<p><strong></strong></p>\\n(.*?)(?=\\n<p><strong></strong></p>$|\\n<li>|\\n?(?![\\s\\S]))', 'gms'),
+      function (m, a) { return '<li>' + a + '</li>'; });
+    return t;
+  }
+
+  var LIST_OPEN = '<p>(?:\\[\\[(?:[^";]*?)\\]\\]<br>\\n)?(?:[#]{2}|[+]{2})\\(\\(</p>';
+  var LIST_BODY = '((?:(?!' + LIST_OPEN + ').)*?)';
+  function listPattern(open, close, pre) {
+    return rx(pre + esc(open) + '</p>' + LIST_BODY + '<p>' + esc(close) + '</p>', 'gms');
+  }
+  var LISTS = (function () {
+    var preTypeStart = '<p>\\[\\[([^";\\[\\]]*?);([0-9]+)\\]\\]<br>\\n';
+    var preType = '<p>\\[\\[([^";\\[\\]]*?)\\]\\]<br>\\n';
+    var preStart = '<p>\\[\\[;([0-9]+)\\]\\]<br>\\n';
+    var ol = ['##((', '))##'], ul = ['++((', '))++'];
+    return [
+      [listPattern(ol[0], ol[1], preTypeStart), function (m, a, b, c) { return '<ol start="' + b + '" style="list-style-type:' + a + '">' + transformList(c) + '</ol>'; }],
+      [listPattern(ol[0], ol[1], preType), function (m, a, b) { return '<ol style="list-style-type:' + a + '">' + transformList(b) + '</ol>'; }],
+      [listPattern(ol[0], ol[1], preStart), function (m, a, b) { return '<ol start="' + a + '">' + transformList(b) + '</ol>'; }],
+      [listPattern(ul[0], ul[1], preType), function (m, a, b) { return '<ul style="list-style-type:' + a + '">' + transformList(b) + '</ul>'; }],
+      [listPattern(ol[0], ol[1], '<p>'), function (m, a) { return '<ol>' + transformList(a) + '</ol>'; }],
+      [listPattern(ul[0], ul[1], '<p>'), function (m, a) { return '<ul>' + transformList(a) + '</ul>'; }]
+    ];
+  })();
+
+  function subn(r, pat, fn) {
+    var n = 0;
+    r = r.replace(pat, function () { n++; return typeof fn === 'function' ? fn.apply(null, arguments) : fn; });
+    return [r, n];
+  }
+
+  function transformPara(t) {
+    var r = '<p>' + t.split('<br>\n<br>\n').join('</p>\n\n<p>') + '</p>';
+    r = r.replace(/<br>\n<\/p>$/, '</p>');
+    r = r.replace(rx('<p>' + H + '*<br>\\n'), '<p>');
+    r = r.replace(rx('<p>' + H + '*</p>'), '');
+    r = r.split('<p>----</p>').join('<hr>');
+    r = r.replace(/^\n+/, '').replace(/\n+$/, '').replace(/\n\n+/g, '\n');
+    r = r.replace(/<p>::::<br>\n([\s\S]*?)<\/p>/g, function (m, a) { return transformSeeAlso(a); });
+    r = r.replace(/<p>"{4}<br>\n([\s\S]*?)<\/p>/g, function (m, a) { return blockquote(a); });
+    r = r.replace(/<p>'{4}<br>\n([\s\S]*?)<\/p>/g, function (m, a) { return blockquote(a, 'en'); });
+    r = r.replace(/<p>(?:&gt;){4}<\/p>\n([\s\S]*?)\n<p>(?:&lt;){4}<\/p>/g, function (m, a) { return blockquote(a); });
+    r = r.replace(/<p>(?:[{]){4}<\/p>\n([\s\S]*?)\n<p>(?:[}]){4}<\/p>/g, function (m, a) { return blockquote(a, 'en'); });
+    for (;;) {
+      var hit = false;
+      for (var i = 0; i < LISTS.length; i++) {
+        var res = subn(r, LISTS[i][0], LISTS[i][1]);
+        r = res[0];
+        if (res[1]) { hit = true; break; }
+      }
+      if (!hit) {
+        var last = subn(r, /<p>@@@@<\/p>/g, '<div style="margin: -1em"></div>');
+        r = last[0];
+        if (!last[1]) break;
+      }
+    }
+    return r;
+  }
+
+  function basicHtmlToBigHtml(t) {
+    t = t.replace(rx('^<p>==' + H + '*(.*?)</p>', 'gm'), function (m, a) { return '<h2>' + a + '</h2>'; });
+    t = t.replace(rx('^<p>==' + H + '*(.*?)<br>\\n', 'gm'), function (m, a) { return '<h2>' + a + '</h2>\n<p>'; });
+    t = t.replace(rx('^<p>\\[\\[(.*?)\\]\\]<br>\\n==' + H + '*(.*?)</p>', 'gm'),
+      function (m, a, b) { return '<h2 id="' + a + '"><a HREF="#' + a + '">' + b + '</a></h2>'; });
+    t = t.replace(rx('^<p>\\[\\[(.*?)\\]\\]<br>\\n==' + H + '*(.*?)<br>\\n', 'gm'),
+      function (m, a, b) { return '<h2 id="' + a + '"><a HREF="#' + a + '">' + b + '</a></h2>\n<p>'; });
+    t = t.replace(/^<p>!!!!<br>\n([\s\S]*?)<\/p>/gm, function (m, a) { return transformExternalResources(a); });
+    return t.split('<a HREF=').join('<a href=');
+  }
+
+  function textToHtml(text) {
+    var lines = text.match(/[^\n]*\n|[^\n]+$/g) || [];
+    return basicHtmlToBigHtml(transformPara(lines.map(parseLine).join('')));
+  }
+
+  /** يعيد {html, summary} لملف مصطلح، أو يرمي YsmarkError بنص الخطأ نفسه الذي يظهر في البناء. */
+  function parseEntry(text, name) {
+    text = text.replace(/\r\n?/g, '\n');
+    var html = textToHtml(text);
+    var m = /^<p>([\s\S]*?)<\/p>/.exec(html);
+    if (!m) throw new YsmarkError("'" + name + "': الملف فارغ أو لا يبدأ بفقرة الترجمة");
+    var s = m[1];
+    s = s.replace(/<span dir="ltr">([^<>]*)<\/span><br>/g, '\u2e28$1\u2e29<br>');
+    s = s.replace(/<span dir="ltr">([^<>]*)<\/span> /g, '\u2e28$1\u2e29\u2003');
+    s = s.split('} ').join('}\u2002');
+    s = s.replace(/\{(.*?)\}/g, '\u2997$1\u2998');
+    s = s.replace(/<br>\n?/g, '  ');
+    s = s.replace(/  +/g, '  ');
+    s = s.split('  .  ').join('   ');
+    s = s.replace(/ +$/, '');
+    s = s.split('(ج: ').join('(ج:\u00a0');
+    if (!/(?:\.|\.\)|\u2e29)(?= {2}|(?![\s\S]))/.test(s)) {
+      var bad = s.split(/ {2,3}/).map(function (x) { return '    ' + x; }).join('\n');
+      throw new YsmarkError("ترجمة '" + name + "' فيها سطر لا ينتهي بنقطة:\n" + bad);
+    }
+    var paras = s.split('   ').map(function (p) { return '<p class="main">' + p.split('  ').join('<br>') + '</p>'; });
+    var first = paras.concat(['<hr class="rm">']).join('\n');
+    return { html: first + html.slice(m[0].length), summary: s };
+  }
+
+  var STAGES = [
+    ['agreed', 'المتفق عليها', ''],
+    ['candidate', 'المرشحة للاتفاق', 'candidate.md'],
+    ['experimental', 'التجريبية', 'experimental.md'],
+    ['unstaged', 'المؤجلة', 'unstaged.md']
+  ];
+  var STAGE_FILE = { agreed: 'index.md', candidate: 'candidate.md', experimental: 'experimental.md', unstaged: 'unstaged.md' };
+
+  /** معلومات مصطلح من اسم ملفه ونصه (ما يحسبه load_terms لكل ملف). */
+  function analyze(name, text) {
+    var parts = name.split(',');
+    var t = parts[0], alt = parts[1] || '', short = parts[2] || '';
+    var title = (t + (alt ? ', ' + alt : '') + (short ? ' (' + short + ')' : '')).replace(/_/g, ' ');
+    title = title.replace(/-(?![\p{L}])/gu, '\u2013');
+    var names = [t, alt, short].filter(Boolean);
+    var all = [];
+    names.forEach(function (x) { [x, x.toLowerCase()].forEach(function (y) { if (all.indexOf(y) < 0) all.push(y); }); });
+    var info = { id: t, name: name, title: title, names: names, allterms: all, html: '', summary: '', error: null };
+    try {
+      var p = parseEntry(text, name);
+      info.html = p.html; info.summary = p.summary;
+    } catch (e) {
+      if (!(e instanceof YsmarkError)) throw e;
+      info.error = e.message;
+    }
+    return info;
+  }
+
+  /** يربط الأسماء كلها بمعرّفات مصطلحاتها (links في load_terms). infos بترتيب المراحل ثم أسماء الملفات. */
+  function buildLinks(infos) {
+    var links = {}, byId = {};
+    infos.forEach(function (v) { byId[v.id] = v; });
+    infos.forEach(function (v) { v.allterms.forEach(function (a) { links[a] = v.id; }); });
+    return { links: links, byId: byId };
+  }
+
+  function entryOf(v, ctx) {
+    var h = v.html.replace(/<<title_of:([^<>]+)>>/g, function (m, x) {
+      return Object.prototype.hasOwnProperty.call(ctx.links, x) ? ctx.byId[ctx.links[x]].title : x;
+    });
+    var spellings = [];
+    var m = /<p>####<br>\n([\s\S]*?)<\/p>/.exec(h);
+    if (m) {
+      spellings = m[1].split('<br>\n').filter(Boolean);
+      h = h.replace(/\s*<p>####<br>[\s\S]*?<\/p>\s*/, '');
+    }
+    var anchors = v.allterms.map(function (a) { return '<span class="anch" id="' + a + '">'; }).join('');
+    var closers = v.allterms.map(function () { return '</span>'; }).join('');
+    return {
+      spellings: spellings,
+      entry: '<hr class="rm"><article>' + anchors + '<h2><a dir="ltr" href="#' + v.id + '">' + v.title + '</a></h2>' + closers + '\n' + h + '\n</article>'
+    };
+  }
+
+  function restructure(head, main, rest) {
+    main = main.trim().replace(/<\/p>\s*$/, '');
+    var rows = [];
+    main.split(/<\/p>\s*<p class="main">/).forEach(function (para) {
+      para.split('<br>').forEach(function (line, i) {
+        line = line.trim();
+        if (!line) return;
+        var k = /^<i class="pos">([^<]*?):?<\/i>\s*([\s\S]*)$/.exec(line);
+        var cls = (i === 0 && rows.length) ? ' gl-gap' : '';
+        if (k) rows.push('<tr class="' + cls.trim() + '"><th scope="row">' + k[1].trim() + '</th><td>' + k[2] + '</td></tr>');
+        else rows.push('<tr class="gl-full' + cls + '"><td colspan="2">' + line + '</td></tr>');
+      });
+    });
+    rest = rest.slice(0, rest.lastIndexOf('</article>'));
+    var rel = /<p class="seealso">[\s\S]*?<\/p>\s*<ul>[\s\S]*?<\/ul>/.exec(rest);
+    var footer = '';
+    if (rel) {
+      footer = '<footer class="gl-rel">' + rel[0].replace('انظر أيضا:', 'انظر:') + '</footer>';
+      rest = rest.slice(0, rel.index) + rest.slice(rel.index + rel[0].length);
+    }
+    var note = rest.trim() ? '<div class="gl-note">' + rest.trim() + '</div>' : '';
+    return head + '<table class="gl-def"><tbody>' + rows.join('') + '</tbody></table>' + note + footer + '</article>';
+  }
+
+  /** بطاقة مصطلح واحد كما يبنيها stage_body؛ تعيد {html, warnings}. */
+  function renderCard(v, stage, ctx) {
+    var warnings = [];
+    var e = entryOf(v, ctx).entry;
+    var m = /(<p class="main">)([\s\S]*?)(<hr class="rm">)/.exec(e);
+    var s = m[2].split('<br>').join('\x07');
+    s = s.replace(/(^.*?|\x07.*?)([^:\x07\u2003]+:)(?<!\(ج:)/g, '$1<i class="pos">$2</i>');
+    s = s.split('\x07').join('<br>');
+    s = s.replace(/\u2997.*?\u2998/g, function (x) { return '<i>' + x + '</i>'; });
+    var text = restructure(e.slice(0, m.index), s, e.slice(m.index + m[0].length));
+    text = text.replace(/(<a\b[^>]* href=")#([^"]*)">(.*?)<\/a>/g, function (all, pre, lnk, inner) {
+      if (!Object.prototype.hasOwnProperty.call(ctx.links, lnk)) {
+        warnings.push('رابط إلى مصطلح غير موجود: #' + lnk);
+        return inner === lnk ? inner : inner + ' (' + lnk.replace(/_/g, ' ') + ')';
+      }
+      var t = ctx.links[lnk], st = ctx.stageOf[t];
+      if (st !== stage) return pre + STAGE_FILE[st] + '#' + t + '">' + inner + '</a>';
+      if (t !== lnk) return pre + '#' + t + '">' + inner + '</a>';
+      return all;
+    });
+    // كما في clean() وmain(): بلا أسطر فارغة ولا <hr class="rm">
+    text = text.replace(/<hr class="rm">/g, '').split('\n').filter(function (l) { return l.trim(); }).join('\n');
+    return { html: text, warnings: warnings };
+  }
+
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return String.fromCharCode(0x0660 + +d); }); }
+  function htmlEscape(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+  }
+  function htmlUnescape(s) {
+    return s.replace(/&nbsp;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+      .replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+  }
+
+  /** فهرس مرحلة (toc_html): أزرار المصطلحات مجمَّعة بحسب الحرف الأول. */
+  function tocHtml(ids, byId, spellingsOf) {
+    if (!ids.length) return '';
+    var n = ids.length, seen = {}, out = [];
+    ids.slice().sort(function (a, b) { a = a.toLowerCase(); b = b.toLowerCase(); return a < b ? -1 : a > b ? 1 : 0; })
+      .forEach(function (t) {
+        var c = t.charAt(0);
+        if (n > 100) {
+          c = /[0-9a-b]/.test(c) ? '0–9 A B' : c === 'c' ? 'C' : /[d-h]/.test(c) ? 'D E F G H' : /[i-n]/.test(c) ? 'I J K L M N'
+            : /[opq]/.test(c) ? 'O P Q' : /[rst]/.test(c) ? 'R S T' : 'U V W X Y Z';
+        } else if (n > 17) {
+          c = /[0-9a-c]/.test(c) ? '0–9 A B C' : /[d-n]/.test(c) ? 'D E F G H I J K L M N' : 'O P Q R S T U V W X Y Z';
+        } else c = '';
+        seen[c] = (seen[c] || 0) + 1;
+        var head = c && seen[c] === 1 ? '<h3>' + c + '</h3>\n' : '';
+        var v = byId[t];
+        var plain = htmlUnescape(v.summary.replace(/<[^>]+>/g, ''));
+        var spell = spellingsOf(v).map(function (x) { return x.replace(/ /g, '_'); }).join(' ');
+        out.push(head + '  <a href="#' + t + '" title="' + htmlEscape(plain) + '" data-spell="' + spell + '">' + v.title + '</a>\n');
+      });
+    return out.join('');
+  }
+
+  /* حقول ملف المصطلح ←→ نصه */
+  function lines(s) { return s.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+
+  function parseFields(txt) {
+    var mode = 'b', b = [], r = [], s = [];
+    txt.replace(/\r\n?/g, '\n').split('\n').forEach(function (l) {
+      if (l === '::::') { mode = 'r'; return; }
+      if (l === '####') { mode = 's'; return; }
+      (mode === 'b' ? b : mode === 'r' ? r : s).push(l);
+    });
+    var body = b.join('\n').trim(), i = body.search(/\n[ \t]*\n/);
+    return {
+      trans: i < 0 ? body : body.slice(0, i).trim(),
+      expl: i < 0 ? '' : body.slice(i).trim(),
+      rel: r.join('\n').trim(), sp: s.join('\n').trim()
+    };
+  }
+
+  function serialize(f) {
+    var rel = lines(f.rel), sp = lines(f.sp);
+    return [f.trans.trim(), f.expl.trim(), rel.length ? '::::\n' + rel.join('\n') : '', sp.length ? '####\n' + sp.join('\n') : '']
+      .filter(Boolean).join('\n\n') + '\n';
+  }
+
+  /** اسم الملف من الحقول (filename_from في new_term.py). */
+  function fileName(t, alt, short) {
+    var f = function (x) { return x.trim().replace(/\s+/g, '_'); };
+    t = f(t);
+    var fn = (t === t.toUpperCase() && t !== t.toLowerCase()) ? t : t.toLowerCase();
+    var p = [fn, f(alt).toLowerCase(), f(short)];
+    while (p.length && p[p.length - 1] === '') p.pop();
+    return p.join(',');
+  }
+
+  function nameFields(name) {
+    var p = name.split(',');
+    var u = function (x) { return (x || '').replace(/_/g, ' '); };
+    return { t: u(p[0]), alt: u(p[1]), short: p[2] || '' };
+  }
+
+
+  return {analyze:analyze,buildLinks:buildLinks,renderCard:renderCard,fileName:fileName,nameFields:nameFields,arNum:arNum,htmlEscape:htmlEscape,STAGES:STAGES};
+})();
+
+
+/* ═══════════════ الواجهة ═══════════════ */
+const ST=[['agreed','المُتَّفَق عليها'],['candidate','المُرشَّحة للاتفاق'],['experimental','التجريبية'],['unstaged','المُؤجَّلة']];
+const REPO='https://github.com/aosus/translation.aosus.org';
+const $=s=>document.querySelector(s),ar=CORE.arNum,E=CORE.htmlEscape;
+const stName=k=>ST.find(s=>s[0]===k)[1];
+/* حالات التغيير المعلّق: كلٌّ بكبسولة بلونها (انظر .pill) */
+const PILL={new:['جديد','n'],mod:['معدَّل','m'],mov:['منقول','v'],ren:['مُعاد تسميته','r'],del:['محذوف','d']};
+const pill=k=>`<span class="pill ${PILL[k][1]}">${PILL[k][0]}</span>`;
+const pending=x=>x.dirty||x.del;
+/* عدد بصيغته العربية: واحد، اثنان، ٣–١٠ جمع قلة، وبعدها تمييز مفرد منصوب */
+/* الجمع بالصيغ الست كما في gettext، مطابقًا لـ plural في docs/javascripts/glossary.js:
+   nplurals=6; plural= n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;
+   الصيغ بالترتيب: صفر، واحد، اثنان، ٣–١٠، ١١–٩٩، ١٠٠ فأكثر؛ و%n يُستبدل بالعدد المشرقي. المثنى يخلو من العدد. */
+const pi=n=>n==0?0:n==1?1:n==2?2:n%100>=3&&n%100<=10?3:n%100>=11&&n%100<=99?4:5;
+const plural=(n,f)=>f[pi(n)].replace('%n',ar(n));
+const TERMS=['لا مصطلحات','مصطلح واحد','مصطلحان','%n مصطلحات','%n مصطلحًا','%n مصطلح'];
+const TERMS_OF=['لا مصطلحات','مصطلح واحد','مصطلحين','%n مصطلحات','%n مصطلحًا','%n مصطلح'];/* بعد حرف الجر أو المصدر: المثنى مجرور */
+const FILES=['لا ملفات','ملف واحد','ملفان','%n ملفات','%n ملفًا','%n ملف'];
+/* فعل الإشارة وضميرها وفعل «ما زال» يتبعون عدد المصطلحات (بعد الفاعل): واحد مذكر، واثنان مثنى، و٣–١٠ جمع قلة فمؤنث، وما بعدها تمييز مفرد مذكر */
+const REFV=[,{v:'يشير',z:'ما زال',p:'ه'},{v:'يشيران',z:'ما زال',p:'هما'},{v:'تشير',z:'ما زالت',p:'ها'},{v:'يشير',z:'ما زال',p:'ها'},{v:'يشير',z:'ما زال',p:'ها'}];
+const refV=n=>REFV[pi(n)];
+/* ‏«مصطلحان يشيران إليه بالاسم؛ ستنكسر روابطهما.» (عند حذف المصطلح) */
+const delMsg=n=>{const r=refV(n);return plural(n,TERMS)+' '+r.v+' إليه بالاسم؛ ستنكسر روابط'+r.p+'.'};
+/* ‏«غُيِّر اسم المصطلح لكن ما زالت ٣ مصطلحات تشير إليه بالاسم القديم.» (عند تغيير اسمه) */
+const renamed=n=>{const r=refV(n);return'غُيِّر اسم المصطلح لكن '+r.z+' '+plural(n,TERMS)+' '+r.v+' إليه بالاسم القديم.'};
+function kinds(x){const o=x.orig;if(x.del)return['del'];if(!o)return['new'];
+ const k=[];if(o.stage!==x.stage)k.push('mov');if(o.name!==x.name)k.push('ren');if(serialize(x.f)!==x.raw)k.push('mod');return k.length?k:['mod']}
+const idOf=n=>n.split(',')[0];
+let root=null,terms=[],cur=null,stage='agreed',query='',uid=0,pane;
+const store=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
+const stored=k=>{try{return localStorage.getItem(k)}catch{return null}};
+
+/* زر السمة: يدور بين تلقائي ← فاتح ← داكن ← تلقائي؛ الأيقونة للحالة الحالية والتلميح للتالية (كزر ترويسة الموقع) */
+{
+  const ICONS={
+    auto:'<path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/>',
+    light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    dark:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>'};
+  const TITLES={light:'بدِّل إلى الوضع النهاري',dark:'بدِّل إلى الوضع الليلي',auto:'بدِّل إلى تفضيل النظام'};
+  const btn=$('#theme');
+  const paint=()=>{const t=glTheme.get(),n=glTheme.next(t);btn.firstElementChild.innerHTML=ICONS[t];btn.title=TITLES[n];btn.setAttribute('aria-label',TITLES[n])};
+  btn.addEventListener('click',()=>{glTheme.set(glTheme.next(glTheme.get()));paint()});
+  paint();
+}
+
+/* ───── حقول الملف ←→ نصه: بلا فقد؛ ما لا يُعدَّل يبقى كما كُتب ───── */
+function parseFields(txt){
+ const blocks=txt.replace(/\r\n?/g,'\n').split(/\n[ \t]*\n/).map(b=>b.replace(/^\n+/,'').replace(/\n+$/,'')).filter(b=>b.trim()!=='');
+ let trans='',first=true,rel=null,sp=null;const body=[];
+ for(const b of blocks){
+  if(first){first=false;if(!/^(::::|####)(\n|$)/.test(b)){trans=b;continue}}
+  if(rel===null&&/^::::(\n|$)/.test(b)){rel=b.split('\n').slice(1).join('\n');continue}
+  if(sp===null&&/^####(\n|$)/.test(b)){sp=b.split('\n').slice(1).join('\n');continue}
+  body.push(b)}
+ return{trans,expl:body.join('\n\n'),rel:rel||'',sp:sp||''}}
+const clean=s=>s.replace(/\r\n?/g,'\n').trim();
+const L=s=>clean(s).split('\n').filter(l=>l.trim()!=='');
+function serialize(f){
+ const rel=L(f.rel),sp=L(f.sp);
+ return[clean(f.trans),clean(f.expl),rel.length?'::::\n'+rel.join('\n'):'',sp.length?'####\n'+sp.join('\n'):''].filter(Boolean).join('\n\n')+'\n'}
+const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+const fname=f=>f.t.trim()?CORE.fileName(f.t,f.alt,f.short):'';
+
+function mk(st,name,txt){const nf=CORE.nameFields(name);
+ return{id:++uid,stage:st,name,f:Object.assign({t:nf.t,alt:nf.alt,short:nf.short},parseFields(txt)),raw:txt.replace(/\r\n?/g,'\n'),orig:{stage:st,name},dirty:false}}
+const textOf=x=>x.dirty?serialize(x.f):x.raw;
+function info(x){const text=textOf(x),key=x.name+'\u0000'+text;
+ if(!x._a||x._a.k!==key){let v;
+  try{v=CORE.analyze(x.name||'',text)}
+  catch(e){v={id:idOf(x.name||''),name:x.name,title:x.name,names:[],allterms:[],html:'',summary:'',error:'تعذَّر تفسير الملف: '+e.message}}
+  x._a={k:key,v}}
+ return x._a.v}
+const titleOf=x=>x.name?info(x).title:'مصطلح جديد';
+const INV=/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\u061c\ufeff]/g;
+const DOM=/^\s*(\{\{?[^{}]*\}?\})\s*$/;
+const first=x=>{const ls=lines(x.f.trans);let d='';
+ for(const l of ls){const c=l.replace(INV,'');
+  if(c.trim()==='.'){d='';continue}
+  if(DOM.test(c)){d=c.trim().replace(/^\{+|\}+$/g,'').trim();continue}
+  const t=c.replace(/^[^:{(]{1,20}:\s*/,'').replace(/\{\{|\}\}/g,'');
+  return d?d+': '+t:t}
+ return''};
+const byStage=(a,b)=>ST.findIndex(s=>s[0]===a.stage)-ST.findIndex(s=>s[0]===b.stage)||(a.name<b.name?-1:a.name>b.name?1:0);
+
+/* توحيد النص للبحث: بلا تشكيل ولا تطويل، وتوحيد الهمزات والياء والتاء المربوطة */
+function norm(t){return String(t||'').toLowerCase().replace(/[\u0640\u064B-\u065F\u0670]/g,'').replace(/[\u200c\u200d\u202a-\u202e]/g,'')
+ .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+ .replace(/[-\u2013_\s,\u060C.:;\u061B(){}\[\]\u00AB\u00BB\u2E26-\u2E29\u2997\u2998"\u201C\u201D<>*|]+/g,' ').trim()}
+function hay(x){const key=x.name+'\u0000'+textOf(x);
+ if(!x._h||x._h.k!==key)x._h={k:key,f:[norm(x.name+' '+x.f.t+' '+x.f.alt+' '+x.f.short),norm(x.f.trans),norm(x.f.sp),norm(x.f.expl)]};
+ return x._h.f}
+/* -1: لا يطابق؛ وإلا رتبة الحقل الأبعد (٠ اسم، ١ ترجمة، ٢ إملاء، ٣ شرح) */
+function score(x,tk){if(!tk.length)return 0;const h=hay(x);let worst=0;
+ for(const k of tk){const i=h.findIndex(s=>s.includes(k));if(i<0)return-1;worst=Math.max(worst,i)}return worst}
+
+/* ───── السياق والتحقق (كما في البناء) ───── */
+function context(){
+ const list=terms.filter(x=>x.name&&!x.del).sort(byStage),infos=list.map(info);
+ const c=CORE.buildLinks(infos.filter(v=>!v.error));c.stageOf={};
+ list.forEach((x,i)=>c.stageOf[infos[i].id]=x.stage);return c}
+/* الاسم القديم ← الاسم الجديد لكل اسم زال من اسم ملف x (الجديد null إن حُذف المصطلح أو فُرِّغ اسمه) */
+function refMap(x){
+ if(!x.orig)return[];const was=x.orig.name.split(',').filter(Boolean),now=x.del?[]:x.name.split(',').filter(Boolean),
+  fresh=now.filter(n=>!was.includes(n));
+ return was.filter(n=>!now.includes(n)).map((o,i)=>[o,fresh[i]||fresh[0]||now[0]||null])}
+const rx=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* المصطلحات التي تشير إلى اسم زال، ومواضع الإشارة في كلٍّ: روابط <<::اسم>> في الترجمة والشرح، وأسطر «انظر أيضا» */
+function refHits(x){const map=refMap(x);if(!map.length)return[];
+ return terms.filter(o=>o!==x&&!o.del).map(o=>{const hits=[];
+  for(const[a,b]of map){
+   for(const k of['trans','expl'])for(const m of o.f[k].match(new RegExp('<<[^<>]*::'+rx(a)+'>>','g'))||[])hits.push([m,b&&m.replace('::'+a+'>>','::'+b+'>>')]);
+   for(const l of lines(o.f.rel))if(l.replace(/\s+/g,'_')===a)hits.push([l,b&&(/\s/.test(l)?b.replace(/_/g,' '):b)])}
+  return{x:o,hits:hits.filter((h,i)=>hits.findIndex(g=>g[0]===h[0])===i)}}).filter(r=>r.hits.length)}
+const refsTo=x=>refHits(x).length;
+/* يغيّر روابط o إلى الاسم الجديد؛ يعيد عدد المواضع المغيَّرة */
+function relink(o,map){let n=0;
+ for(const k of['trans','expl'])for(const[a,b]of map)if(b)o.f[k]=o.f[k].replace(new RegExp('(<<[^<>]*::)'+rx(a)+'(>>)','g'),(m,p,q)=>{n++;return p+b+q});
+ o.f.rel=o.f.rel.split('\n').map(l=>{const t=l.trim();
+  for(const[a,b]of map)if(b&&t.replace(/\s+/g,'_')===a){n++;return l.replace(t,()=>/\s/.test(t)?b.replace(/_/g,' '):b)}
+  return l}).join('\n');
+ return n}
+function validate(x,ctx){
+ const e=[],w=[],f=x.f,v=info(x);
+ if(x.del)return{e,w};
+ if(!f.t.trim())e.push('اكتب المصطلح الإنجليزي.');
+ [f.t,f.alt,f.short].forEach(s=>{
+  if(s.indexOf(',')>=0&&e.indexOf('لا تستعمل الفاصلة داخل حقول الاسم؛ فهي تفصل بين الصيغ في اسم الملف.')<0)e.push('لا تستعمل الفاصلة داخل حقول الاسم؛ فهي تفصل بين الصيغ في اسم الملف.');
+  if(/[\/\\:*?"<>|]/.test(s)&&e.indexOf('في الاسم رمز لا يصلح في اسم ملف ( / \\ : * ? " < > | ).')<0)e.push('في الاسم رمز لا يصلح في اسم ملف ( / \\ : * ? " < > | ).')});
+ if(f.t.trim()[0]==='.')e.push('لا تبدأ اسم المصطلح بنقطة؛ فالبناء يتجاهل هذه الملفات.');
+ if(x.name){const id=idOf(x.name),d=terms.find(o=>o!==x&&!o.del&&o.name&&idOf(o.name)===id);
+  if(d)e.push('المصطلح «'+id.replace(/_/g,' ')+'» موجود أصلًا في مرحلة «'+stName(d.stage)+'».');
+  const mine=v.allterms||[];
+  terms.forEach(o=>{if(o===x||o.del||!o.name||(d&&o===d))return;const other=info(o).allterms||[];
+   const hit=mine.filter(a=>other.indexOf(a)>=0)[0];
+   if(hit)w.push('الاسم «'+hit.replace(/_/g,' ')+'» مستعمل أيضًا في «'+titleOf(o)+'»؛ فالروابط إليه ستشير إلى أحدهما فقط.')})}
+ if(/\n[ \t]*\n/.test(clean(f.trans)))e.push('الترجمة المختصرة فقرة واحدة؛ لا تترك فيها سطرًا فارغًا (ضع الشرح في خانة «الشرح»).');
+ if(!f.trans.trim())e.push('اكتب الترجمة المختصرة.');
+ else if(v.error)e.push(v.error);
+ if(!v.error&&f.trans.trim()){
+  CORE.renderCard(v,x.stage,ctx).warnings.filter((a,i,r)=>r.indexOf(a)===i).forEach(m=>w.push(m));
+  lines(f.trans).forEach(l=>{
+   if(/^\{\{.*\}\}$/.test(l)||/^\{[^{}]*\}$/.test(l)||l==='.')return;
+   if(!/(\.|\.\))$/.test(l))w.push('السطر «'+l.slice(0,40)+'» لا ينتهي بنقطة؛ يجب أن ينتهي كُلُّ سطر في الترجمة بنقطة.')})}
+ return{e,w}}
+
+/* ───── الواجهة ───── */
+function toast(t,act){const e=$('#toast');e.textContent=t;
+ if(act){const b=document.createElement('button');b.type='button';b.textContent=act[0];b.onclick=()=>{e.classList.remove('on');act[1]()};e.append(b)}
+ e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),act?9000:3600)}
+function segHTML(el,items,val,fn,counts,brk){
+ el.innerHTML=items.map(([k,l],i)=>`<button type="button" data-k="${k}"${k===val?' aria-current="page"':''}><span class="gl-stage-pill"><span class="gl-l">${l}</span>${counts?`<span class="gl-n">${ar(counts[k]||0)}</span>`:''}</span></button>`+(brk&&i===1?'<i class="gl-brk" aria-hidden="true"></i>':'')).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)}}
+function renderSide(){
+ const tk=norm(query).split(' ').filter(Boolean),res={},tot={};
+ ST.forEach(s=>{res[s[0]]=[];tot[s[0]]=0});
+ terms.forEach(x=>{tot[x.stage]++;const s=score(x,tk);if(s>=0)res[x.stage].push([s,x])});
+ const counts={};ST.forEach(s=>counts[s[0]]=tk.length?res[s[0]].length:tot[s[0]]);
+ segHTML($('#stages'),ST,stage,k=>{stage=k;renderSide()},counts,true);
+ const v=res[stage].sort((a,b)=>a[0]-b[0]||(a[1].name.toLowerCase()<b[1].name.toLowerCase()?-1:a[1].name.toLowerCase()>b[1].name.toLowerCase()?1:0)).map(p=>p[1]);
+ let h=v.map(x=>{const ks=pending(x)?kinds(x):[],k=ks[0],lb=ks.map(i=>PILL[i][0]).join('، ');
+  return`<li><button data-id="${x.id}" aria-current="${x===cur}"${x.del?' class="gone"':''}><span class="t mono">${(info(x).error||!x.f.t.trim())&&!x.del?'<i class="wrn" title="فيه خطأ">!</i>':''}<span class="nm">${E(titleOf(x))}</span>${ks.length?`<span class="pills" title="${E(lb)}">${ks.map(pill).join('')}</span>`:''}</span><span class="s">${E(first(x))||'&nbsp;'}</span></button></li>`}).join('');
+ if(!v.length){
+  const others=tk.length?ST.filter(s=>s[0]!==stage&&res[s[0]].length):[];
+  h=`<li class="empty">${terms.length?(tk.length?'لا نتائج في هذه المرحلة.':'لا مصطلحات في هذه المرحلة.'):(SRV?'لا مصطلحات في glossary/ على القرص.':'لم يتصل المحرِّر بالخادوم المحلي.')}</li>`+
+   others.map(s=>`<li class="hint"><button data-go="${s[0]}">وُجِد ${ar(res[s[0]].length)} في «${s[1]}»</button></li>`).join('')}
+ $('#list').innerHTML=h;
+ const n=terms.filter(pending).length;$('#save').disabled=!n;$('#saveL').textContent=n>1?`راجع واحفظ ${ar(n)}`:'راجع واحفظ'}
+$('#list').onclick=e=>{
+ const g=e.target.closest('button[data-go]');if(g){stage=g.dataset.go;return renderSide()}
+ const b=e.target.closest('button[data-id]');if(b)select(terms.find(x=>x.id==b.dataset.id))};
+$('#q').oninput=e=>{query=e.target.value;renderSide()};
+[$('#q'),$('#pq')].forEach(i=>GlWidgets.clearable(i));
+
+function empty(){cur=null;pane.innerHTML='';const t=$(!SRV?'#tpl-empty':terms.length?'#tpl-pick':'#tpl-blank').content.cloneNode(true);
+ if(!SRV)t.querySelector('p').innerHTML=SRV_LOCAL
+  ?'هذه الصفحة لا تُقدَّم من خادوم المحرِّر (رُبَّما فتحتها من <bdi dir="ltr" class="mono">zensical serve</bdi>). أوقفه وشَغِّل الأمر أدناه من جذر المستودع، ثُمَّ افتح العنوان الذي يطبعه. لا يُحفَظ شيء بدون الخادوم المحلي.'
+  :'يعمل المحرِّر عبر الخادوم المحلي فقط، ولا يعمل من الموقع المنشور ولا بفتح الملف مباشرة. شَغِّل الأمر أدناه من جذر نسختك المحلية للمستودع، ثُمَّ افتح العنوان الذي يطبعه.';
+ pane.append(t);
+ $('#title').innerHTML='&nbsp;';$('#title').classList.remove('gone');$('#del').hidden=$('#gh').hidden=$('#rv').hidden=true;
+ pane.onclick=e=>{if(e.target.closest('[data-a]'))add()}}
+
+/* أدوات التنسيق في الحقول النصية */
+function fire(t){t.focus();t.dispatchEvent(new Event('input',{bubbles:true}))}
+function wrap(t,a,b,ph){const s=t.selectionStart,e=t.selectionEnd,sel=t.value.slice(s,e)||ph;
+ t.setRangeText(a+sel+b,s,e,'end');t.setSelectionRange(s+a.length,s+a.length+sel.length);fire(t)}
+function ins(t,txt,back){const s=t.selectionStart;t.setRangeText(txt,s,t.selectionEnd,'end');if(back)t.setSelectionRange(s+txt.length-back,s+txt.length-back);fire(t)}
+/* علامات الاتجاه والوصل (محارف غير مرئية): [الاسم على الزر، النص أو [قبل، بعد] للإحاطة بالمحدد، التلميح، الاسم في الإشعار] */
+const MARKS=[
+ ['ALM','\u061C','علامة الحرف العربي (U+061C): تجعل ما يليها يُعامَل عربيًّا في ترتيب الاتجاه','علامة الحرف العربي'],
+ ['LRM','\u200E','علامة من اليسار إلى اليمين (U+200E)','علامة اليسار إلى اليمين'],
+ ['RLM','\u200F','علامة من اليمين إلى اليسار (U+200F)','علامة اليمين إلى اليسار'],
+ ['LTR',['\u2066','\u2069'],'عزل من اليسار إلى اليمين (LRI…PDI): يحيط بالنص المحدَّد أو يُدرج زوجًا فارغًا','عزل من اليسار إلى اليمين'],
+ ['RTL',['\u2067','\u2069'],'عزل من اليمين إلى اليسار (RLI…PDI): يحيط بالنص المحدَّد أو يُدرج زوجًا فارغًا','عزل من اليمين إلى اليسار'],
+ ['ZWNJ','\u200C','فاصل غير واصل Non-joining (U+200C): يمنع وصل الحرفين','فاصل غير واصل'],
+ ['ZWJ','\u200D','واصل Joiner (U+200D): يفرض وصل الحرفين','واصل'],
+ ['NBSP','\u00A0','مسافة غير فاصلة (U+00A0)','مسافة غير فاصلة']];
+function mark(t,m){
+ if(Array.isArray(m[1])){const[a,b]=m[1],s=t.selectionStart,e=t.selectionEnd,sel=t.value.slice(s,e);
+  t.setRangeText(a+sel+b,s,e,'end');const c=s+a.length+(sel?sel.length+b.length:0);t.setSelectionRange(c,c);fire(t)}
+ else ins(t,m[1]);
+ toast('أُدرِجت: '+m[3])}
+function insLine(t,txt){const p=t.selectionStart,pre=p&&t.value[p-1]!=='\n'?'\n':'';ins(t,pre+txt)}
+function insBlock(t,txt){const p=t.selectionStart,b=t.value.slice(0,p),pre=!p?'':b.endsWith('\n\n')?'':b.endsWith('\n')?'\n':'\n\n';ins(t,pre+txt)}
+function ext(t){const s=t.selectionStart,sel=t.value.slice(s,t.selectionEnd)||'النص',txt='<<'+sel+'||https://>>';
+ t.setRangeText(txt,s,t.selectionEnd,'end');const p=s+txt.length-2;t.setSelectionRange(p,p);fire(t)}
+
+/* منتقي المصطلحات: لروابط <<::مصطلح>> وللمصطلحات المرتبطة */
+function pickTerm(cb){
+ const d=$('#pick'),q=$('#pq'),l=$('#pl');let items=[];
+ function fill(){const tk=norm(q.value).split(' ').filter(Boolean);
+  items=terms.filter(x=>x.name&&!x.del&&x!==cur&&tk.every(k=>hay(x).slice(0,2).join(' ').includes(k))).sort(byStage).slice(0,80);
+  l.innerHTML=items.map((x,i)=>`<li><button data-i="${i}"><span class="t mono">${E(titleOf(x))}</span><span class="s">${E(stName(x.stage))} — ${E(first(x))}</span></button></li>`).join('')||'<li class="empty">لا نتائج.</li>'}
+ const done=i=>{d.close();cb(idOf(items[i].name))};
+ q.value='';q.nextElementSibling.hidden=true;fill();q.oninput=fill;
+ l.onclick=e=>{const b=e.target.closest('button[data-i]');if(b)done(+b.dataset.i)};
+ q.onkeydown=e=>{if(e.key==='Enter'&&items[0]){e.preventDefault();done(0)}};
+ $('#pc').onclick=()=>d.close();
+ d.showModal();q.focus()}
+
+function frBtn(k){const b=document.createElement('button');b.type='button';b.className='fr';b.dataset.r=k;b.hidden=true;
+ b.title='تراجع عن تعديل «'+FL[k]+'» فقط';b.innerHTML='<svg class="i mir" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>تراجع';
+ b.onclick=e=>{e.preventDefault();e.stopPropagation();if(cur)revertField(cur,k)};return b}
+function select(x){cur=x;stage=x.stage;
+ pane.onclick=null;pane.innerHTML='';pane.append($('#tpl-edit').content.cloneNode(true));
+ document.body.dataset.v='edit';$('#del').hidden=$('#gh').hidden=false;
+ pane.querySelectorAll('[data-f]').forEach(i=>{i.value=x.f[i.dataset.f];i.oninput=()=>{
+  x.f[i.dataset.f]=i.value;
+  if(['t','alt','short'].includes(i.dataset.f))x.name=fname(x.f);
+  touch()}});
+ const T=k=>pane.querySelector('[data-f='+k+']');
+ const chips=(el,items,mt)=>{el.innerHTML=items.map((s,i)=>`<button type="button" class="chip" data-i="${i}">${s[0]}</button>`).join('')
+   +(mt?'<i class="brk" aria-hidden="true"></i><span class="lbl2">علامات:</span>'+MARKS.map((m,i)=>`<button type="button" class="chip mk" data-m="${i}" title="${m[2]}">${m[0]}</button>`).join(''):'');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m!==undefined)mark(mt,MARKS[b.dataset.m]);else items[b.dataset.i][1]()}};
+ chips($('#ins'),[['اسم:',()=>insLine(T('trans'),'اسم: ')],['الاسم:',()=>insLine(T('trans'),'الاسم: ')],['الفعل:',()=>insLine(T('trans'),'الفعل: ')],['صفة:',()=>insLine(T('trans'),'صفة: ')],['صفة واسم:',()=>insLine(T('trans'),'صفة واسم: ')],['(ج: )',()=>ins(T('trans'),'(ج: )',1)],['{{ }}',()=>wrap(T('trans'),'{{','}}','text')]],T('trans'));
+ chips($('#fx'),[['خط عريض',()=>wrap(T('expl'),'**','**','نص')],['نص إنجليزي',()=>wrap(T('expl'),'{{','}}','text')],
+  ['رابط إلى مصطلح',()=>pickTerm(id=>ins(T('expl'),'<<::'+id+'>>'))],['رابط خارجي',()=>ext(T('expl'))],['اقتباس',()=>insBlock(T('expl'),'""""\n')]],T('expl'));
+ chips($('#relfx'),[['أضف مصطلحًا مرتبطًا',()=>pickTerm(id=>insLine(T('rel'),id+'\n'))]]);
+ segHTML($('#stSel'),ST,x.stage,k=>{x.stage=stage=k;
+  $('#stSel').querySelectorAll('button').forEach(o=>o.dataset.k===k?o.setAttribute('aria-current','page'):o.removeAttribute('aria-current'));touch()});
+ const stk=$('#stk');
+ if(window.ResizeObserver)new ResizeObserver(()=>pane.style.setProperty('--stk-h',stk.offsetHeight+'px')).observe(stk);
+ pane.querySelectorAll('.er').forEach(l=>{const i=l.querySelector('[data-f]');if(i)l.append(frBtn(i.dataset.f))});
+ $('#stSel').closest('.row2').append(frBtn('stage'));
+ $('#msgs').onclick=e=>{if(e.target.closest('[data-undo]'))undelete(cur);else if(e.target.closest('[data-refs]'))openRefs(cur)};
+ $('#pv').onclick=e=>{const a=e.target.closest('a[href*="#"]');if(!a)return;e.preventDefault();
+  const id=decodeURIComponent(a.getAttribute('href').split('#').pop()),t=terms.find(o=>o.name&&(info(o).allterms||[]).includes(id));
+  if(t&&t!==cur)select(t)};
+ draw();renderSide()}
+function touch(){cur.dirty=true;draw();renderSide()}
+/* اسم المصطلح غير الموجود في تنبيه «رابط إلى مصطلح غير موجود: #اسم» يُعزَل يسارًا ليبقى # قبل الاسم (بلا تلوين؛ التلوين بالأحمر في خانة «انظر أيضًا» نفسها: relHTML) */
+const missHTML=t=>E(t).replace(/^(رابط إلى مصطلح غير موجود: )(#.+)$/,'$1<bdi dir="ltr">$2</bdi>');
+/* خانة «انظر أيضًا»: طبقة خلف مربع النص تعرض الأسطر نفسها، وسطر المصطلح غير الموجود بالأحمر (القاعدة نفسها في transformSeeAlso وrenderCard) */
+const relMiss=(l,ctx)=>l!==''&&!/#[ \t\u00a0\u1680\u180e\u2000-\u200a\u202f\u205f\u3000]/.test(l)&&!Object.prototype.hasOwnProperty.call(ctx.links,l.replace(/ /g,'_'));
+/* الترجمة والشرح: رابط <<…::اسم>> إلى مصطلح غير موجود (أو ما زال بالاسم القديم بعد تغيير الاسم) يُلوَّن كله بالأحمر في الخانة نفسها */
+function lkHL(v,ctx){return v.split(/(<<[^<>]*?::[^<>:]*>>)/).map(t=>{const m=/^<<[^<>]*?::([^<>:]*)>>$/.exec(t);return m&&!Object.prototype.hasOwnProperty.call(ctx.links,m[1])?'<span class="miss">'+E(t)+'</span>':E(t)}).join('')+'\n'}
+function relHTML(v,ctx){return v.split('\n').map(l=>relMiss(l,ctx)?'<span class="miss">'+E(l)+'</span>':E(l)).join('\n')+'\n'}
+function msg(cls,title,items,acts){return`<div class="banner${cls}"><b>${title}</b>${items.map(t=>`<div>${missHTML(t).replace(/\n/g,'<br>')}</div>`).join('')}${acts?`<div class="acts">${acts}</div>`:''}</div>`}
+function draw(){const x=cur;if(!x)return;
+ const ctx=context(),{e,w}=validate(x,ctx),v=info(x),rh=refHits(x);
+ $('#title').textContent=titleOf(x);$('#title').classList.toggle('gone',!!x.del);
+ pane.querySelectorAll('.grp').forEach(g=>g.inert=!!x.del);
+ {const ch=x.del?[]:changes(x);pane.querySelectorAll('.fr').forEach(b=>b.hidden=!ch.includes(b.dataset.r))}
+ $('#gh').hidden=!!x.del;$('#del').hidden=!!x.del;
+ {const r=$('#rv'),t=x.del?'تراجع عن الحذف':!x.orig?'تجاهل هذا المصطلح الجديد':'تراجع عن كُلِّ تعديلات هذا المصطلح';
+  r.hidden=!pending(x);r.title=t;r.setAttribute('aria-label',t)}
+ const o=x.orig&&(x.orig.name!==x.name||x.orig.stage!==x.stage);
+ const P=(st,nm)=>`<bdi dir="ltr">${E('glossary/'+st+'/'+nm)}</bdi>`,N=nm=>`<bdi dir="ltr">${E(nm||'…')}</bdi>`;
+ $('#fn').innerHTML=x.del?`<span class="ren">سيُحذَف الملف ${P(x.orig.stage,x.orig.name)} عند الحفظ.</span>`:E('glossary/'+x.stage+'/'+(x.name||'…'))+(o?(x.orig.stage!==x.stage?`<span class="ren">سيُنقَل الملف من مرحلة «${E(stName(x.orig.stage))}» إلى مرحلة «${E(stName(x.stage))}».</span>`:'')+(x.orig.name!==x.name?`<span class="ren">ستُعاد تسمية الملف من ${N(x.orig.name)} إلى ${N(x.name)}.</span>`:''):'');
+ $('#msgs').innerHTML=(x.del?msg(' w','موسوم للحذف',['لن يُحذَف قبل أن تحفظه من نافذة المراجعة.'].concat(rh.length?[delMsg(rh.length)]:[]),`${rh.length?'<button type="button" class="btn" data-refs>اعرض المصطلحات</button>':''}<button type="button" class="btn" data-undo><svg class="i mir" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>تراجع عن الحذف</button>`):'')+(!x.del&&rh.length?msg(' w','تنبيه',[renamed(rh.length)],'<button type="button" class="btn" data-refs>اعرض المصطلحات وحَدِّث روابطها</button>'):'')+(e.length?msg('','أخطاء تمنع الحفظ',e):'')+(w.length?msg(' w','تنبيهات',w):'');
+ pane.querySelectorAll('.hl').forEach(w=>{const ta=w.querySelector('textarea'),hb=w.querySelector('.hlb'),k=ta.dataset.f;hb.innerHTML=k==='rel'?relHTML(x.f.rel,ctx):lkHL(x.f[k],ctx);hb.scrollTop=ta.scrollTop;ta.onscroll=()=>hb.scrollTop=ta.scrollTop});
+ $('#pv').innerHTML=(!v.error&&x.name&&x.f.trans.trim())?'<div class="gl-terms">'+CORE.renderCard(v,x.stage,ctx).html+'</div>':'<div class="ph">'+(x.f.trans.trim()?'أصلح الأخطاء لتظهر المعاينة.':'اكتب الترجمة لتظهر المعاينة.')+'</div>'}
+
+function add(){const x={id:++uid,stage,name:'',f:{t:'',alt:'',short:'',trans:'',expl:'',rel:'',sp:''},raw:'',orig:null,dirty:true};
+ terms.push(x);select(x);pane.querySelector('[data-f=t]').focus()}
+/* المعاينة شريط جانبي في النوافذ الضيقة (انظر @media أعلاه)؛ وفي العريضة عمود ثابت فلا أثر لهذه الدوال */
+function pvOpen(o){document.body.dataset.pv=o?'open':'';const b=$('#pvt');b.setAttribute('aria-expanded',String(!!o));b.title=o?'أخفِ المعاينة':'أظهر المعاينة'}
+$('#pvt').onclick=()=>pvOpen(document.body.dataset.pv!=='open');
+$('#pvx').onclick=$('#pvb').onclick=()=>pvOpen(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.dataset.pv==='open'&&!document.querySelector('dialog[open]'))pvOpen(false)});
+$('#new').onclick=add;$('#back').onclick=()=>{pvOpen(false);document.body.dataset.v='list'};
+
+/* ───── الخادوم المحلي والحفظ ───── */
+/* المحرِّر يعمل عبر الخادوم المحلي (scripts/serve_editor.py) وحده: يقرأ الخادوم glossary/ ويكتب فيه عبر /api/glossary
+   ويبني المعجم بعد كل حفظ. لا منتقي مجلدات ولا تنزيل ملفات. srvDir يحاكي من FileSystemDirectoryHandle ما يستعمله
+   load وsave فقط (getDirectoryHandle وentries وgetFileHandle وcreateWritable وremoveEntry)، فلا يتغير منطقهما. */
+const API='/api/glossary',SRV_LOCAL=location.protocol==='http:'&&/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+let SRV=false;
+const srvErr=async r=>{let m='';try{m=(await r.json()).error}catch{}return new Error(m||'HTTP '+r.status)};
+/* يطلب من الخادوم تشغيل التوليد بعد الحفظ؛ يعيد جملة تُضاف إلى إشعار الحفظ */
+async function srvBuild(){try{const r=await fetch('/api/build',{method:'POST',headers:{'X-Glossary-Editor':'1'}}),j=await r.json();
+ if(!r.ok)return'تعذَّر البناء: '+(j.error||'HTTP '+r.status);
+ if(!j.ok)return'فشل بناء المعجم: '+j.error;
+ const n=j.warnings.length;return'بُنِي المعجم'+(n?` (تحذير: ${j.warnings[0]}${n>1?` و${ar(n-1)} غيره`:''})`:'')}
+ catch(e){return'تعذَّر البناء: '+e.message}}
+async function srvFetch(){const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw await srvErr(r);return(await r.json()).stages}
+async function srvProbe(){if(!SRV_LOCAL)return null;   /* لا طلب على الموقع المنشور ولا عند فتح الملف مباشرة */
+ try{const r=await fetch(API,{cache:'no-store'});if(!r.ok||!/json/.test(r.headers.get('content-type')||''))return null;
+  const j=await r.json();return j.server==='glossary-editor'?j.stages:null}catch{return null}}
+function srvDir(st){
+ const nf=()=>Object.assign(new Error('NotFoundError'),{name:'NotFoundError'}),H={'X-Glossary-Editor':'1'},
+  u=(s,n)=>`${API}/${encodeURIComponent(s)}/${encodeURIComponent(n)}`,
+  call=async(m,s,n,body)=>{const r=await fetch(u(s,n),{method:m,headers:H,body});if(r.status===404&&m==='DELETE')throw nf();if(!r.ok)throw await srvErr(r)},
+  dir=s=>({
+   async*entries(){for(const f of st[s]||[])yield[f.name,{kind:'file',getFile:async()=>({text:async()=>f.text})}]},
+   async getFileHandle(n){return{async createWritable(){let b='';return{async write(t){b+=t},close:()=>call('PUT',s,n,b)}}}},
+   removeEntry:n=>call('DELETE',s,n)});
+ return{async getDirectoryHandle(s){if(!ST.some(x=>x[0]===s))throw nf();return dir(s)}}}
+async function reloadGlossary(){
+ if(terms.some(pending))return toast('احفظ تغييراتك أو تراجع عنها قبل إعادة تحميل المعجم من القرص');
+ try{await load(srvDir(await srvFetch()))}catch(e){toast('تعذَّرت قراءة المعجم من الخادوم المحلي: '+(e.message==='Failed to fetch'?'تأكَّد أنَّه ما زال يعمل':e.message))}}
+async function load(h){root=h;terms=[];
+ for(const[k]of ST){let d;try{d=await h.getDirectoryHandle(k)}catch{continue}
+  for await(const[n,e]of d.entries())if(e.kind==='file'&&n[0]!=='.')terms.push(mk(k,n,await(await e.getFile()).text()))}
+ done()}
+function done(){
+ toast(terms.length?'حُمِّل '+plural(terms.length,TERMS)+' من الخادوم المحلي':'لا مصطلحات في glossary/ على القرص؛ أضف مصطلحًا لتبدأ');
+ empty();renderSide()}
+async function save(list){let ok=0,bad=0,gone=0,werr='';const ctx=context(),written=new Set(),olds=[];
+ /* ١) الكتابة أولًا؛ ٢) ثم إزالة الملفات القديمة (حذف أو نقل أو تسمية) إلا ما كُتب للتو في المسار نفسه */
+ for(const x of list){
+  if(x.del){olds.push({o:x.orig,x,del:true});continue}
+  if(validate(x,ctx).e.length){bad++;continue}
+  try{
+   const o=x.orig;
+   const d=await root.getDirectoryHandle(x.stage,{create:true});
+   const w=await(await d.getFileHandle(x.name,{create:true})).createWritable();await w.write(serialize(x.f));await w.close();
+   written.add(x.stage+'/'+x.name);
+   if(o&&(o.name!==x.name||o.stage!==x.stage))olds.push({o,x,del:false});
+   x.raw=serialize(x.f);x.orig={stage:x.stage,name:x.name};x.dirty=false;ok++}catch(e){bad++;werr=e.message}}
+ for(const r of olds){const o=r.o;
+  if(written.has(o.stage+'/'+o.name)){if(r.del){terms=terms.filter(t=>t!==r.x);gone++}continue}
+  try{
+   try{await(await root.getDirectoryHandle(o.stage)).removeEntry(o.name)}catch(e){if(e.name!=='NotFoundError')throw e}
+   if(r.del){terms=terms.filter(t=>t!==r.x);gone++}}catch(e){bad++;werr=e.message}}
+ /* مصطلح معلّق لم يُحفظ الآن وملفه الأصلي استُبدل بغيره: لا يبقى مرتبطًا بذلك المسار */
+ terms=terms.filter(t=>{const p=t.orig&&t.orig.stage+'/'+t.orig.name;if(!p||!written.has(p)||list.includes(t))return true;if(t.del)return false;t.orig=null;return true});
+ if(cur&&!terms.includes(cur)){document.body.dataset.v='list';empty()}
+ renderSide();if(cur)draw();
+ const T=n=>plural(n,TERMS),m=[];if(ok)m.push(`حُفِظ ${T(ok)}`);
+ if(gone)m.push(`حُذِف ${T(gone)}`);
+ if(ok||gone)m.push(await srvBuild());
+ toast(bad?`تعذَّر حفظ ${plural(bad,TERMS_OF)}؛ `+(werr?(werr==='Failed to fetch'?'':werr+'. ')+'تأكَّد أنَّ الخادوم المحلي ما زال يعمل':'راجع الأخطاء في أعلى الصفحة')+(m.length?'. '+m.join('، '):''):m.join('، '))}
+function lineDiff(a,b){a=a?a.replace(/\n$/,'').split('\n'):[];b=b?b.replace(/\n$/,'').split('\n'):[];
+ const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+ const r=[];let i=0,j=0;
+ while(i<n&&j<m){if(a[i]===b[j]){r.push([' ',a[i]]);i++;j++}else if(d[i+1][j]>=d[i][j+1])r.push(['-',a[i++]]);else r.push(['+',b[j++]])}
+ while(i<n)r.push(['-',a[i++]]);while(j<m)r.push(['+',b[j++]]);return r}
+let revList=[];
+function revCount(){const c=[...$('#revL').querySelectorAll('input.gl-check')],on=c.filter(i=>i.checked).length,ok=c.filter(i=>!i.disabled);
+ $('#revYes').disabled=!on;
+ const all=ok.length>0&&ok.every(i=>i.checked);$('#revAll').checked=all;$('#revAll').indeterminate=!all&&ok.some(i=>i.checked);
+ const dn=c.filter(i=>i.checked&&revList[+i.dataset.k].del).length,k=$('#revKill');
+ $('#revUndo').disabled=!on;
+ k.hidden=!dn;k.textContent=dn?`سيُحذَف ${plural(dn,FILES)} من القرص نهائيًّا عند الحفظ.`:''}
+function review(keep){const ctx=context(),open=new Set(keep?[...document.querySelectorAll('#revL .it')].filter(i=>!i.querySelector('.df').hidden).map(i=>+i.dataset.id):[]);revList=terms.filter(pending);if(!revList.length)return;
+ $('#revL').innerHTML=revList.map((x,k)=>{const o=x.orig,ks=kinds(x),er=x.del?[]:validate(x,ctx).e,n=x.del?refsTo(x):0;
+  const mv=!x.del&&o&&(o.name!==x.name||o.stage!==x.stage);
+  let sub=er.length?`<span class="s er">${E(er.join(' '))}</span>`:x.del?`<span class="s">${E(o.stage+'/'+o.name)}</span>`:mv?`<span class="s r">من <bdi dir="ltr">${E(o.stage+'/'+o.name)}</bdi></span><span class="s r">إلى <bdi dir="ltr">${E(x.stage+'/'+x.name)}</bdi></span>`:`<span class="s">${E(x.stage+'/'+x.name)}</span>`;
+  if(n)sub+=`<span class="s wn">${delMsg(n)}</span>`;
+  const df=lineDiff(x.raw,x.del?'':serialize(x.f)).map(l=>`<div class="${l[0]==='+'?'p':l[0]==='-'?'m':''}">${E(l[1])}</div>`).join('');
+  const ex=open.has(x.id),ch=x.del?[]:changes(x);
+  const chg=ch.length?`<section class="chg"><span class="dim">تراجع عن تعديل واحد:</span>${ch.map(r=>`<button type="button" class="chip" data-k="${k}" data-r="${r}" title="تراجع عن تعديل «${FL[r]}» فقط">${FL[r]}<svg class="i mir" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button>`).join('')}</section>`:'';
+  return`<div class="it${x.del?' gone':''}" data-id="${x.id}"><div class="rw"><label class="ih"><input type="checkbox" class="gl-check" data-k="${k}"${er.length?' disabled':' checked'}><span class="tx"><span class="t mono">${E(titleOf(x))}</span>${sub}</span><span class="pills">${ks.map(pill).join('')}</span></label><button class="btn ic flat go" data-k="${k}" title="انتقل إلى المصطلح" aria-label="انتقل إلى المصطلح"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button class="btn ic flat rvt" data-k="${k}" title="تراجع عن كُلِّ تعديلات هذا المصطلح" aria-label="تراجع عن كُلِّ تعديلات هذا المصطلح"><svg class="i mir" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button><button class="btn ic flat exp" aria-expanded="${ex}" title="عرض التغييرات" aria-label="عرض التغييرات"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="df"${ex?'':' hidden'}>${chg}${df}</div></div>`}).join('');
+ revCount();$('#rev').showModal()}
+$('#revL').onchange=revCount;
+/* الانتقال إلى المصطلح: يُغلق المراجعة، ويفتح مرحلته في القائمة (ويمسح البحث إن كان يُخفيه)، ويحرّره */
+function goTo(x){$('#rev').close();$('#refs').close();
+ if(query&&score(x,norm(query).split(' ').filter(Boolean))<0){query='';const q=$('#q');q.value='';q.dispatchEvent(new Event('input'))}
+ stage=x.stage;select(x);renderSide();
+ const b=$('#list').querySelector(`button[data-id="${x.id}"]`);if(b)b.scrollIntoView({block:'center'})}
+$('#revL').onclick=e=>{const c=e.target.closest('.chg .chip');if(c)return revertField(revList[+c.dataset.k],c.dataset.r);const g=e.target.closest('.go');if(g)return goTo(revList[+g.dataset.k]);const u=e.target.closest('.rvt');if(u)return revertMany([revList[+u.dataset.k]]);const b=e.target.closest('.exp');if(!b)return;const d=b.closest('.it').querySelector('.df'),on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);d.hidden=!on};
+$('#revAll').onchange=e=>{$('#revL').querySelectorAll('input.gl-check:not(:disabled)').forEach(c=>c.checked=e.target.checked);revCount()};
+$('#revNo').onclick=$('#revX').onclick=()=>$('#rev').close();
+
+/* ───── المصطلحات التي تشير إلى اسم قديم أو محذوف: تُعرض في نافذة، وتُحدَّث روابطها إلى الاسم الجديد دفعة واحدة ───── */
+let refsX=null,refsL=[];
+const nmL=n=>`<bdi dir="ltr">${E(n)}</bdi>`;
+/* موضع الإشارة كما يراه القارئ لا بصيغته الخام: نص الرابط (إن وُجد) ثم المصطلح الهدف يسارًا؛ والقديم مشطوب والجديد أخضر */
+const lkH=m=>{const r=/^<<([^<>]*?)::([^<>:]*)>>$/.exec(m);return r?(r[1]?`<span class="lt">${E(r[1])}</span>`:'')+nmL(r[2]):nmL(m)};
+const hitH=(o,n)=>!n?nmL(o):`<span class="hk o">${lkH(o)}</span>`+(n?`<span class="ar" aria-hidden="true">←</span><span class="hk n">${lkH(n)}</span>`:'');
+function refsCount(){const c=[...$('#refsL').querySelectorAll('input.gl-check')],on=c.filter(i=>i.checked).length;
+ $('#refsYes').disabled=!on;$('#refsAll').checked=c.length>0&&on===c.length;$('#refsAll').indeterminate=on>0&&on<c.length}
+function refsDraw(){const x=refsX;refsL=refHits(x);if(!refsL.length){$('#refs').close();return}
+ const map=refMap(x),can=!x.del&&map.every(m=>m[1]);
+ $('#refsT').textContent=x.del?'مصطلحات تشير إلى المصطلح المحذوف':'مصطلحات تشير إلى الاسم القديم';
+ $('#refsD').innerHTML=x.del?'حُذِف المصطلح فلا اسم جديد تُحدَّث الروابط إليه؛ انتقل إلى كُلِّ مصطلح لتعديل روابطه.'
+  :can?map.map(m=>`من ${nmL(m[0])} إلى ${nmL(m[1])}`).join('، ')+'. اختر المصطلحات التي تريد تحديث روابطها إلى الاسم الجديد.'
+  :'اكتب الاسم الجديد للمصطلح لتُحدَّث الروابط إليه.';
+ $('#refsAllL').hidden=$('#refsYes').hidden=!can;
+ $('#refsL').innerHTML=refsL.map((r,k)=>`<div class="it"><div class="rw"><label class="ih">${can?`<input type="checkbox" class="gl-check" data-k="${k}" checked>`:''}<span class="tx"><span class="t mono">${E(titleOf(r.x))}</span>${r.hits.map(h=>`<span class="s r${can&&h[1]?' hit':''}">${hitH(h[0],can&&h[1])}</span>`).join('')}</span></label><button class="btn ic flat go" data-k="${k}" title="انتقل إلى المصطلح" aria-label="انتقل إلى المصطلح"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button></div></div>`).join('');
+ refsCount()}
+function openRefs(x){if(!x)return;refsX=x;refsDraw();if(refsL.length)$('#refs').showModal()}
+$('#refsL').onchange=refsCount;
+$('#refsL').onclick=e=>{const g=e.target.closest('.go');if(g)goTo(refsL[+g.dataset.k].x)};
+$('#refsAll').onchange=e=>{$('#refsL').querySelectorAll('input.gl-check').forEach(c=>c.checked=e.target.checked);refsCount()};
+$('#refsNo').onclick=$('#refsX').onclick=()=>$('#refs').close();
+$('#refsYes').onclick=()=>{const x=refsX,map=refMap(x),rows=[...$('#refsL').querySelectorAll('input.gl-check:checked')].map(c=>refsL[+c.dataset.k]);if(!rows.length)return;
+ const ss=rows.map(r=>snap(r.x));let n=0;
+ rows.forEach(r=>{if(relink(r.x,map)){r.x.dirty=true;n++}});
+ renderSide();draw();refsDraw();
+ toast(`حُدِّثت الروابط في ${plural(n,TERMS_OF)}`,['استعد',()=>{ss.forEach(unsnap);renderSide();if(cur)draw();if($('#refs').open)refsDraw()}])};
+$('#revYes').onclick=()=>{const l=[...$('#revL').querySelectorAll('input.gl-check:checked')].map(c=>revList[+c.dataset.k]);$('#rev').close();save(l)};
+$('#save').onclick=review;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();if(!$('#save').disabled)review()}});
+
+$('#gh').onclick=async()=>{const x=cur;if(!x)return;
+ if(validate(x,context()).e.length){draw();return toast('أصلح الأخطاء أولًا')}
+ const body=serialize(x.f);
+ if(x.orig){try{await navigator.clipboard.writeText(body);toast('نُسِخ المحتوى؛ الصقه في صفحة التحرير')}catch{toast('تعذَّر النسخ؛ انسخ المحتوى يدويًّا في صفحة التحرير')}
+  open(`${REPO}/edit/main/glossary/${x.orig.stage}/${x.orig.name}`,'_blank')}
+ else{const u=`${REPO}/new/main/glossary/${x.stage}?filename=${encodeURIComponent(x.name)}&value=${encodeURIComponent(body)}`;
+  if(u.length>7000){try{await navigator.clipboard.writeText(body);toast('نُسِخ المحتوى؛ الصقه في صفحة الإنشاء')}catch{}
+   open(`${REPO}/new/main/glossary/${x.stage}?filename=${encodeURIComponent(x.name)}`,'_blank')}
+  else open(u,'_blank')}};
+
+/* الحذف لا يُنفَّذ فورًا: يُوسم المصطلح «محذوف» ويظهر في المراجعة، ويُنفَّذ عند تأكيد الحفظ.
+   التراجع طبقات: (١) «تراجع عن الحذف» يُبقي تعديلاتك، (٢) «تراجع» يُرجع المصطلح إلى ما حُفظ في ملفه (والجديد غير المحفوظ يُتجاهل)،
+   وكلاهما — وكذلك التراجع من المراجعة — يعرض «استعد» لمدة قصيرة، فلا يضيع عمل بنقرة خاطئة. */
+const snap=x=>({x,i:terms.indexOf(x),stage:x.stage,name:x.name,f:Object.assign({},x.f),dirty:x.dirty,del:x.del,orig:x.orig});
+function unsnap(s){const x=s.x;if(!terms.includes(x))terms.splice(Math.min(s.i,terms.length),0,x);
+ x.stage=s.stage;x.name=s.name;x.f=s.f;x.dirty=s.dirty;x.del=s.del;x.orig=s.orig}
+function revert(x){const s=snap(x);
+ if(!x.orig)terms=terms.filter(o=>o!==x);
+ else{const nf=CORE.nameFields(x.orig.name);
+  x.f=Object.assign({t:nf.t,alt:nf.alt,short:nf.short},parseFields(x.raw));x.name=x.orig.name;x.stage=x.orig.stage;x.dirty=false;x.del=false}
+ return s}
+function afterRevert(x){
+ if(cur&&!terms.includes(cur)){document.body.dataset.v='list';empty()}
+ else if(x&&terms.includes(x))select(x);else if(cur)select(cur);
+ renderSide()}
+/* تراجع عن تعديل واحد: كل حقل (أو المرحلة) يُقارَن بما في ملفه الأصلي، ويُرجَع وحده */
+const FL={t:'المصطلح الإنجليزي',alt:'الصيغة الثانية',short:'الاختصار',trans:'الترجمة المختصرة',expl:'الشرح',rel:'مصطلحات مرتبطة',sp:'الصيغ الإملائية',stage:'المرحلة'};
+function origF(x){const nf=CORE.nameFields(x.orig.name);return Object.assign({t:nf.t,alt:nf.alt,short:nf.short},parseFields(x.raw))}
+function changes(x){if(!x.orig)return[];const o=origF(x),f=x.f,c=[];
+ for(const k of['t','alt','short'])if(f[k].trim()!==o[k].trim())c.push(k);
+ for(const k of['trans','expl'])if(clean(f[k])!==clean(o[k]))c.push(k);
+ for(const k of['rel','sp'])if(L(f[k]).join('\n')!==L(o[k]).join('\n'))c.push(k);
+ if(x.stage!==x.orig.stage)c.push('stage');return c}
+function revertField(x,k){if(!x.orig||x.del)return;const s=snap(x),o=origF(x);
+ if(k==='stage')x.stage=x.orig.stage;
+ else{x.f[k]=o[k];if(['t','alt','short'].includes(k))x.name=['t','alt','short'].every(j=>x.f[j].trim()===o[j].trim())?x.orig.name:fname(x.f)}
+ x.dirty=changes(x).length>0||x.name!==x.orig.name;
+ const back=()=>cur===x?x:null;afterRevert(back());
+ toast(`أُعيد «${FL[k]}» إلى ما حُفِظ`,['استعد',()=>{unsnap(s);afterRevert(back());if($('#rev').open)review(true)}]);
+ if($('#rev').open){terms.some(pending)?review(true):$('#rev').close()}}
+function revertMany(list){if(!list.length)return;const ss=list.map(revert);afterRevert();
+ const n=ss.length,fresh=ss.every(s=>!s.orig);
+ toast(n===1?(fresh?'أُزيل المصطلح الجديد':'أُعيد المصطلح إلى ما حُفِظ'):`أُعيد ${plural(n,TERMS)} إلى ما حُفِظ`,['استعد',()=>{[...ss].sort((a,b)=>a.i-b.i).forEach(unsnap);afterRevert(ss[0].x);if($('#rev').open)review()}]);
+ if($('#rev').open){if(terms.some(pending))review();else $('#rev').close()}}
+function undelete(x){if(!x||!x.del)return;x.del=false;draw();renderSide();toast('أُلغي وسم الحذف',['أعد وسم الحذف',()=>{x.del=true;if(cur===x)draw();renderSide()}])}
+$('#rv').onclick=()=>{const x=cur;if(!x)return;if(x.del)return undelete(x);revertMany([x])};
+$('#del').onclick=()=>{const x=cur;if(!x||x.del)return;
+ if(!x.orig)return revertMany([x]);   /* جديد لم يُحفظ: لا ملف له فيُتجاهل (ويمكن استعادته) */
+ x.del=true;draw();renderSide();toast('موسوم للحذف؛ لن يُحذَف قبل أن تحفظه من المراجعة',['تراجع',()=>undelete(x)])};
+$('#revUndo').onclick=()=>revertMany([...$('#revL').querySelectorAll('input.gl-check:checked')].map(c=>revList[+c.dataset.k]));
+addEventListener('beforeunload',e=>{if(terms.some(pending))e.preventDefault()});
+$('#reload').onclick=reloadGlossary;
+
+/* الشريط الجانبي: إخفاء/إظهار وتغيير العرض (يُحفظ في المتصفح) */
+const app=$('.app'),side=$('.side'),rs=$('#rs'),SMIN=240;
+const smax=()=>Math.min(736,Math.round(innerWidth*.6));
+function setW(w,keep){w=Math.max(SMIN,Math.min(smax(),Math.round(w)));document.documentElement.style.setProperty('--side-w',w+'px');if(!keep)store('gl-ed-w',String(w));return w}
+function hideSide(h){app.dataset.side=h?'hidden':'';$('#tog').setAttribute('aria-expanded',String(!h));$('#tog').title=h?'أظهر الشريط الجانبي':'أخفِ الشريط الجانبي';store('gl-ed-side',h?'hidden':null)}
+$('#tog').onclick=()=>hideSide(app.dataset.side!=='hidden');
+rs.onpointerdown=e=>{rs.setPointerCapture(e.pointerId);rs.classList.add('on');document.body.style.userSelect='none'};
+rs.onpointermove=e=>{if(!rs.hasPointerCapture(e.pointerId))return;const r=side.getBoundingClientRect();
+ setW(getComputedStyle(document.documentElement).direction==='rtl'?r.right-e.clientX:e.clientX-r.left)};
+rs.onpointerup=rs.onpointercancel=()=>{rs.classList.remove('on');document.body.style.userSelect=''};
+rs.ondblclick=()=>{document.documentElement.style.removeProperty('--side-w');store('gl-ed-w',null)};
+rs.onkeydown=e=>{const rtl=getComputedStyle(document.documentElement).direction==='rtl',w=side.getBoundingClientRect().width;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setW(w+(e.key==='ArrowLeft'?1:-1)*(rtl?1:-1)*16)}
+ else if(e.key==='Home'){e.preventDefault();rs.ondblclick()}};
+if(stored('gl-ed-w'))setW(+stored('gl-ed-w'),true);
+if(stored('gl-ed-side')==='hidden')hideSide(true);
+/* المعاينة: تغيير العرض بالسحب أو الأسهم في التخطيط العريض (يُحفظ في المتصفح) */
+const PMIN=320,RTL=()=>getComputedStyle(document.documentElement).direction==='rtl';
+function setPW(w,keep){const app=document.querySelector('.app'),sd=app.dataset.side==='hidden'?0:document.querySelector('.side').getBoundingClientRect().width,max=app.clientWidth-sd-384;
+ w=Math.max(PMIN,Math.min(Math.max(PMIN,max),Math.round(w)));
+ document.documentElement.style.setProperty('--pv-w',w+'px');if(!keep)store('gl-ed-pw',String(w));return w}
+function resetPW(){document.documentElement.style.removeProperty('--pv-w');store('gl-ed-pw',null)}
+(function(){const h=$('#prs'),aside=h.parentNode,app=document.querySelector('.app');
+ h.onpointerdown=e=>{h.setPointerCapture(e.pointerId);h.classList.add('on');document.body.style.userSelect='none'};
+ h.onpointermove=e=>{if(!h.hasPointerCapture(e.pointerId))return;const r=app.getBoundingClientRect();setPW(RTL()?e.clientX-r.left:r.right-e.clientX)};
+ h.onpointerup=h.onpointercancel=()=>{h.classList.remove('on');document.body.style.userSelect=''};
+ h.ondblclick=resetPW;
+ h.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setPW(aside.getBoundingClientRect().width+(e.key==='ArrowRight'?1:-1)*(RTL()?1:-1)*16)}
+  else if(e.key==='Home'){e.preventDefault();resetPW()}}})();
+if(stored('gl-ed-pw'))setPW(+stored('gl-ed-pw'),true);
+pane=$('#pane');
+if(SRV_LOCAL)pane.innerHTML='<div class="status"><h2>جارٍ الاتصال بالخادوم المحلي…</h2></div>';else empty();   /* لا نعرض تنبيه غياب الخادوم قبل أن نعرف أنه غائب */
+renderSide();
+srvProbe().then(st=>{if(!st){empty();return}SRV=true;$('#new').disabled=$('#reload').disabled=false;load(srvDir(st))});
+</script>
+</body>
+</html>

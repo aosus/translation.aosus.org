@@ -21,101 +21,8 @@ html[data-gl-pin="off"] .gl-stages { position: static; }
   margin: 0 -.35rem; padding: .6rem .35rem .3rem;
   background: var(--md-default-bg-color);
 }
-/* الكبسولة بمظهر AdwToggleGroup (مجموعة أزرار تبديل بتسميات)؛ في الشاشات العريضة صف واحد،
-   وفي الهاتف سطران (انظر أدناه) */
-.gl-seg {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem .3rem;
-  width: fit-content; max-width: 100%; margin-inline: auto; padding: .2rem;
-  overflow-x: auto; scrollbar-width: none;
-  background: var(--gl-fill); border-radius: var(--gl-radius-pill);
-}
-.gl-seg::-webkit-scrollbar { display: none; }
-.gl-stages a {
-  display: inline-flex; flex: none; align-items: center; justify-content: center;
-  padding: 0; border-radius: var(--gl-radius-pill);
-  color: var(--window-fg-color);
-  font-size: .75rem; font-weight: 700; line-height: 1.2rem; white-space: nowrap; text-decoration: none;
-  position: relative;
-}
-.gl-stage-pill {
-  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-  width: auto; min-width: 0; max-width: 100%; box-sizing: border-box;
-  padding: .25rem .9rem; border-radius: var(--gl-radius-pill);
-  transition: background-color .22s ease, box-shadow .22s ease, transform .22s ease;
-}
-/* فواصل في منتصف المسافة بين الأزرار؛ تختفي على جانبي النشط أو المحوم/المركّز */
-.gl-stages a + a::before, .gl-stages i + a::before {
-  content: ""; position: absolute; inset-inline-start: -.15rem; top: 25%; height: 50%;
-  border-inline-start: 1px solid color-mix(in srgb, var(--window-fg-color) 22%, transparent);
-  pointer-events: none;
-}
-.gl-stages a:is([aria-current="page"], :hover, :focus-visible)::before,
-.gl-stages a:is([aria-current="page"], :hover, :focus-visible) + a::before,
-.gl-stages a:is([aria-current="page"], :hover, :focus-visible) + .gl-brk + a::before { display: none; }
-.gl-brk { display: none; }
-/* الشاشات الصغيرة (الهاتف): يلتف الشريط إلى سطرين (٣ أزرار فوق وزرّان تحت) بالخط نفسه دون تصغير،
-   كل سطر متوسّط بمسافات متساوية بين أزراره، وارتفاع الشريط الملصق يزيد بمقدار سطر. */
-@media screen and (max-width: 40em) {
-  :root { --gl-stages-h: 5rem; }  /* حشوة .9 + كبسولة (.4 + سطران 1.7 + فجوتان .15 حول الفاصل) */
-  .gl-seg {
-    box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
-    width: fit-content; max-width: 100%; gap: .15rem .35rem; overflow: visible; border-radius: var(--gl-radius-card);
-  }
-  .gl-brk { display: block; flex: 0 0 100%; height: 0; }
-  .gl-brk + a::before { display: none; }
-  .gl-stages a {
-    /* أعمدة متساوية، بينما يقتصر التحديد على كبسولة داخلية تحيط بالاسم والعدد. */
-    flex: 0 1 auto; min-width: 0; box-sizing: border-box; height: 1.7rem;
-    line-height: 1.7rem; text-align: center; font-size: .7rem; overflow: visible;
-  }
-  /* الكبسولة تضم الاسم والعدد معًا؛ لا نمدّ خلفيتها على عرض العمود كله. */
-  .gl-stage-pill {
-    /* كبسولة منكمشة حول الاسم والعدد؛ لا تملأ عرض العمود الفارغ. */
-    display: inline-flex; flex: 0 1 auto; direction: rtl;
-    align-items: center; justify-content: center; gap: .22rem;
-    box-sizing: border-box; height: 1.7rem; width: auto;
-    max-width: 100%; min-width: 0; margin-inline: auto;
-    padding: 0 .42rem; overflow: hidden; white-space: nowrap;
-  }
-  .gl-stage-pill .gl-l {
-    display: block; flex: 0 1 auto; min-width: 0; max-width: 100%;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .gl-stage-pill .gl-n {
-    display: inline-flex; position: static; flex: 0 0 auto;
-    width: auto; min-width: max-content; white-space: nowrap; margin: 0;
-  }
-  /* السطر الثاني بالمسافة نفسها بين الأزرار كالسطر الأول، متوسّطًا تحته؛ لا نمدّ الزرّين على عرض الشريط
-     (كان ذلك يترك فراغًا واسعًا بين «المؤجلة» و«الموارد» وفاصلهما). */
-}
-/* على الشاشات الأضيق جدًا نترك العناصر تلتف طبيعيًا بدل فرض ثلاثة أزرار في سطر واحد. */
-@media screen and (max-width: 22.5em) {
-  .gl-seg { column-gap: .15rem; }
-  .gl-stages a { font-size: .61rem; }
-  .gl-stage-pill { width: auto; max-width: 100%; padding-inline: .28rem; gap: .12rem; }
-  .gl-stage-pill .gl-l { min-width: 0; }
-  .gl-stage-pill .gl-n { font-size: .58rem; }
-}
-/* لا خطوط تحت روابط المراحل في أي حالة تفاعل. */
-.gl-stages a, .gl-stages a:hover, .gl-stages a:focus, .gl-stages a:active,
-.gl-stages a .gl-stage-pill { text-decoration: none !important; }
-@media (hover: hover) and (pointer: fine) {
-  .gl-stages a:hover .gl-stage-pill { background: var(--gl-fill); }
-}
-.gl-stages a[aria-current="page"] { color: var(--window-fg-color); }
-.gl-stages a[aria-current="page"] .gl-stage-pill {
-  background: var(--gl-toggle-active); box-shadow: 0 1px 2px var(--shade-color);
-  animation: gl-stage-select .24s cubic-bezier(.2, .8, .2, 1) both;
-}
-@keyframes gl-stage-select {
-  from { opacity: .72; transform: scale(.96); }
-  to { opacity: 1; transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gl-stage-pill, .gl-stages a[aria-current="page"] .gl-stage-pill { transition: none; animation: none; }
-}
-.gl-stages a:focus-visible .gl-stage-pill { outline: 2px solid var(--accent-color); outline-offset: 1px; }
-.gl-n { font-size: .7rem; font-weight: 400; line-height: 1; opacity: var(--dim-opacity); }
+/* كبسولة المراحل (.gl-seg) وحقل البحث (.gl-field/.gl-clear) ومفتاح التبديل (.gl-switch) في widgets.css (مشتركة مع المحرِّر) */
+@media screen and (max-width: 40em) { :root { --gl-stages-h: 5rem; } }  /* حشوة .9 + كبسولة (.4 + سطران 1.7 + فجوتان .15 حول الفاصل) */
 
 /* مربع البحث — بمظهر مربع البحث الرئيسي في الموقع */
 .gl-search {
@@ -124,41 +31,7 @@ html[data-gl-pin="off"] .gl-stages { position: static; }
   /* الحشوة الجانبية تغطي ظلّ البطاقات المارّة تحت الشريط فلا يتسرّب على جانبيه */
   margin-inline: -.35rem; padding: .3rem .35rem .6rem; background: var(--md-default-bg-color);
 }
-.gl-field { position: relative; flex: 1 1 auto; min-width: 0; }
-.gl-field::before {
-  content: ""; position: absolute; top: 50%; inset-inline-start: .8rem;
-  width: 1rem; height: 1rem; margin-top: -.5rem; pointer-events: none;
-  background-color: var(--md-default-fg-color);
-  -webkit-mask: var(--gl-search-icon) center / contain no-repeat;
-  mask: var(--gl-search-icon) center / contain no-repeat;
-}
-:root {
-  --gl-search-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m21 21-4.34-4.34'/><circle cx='11' cy='11' r='8'/></svg>");
-}
-.gl-search input[type="search"] {
-  box-sizing: border-box; width: 100%; height: 2rem; margin: 0;
-  padding: 0 2.4rem;
-  font: inherit; font-size: .75rem; text-align: start;
-  color: var(--md-default-fg-color);
-  background-color: var(--gl-fill);
-  border: 0; border-radius: var(--gl-radius-pill);
-  transition: background-color .2s;
-  -webkit-appearance: none; appearance: none;
-}
-.gl-search input[type="search"]::placeholder { color: var(--window-fg-color); opacity: var(--dim-opacity); }
-.gl-search input[type="search"]:hover { background-color: var(--gl-fill-hover); }
-.gl-search input[type="search"]:focus { background-color: var(--gl-fill); outline: 2px solid var(--accent-color); outline-offset: -2px; }
-.gl-search input[type="search"]::-webkit-search-cancel-button,
-.gl-search input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
-.gl-search input[type="search"]::-ms-clear { display: none; }
-.gl-clear {
-  position: absolute; top: 50%; inset-inline-end: .35rem; transform: translateY(-50%);
-  width: 1.4rem; height: 1.4rem; padding: 0; border: 0; border-radius: 50%;
-  font: inherit; font-size: 1.1rem; line-height: 1.4rem; text-align: center;
-  color: var(--window-fg-color); opacity: var(--dim-opacity); background: transparent; cursor: pointer;
-}
-.gl-clear:hover { opacity: 1; color: var(--window-fg-color); background: var(--shade-color); }
-.gl-clear[hidden] { display: none; }
+.gl-search .gl-field { flex: 1 1 auto; }
 /* نتائج من مراحل أخرى */
 .gl-other {
   margin-bottom: 1rem; padding: .6rem .9rem; font-size: .8rem;
@@ -194,36 +67,15 @@ html[data-gl-pin="off"] .gl-stages { position: static; }
 .gl-toc a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
 .gl-toc a.hidden, .gl-toc h3.hidden, .gl-terms article.hidden { display: none; }
 
-/* بطاقات المصطلحات */
-.gl-terms article {
-  margin: 1.5rem 0; padding: 1rem 1.2rem;
-  border: 0; border-radius: var(--gl-radius-card);
-  background: var(--card-bg-color); color: var(--card-fg-color);
-  box-shadow: var(--gl-card-shadow);
-  transition: box-shadow .2s;
-}
+/* بطاقة المصطلح والاقتباس في widgets.css (مشتركة مع المحرِّر)؛ هنا ما يخص الموقع وحده */
 /* ارتفاع الشريطين الملصقين (المراحل + البحث والمفتاح تحته) يُحسب في الهامش حتى لا يغطيا رأس البطاقة */
-.gl-terms .anch { display: block; scroll-margin-top: calc(6.4rem + var(--gl-pin-h)); }
-/* تمييز البطاقة المستهدفة: حلقة التركيز بلون التمييز */
-.gl-terms article.gl-target { box-shadow: 0 0 0 2px var(--accent-color), var(--gl-card-shadow); }
-.gl-terms h2 {
-  margin: 0 0 .6rem; font-size: 1.1rem; font-weight: 700; direction: ltr; text-align: center;
-}
-.gl-terms h2 a { color: var(--md-typeset-a-color); text-decoration: none; }
+.gl-terms .anch { scroll-margin-top: calc(6.4rem + var(--gl-pin-h)); }
 .gl-terms p.main {
   margin: .4rem 0 .8rem; padding: .6rem .9rem;
   background: var(--md-accent-fg-color--transparent);
   border-radius: var(--gl-radius-widget); line-height: 1.9;
 }
 .gl-terms i.pos { color: var(--window-fg-color); opacity: var(--dim-opacity); }
-.gl-terms .seealso { margin-bottom: 0; font-size: .75rem; color: var(--window-fg-color); opacity: var(--dim-opacity); }
-.gl-terms .seealso + ul { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 0; padding: 0; list-style: none; }
-.gl-terms .seealso + ul li { margin: 0; }
-.gl-terms .seealso + ul a {
-  display: inline-block; padding: .05rem .6rem; font-size: .75rem; direction: rtl; unicode-bidi: isolate;
-  background: var(--md-code-bg-color); border-radius: var(--gl-radius-pill); text-decoration: none;
-}
-.gl-terms blockquote { margin-inline: 0; }
 
 /* التنبيه يستعمل أصناف admonition نفسها في الموقع الرئيسي، فيأخذ مظهره من القالب */
 .glossary .admonition.gl-alert { margin: 1rem 0; }
@@ -252,77 +104,9 @@ html[data-gl-pin="off"] .gl-stages { position: static; }
 .gl-terms h2, .gl-toc h3, .gl-stages, .gl-terms .seealso + ul, .gl-def th, .gl-def td { unicode-bidi: normal; }
 .gl-terms .seealso + ul { justify-content: flex-start; }
 
-/* ───── هيكل البطاقة: رأس ← تعريفات ← ملاحظات ← مصطلحات ذات صلة ───── */
-.gl-terms article { padding: 0; overflow: hidden; }
-.gl-terms h2 {
-  margin: 0; padding: .55rem 1rem;
-  font-family: var(--md-code-font-family, monospace); font-size: 1.05rem; font-weight: 600;
-  direction: ltr; text-align: center;
-  background: none; border-bottom: 1px solid var(--card-shade-color);
-}
-.gl-def { width: 100%; margin: 0; border-collapse: collapse; display: table; font-size: inherit; }
-.gl-def tr + tr > * { border-top: 1px solid var(--card-shade-color); }
-.gl-def tr.gl-gap > * { border-top-color: var(--border-color); }
-.gl-def th, .gl-def td { padding: .5rem 1rem; line-height: 1.9; vertical-align: baseline; text-align: start; background: none; border: 0; }
-.gl-def th { width: 5.5rem; font-size: .75rem; font-weight: 700; white-space: nowrap; color: var(--window-fg-color); opacity: var(--dim-opacity); }
-.gl-note { padding: .4rem 1rem .6rem; border-top: 1px solid var(--card-shade-color); }
-.gl-note > :first-child { margin-top: .5rem; }
-.gl-note > :last-child { margin-bottom: 0; }
-.gl-rel {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem;
-  padding: .55rem 1rem; border-top: 1px solid var(--card-shade-color);
-}
-.gl-rel .seealso { margin: 0; }
-.gl-rel .seealso + ul { margin: 0; }
-.gl-rel .seealso + ul a { background: var(--gl-fill); }
-.gl-rel .seealso + ul a:hover { background: var(--gl-fill-hover); }
-@media screen and (max-width: 30em) {
-  .gl-def, .gl-def tbody, .gl-def tr { display: block; width: 100%; }
-  .gl-def th, .gl-def td { display: block; width: auto; box-sizing: border-box; }
-  .gl-def th { padding-bottom: 0; }
-  .gl-def tr > td { padding-top: 0; }
-  .gl-def tr.gl-full > td { padding-top: .5rem; }
-  .gl-def tr + tr > td { border-top: 0; }
-  .gl-def tr + tr > th { border-top: 1px solid var(--card-shade-color); }
-}
 
-/* مفتاح تبديل بنمط libadwaita (AdwSwitch) لخيار «البحث في الشروح» */
-.gl-opt input.gl-switch { flex: 0 0 auto; }
-input.gl-switch {
-  -webkit-appearance: none; appearance: none; position: relative; flex: none;
-  width: 2.4rem; height: 1.4rem; margin: 0; border-radius: 9999px; cursor: pointer;
-  background: var(--gl-switch-track);
-  transition: background-color .2s;
-}
-input.gl-switch:hover { background: var(--gl-switch-track); }
-input.gl-switch::before {
-  content: ""; position: absolute; top: .1rem; inset-inline-start: .1rem;
-  width: 1.2rem; height: 1.2rem; border-radius: 50%;
-  background: var(--gl-switch-knob);
-  box-shadow: 0 1px 3px var(--shade-color);
-  transition: inset-inline-start .2s;
-}
-input.gl-switch:checked { background: var(--accent-bg-color); }
-input.gl-switch:checked::before { background: var(--accent-fg-color); }
-input.gl-switch:checked::before { inset-inline-start: calc(100% - 1.3rem); }
-input.gl-switch:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-
-/* الاقتباس (كلاسيكي): شريط رمادي في جهة البداية، وخلفية محايدة خفيفة، ونص بلون النافذة الكامل */
-html body .md-typeset blockquote:not(#gl) {
-  margin: 1.2rem 0; padding: .7rem 1.1rem;
-  color: var(--window-fg-color); line-height: 1.9;
-  border: 0; border-inline-start: .25rem solid color-mix(in srgb, var(--window-fg-color) 30%, transparent);
-  background: var(--shade-color);
-  border-start-start-radius: 0; border-end-start-radius: 0;
-  border-start-end-radius: var(--gl-radius-widget); border-end-end-radius: var(--gl-radius-widget);
-}
 .md-typeset blockquote > :first-child { margin-top: 0; }
 .md-typeset blockquote > :last-child { margin-bottom: 0; }
-/* اقتباس داخل اقتباس: شريط أخفّ */
-html body .md-typeset blockquote:not(#gl) blockquote:not(#gl) {
-  margin: .6rem 0;
-  border-inline-start-color: color-mix(in srgb, var(--window-fg-color) 18%, transparent);
-}
 
 /* زر «المعجم» في القائمة الجانبية: يُخفى ما دامت تبويبات الأعلى ظاهرة.
    القالب يُظهر التبويبات من 76.25em فأكثر فقط ويخفيها دونها، فيجب أن تطابقها هذه النقطة؛
@@ -354,16 +138,6 @@ html body .md-typeset blockquote:not(#gl) blockquote:not(#gl) {
 @media screen and (max-width: 40em) {
   .glossary { min-width: 0; }
   .gl-search { gap: .35rem; padding-inline: .2rem; }
-  .gl-opt { min-height: 2.8rem; padding-inline: .7rem; line-height: 1.55; direction: rtl; text-align: right; }
-  .gl-opts { margin-inline: .45rem; }
-  .gl-pref-section-label { padding-inline: .8rem; }
-  .gl-terms article { margin-block: 1rem; border-radius: var(--gl-radius-widget); }
-  .gl-terms h2 { overflow-wrap: anywhere; padding-inline: .65rem; }
-  .gl-def { table-layout: fixed; }
-  .gl-def th, .gl-def td { overflow-wrap: anywhere; word-break: normal; }
-  .gl-def th { text-align: start; }
-  .gl-note, .gl-rel { padding-inline: .75rem; }
-  .gl-terms .seealso + ul { justify-content: flex-start; }
   .gl-other { text-align: start; padding-inline: .65rem; }
   .gl-other a { max-width: 100%; overflow-wrap: anywhere; }
 }
@@ -590,16 +364,22 @@ html body .md-typeset blockquote:not(#gl) blockquote:not(#gl) {
   @keyframes gl-fade-in { from { opacity: 0; transform: translateY(-.2rem); } to { opacity: 1; transform: none; } }
 }
 
+/* شارة اختصار البحث (Ctrl+K / ⌘K) في زر البحث بالترويسة: متوسّطة رأسيًا مع الأيقونة والنص، بحشو أوسع،
+   واتجاه لاتيني معزول كي لا تنقلب أجزاؤها داخل صفحة RTL. */
+[dir] .md-search__button::after {
+  top: 50%; transform: translateY(-50%);
+  padding: .05rem .4rem; border-radius: .3rem;
+  font-size: .6rem; line-height: 1.35; font-weight: 400;
+  direction: ltr; unicode-bidi: isolate; white-space: nowrap;
+}
+[dir=rtl] .md-search__button::after { left: .5rem; }
+[dir=ltr] .md-search__button::after { right: .5rem; }
+[dir=rtl] .md-search__button { padding-left: 3rem; }
+[dir=ltr] .md-search__button { padding-right: 3rem; }
+
 /* عنوان الترويسة (عنوان الصفحة الظاهر عند التمرير) بخط ثقيل */
 .md-header__title .md-header__topic + .md-header__topic { font-weight: 700; }
 
 /* عنوان صفحات المعجم ووصفه في منتصف الصفحة */
 :is(.md-content__inner, .md-typeset):has(.gl-stages) > h1,
 :is(.md-content__inner, .md-typeset):has(.gl-stages) > h1 + p { text-align: center; }
-
-/* أزرار المراحل تملأ عرض الشريط في الهاتف فقط: كل زر يأخذ حصة متساوية من السطر وكبسولته تملأ حصته */
-@media screen and (max-width: 40em) {
-  .gl-seg { width: 100%; }
-  .gl-stages a { flex: 1 1 0; min-width: 0; }
-  .gl-stage-pill { flex: 1 1 auto; width: 100%; margin-inline: 0; }
-}
