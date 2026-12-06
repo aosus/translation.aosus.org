@@ -14,10 +14,10 @@ hide:
 <nav class="gl-stages" aria-label="مراحل المعجم">
 <div class="gl-seg">
 <a href="index.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٢</span></span></a>
-<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٠</span></span></a>
+<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٧</span></span></a>
 <a href="experimental.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢١</span></span></a>
 <i class="gl-brk" aria-hidden="true"></i>
-<a href="unstaged.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٠</span></span></a>
+<a href="unstaged.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٣</span></span></a>
 <a href="notes.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">الموارد</span></span></a>
 </div>
 </nav>

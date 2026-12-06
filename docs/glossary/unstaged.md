@@ -14,10 +14,10 @@ hide:
 <nav class="gl-stages" aria-label="مراحل المعجم">
 <div class="gl-seg">
 <a href="index.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٢</span></span></a>
-<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٠</span></span></a>
+<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٧</span></span></a>
 <a href="experimental.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢١</span></span></a>
 <i class="gl-brk" aria-hidden="true"></i>
-<a href="unstaged.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٠</span></span></a>
+<a href="unstaged.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٣</span></span></a>
 <a href="notes.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">الموارد</span></span></a>
 </div>
 </nav>
@@ -51,24 +51,27 @@ hide:
   <a href="#blob" title="اسم: كُتْلَة رَقْمِيَّة (ج: كُتَل رَقْمِيَّة)." data-spell="">blob</a>
   <a href="#chroot" title="الاسم: جَذر بَديل (ج: جُذور بَديلة).  الفعل: بدّل الجذر، يُبدّل الجذر، تبديل الجذر." data-spell="">chroot</a>
   <a href="#cursor" title="اسم: مُؤَشِّر (ج: مُؤَشِّرَات)." data-spell="">cursor</a>
-  <a href="#hook" title="اسم: خُطَّاف (ج: خَطاطيف)." data-spell="">hook</a>
+  <a href="#form" title="⸨في المستندات والواجهات الرسومية⸩  اسم: نموذج [طلب] (ج: نماذج).  ⸨في تصميم الواجهات الرسومية⸩  اسم: نموذج [نافذة] (ج: نماذج)." data-spell="">form</a>
+  <a href="#hexadecimal" title="صفة: سداسي عشري، ستعشري [قيد النقاش]." data-spell="">hexadecimal (hex)</a>
+  <a href="#hook" title="اسم: خُطَّاف (ج: خَطاطيف)، أو مِشْبَك (ج: مَشابِك)." data-spell="">hook</a>
   <a href="#internationalize" title="الاسم: تدويل.  الفعل: دَوَّل يُدَوِّل تدويلًا، والأمر: دَوِّل، والمفعول: دُوِّل يُدَوَّل فهو مُدَوَّل." data-spell="internationalise internationalisation internationalised internationalising internationalized internationalizing">internationalize, internationalization (i18n)</a>
   <a href="#localize" title="الاسم: توطين.  الفعل: وَطَّن يُوَطِّن توطينًا، والأمر: وَطِّن، والمفعول: وُطِّن يُوَطَّن فهو مُوَطَّن." data-spell="localise localisation localised localising localized localizing">localize, localization (l10n)</a>
   <a href="#pointer" title="⸨للفأرة⸩ مُؤَشِّر (ج: مُؤَشِّرَات).  ⸨في البرمجة⸩ مُشِير (ج: مُشِيرَات).  ⸨في أنظمة إدارة النسخ⸩ إشارة (ج: إشارات)." data-spell="">pointer</a>
   <a href="#reference" title="⸨في البرمجة⸩ مُحِيل (ج: مُحِيلَات)." data-spell="">reference</a>
+  <a href="#string" title="اسم: سلسلة نصية، سلسلة مِحرَفية، أُحروفة [قيد النقاش]." data-spell="">string</a>
   <a href="#technology" title="اسم: تِقانة (ج: تقانات).  صفة: تِقانيّ، تِقانيّة." data-spell="">technology</a></section>
 <div class="gl-terms" id="gl-terms"><article><span class="anch" id="binary"><h2><a dir="ltr" href="#binary">binary</a></h2></span>
-<table class="gl-def"><tbody><tr class="gl-full"><td colspan="2"><i>⦗للأعداد والعوامل⦘</i> ثنائي.</td></tr><tr class="gl-full"><td colspan="2"><i>⦗للملفات والبيانات⦘</i> رقمي.</td></tr></tbody></table><div class="gl-note"><p>نقول عدد ثنائي وعدد عشري وعدد ستعشري وعدد ثُماني.<br>
+<table class="gl-def"><tbody><tr class="gl-full"><td colspan="2"><i>⦗للأعداد والعوامل⦘</i> ثنائي.</td></tr><tr class="gl-full"><td colspan="2"><i>⦗للملفات والبيانات⦘</i> رقمي.</td></tr></tbody></table><div class="gl-note"><p>نقول عدد ثنائي وعدد <a href="candidate.md#decimal">عشري</a> وعدد <a href="#hexadecimal">ستعشري</a> وعدد <a href="candidate.md#octal">ثُماني</a>.<br>
 ومنها أن العدد العشري 4 يُمثَّل في نظام الأعداد الثنائية 100.</p>
-<p>أما للملفات والبيانات، فنقول رقمي. وهذا لأنها عكس «نصي».<br>
+<p>أما للملفات والبيانات، فنقول رقْمي. وهذا لأنها عكس «نصي».<br>
 فالبيانات، وبالتبعية الملفات، تُقسم غالبا إلى نوعين: بيانات نصية، وبيانات غير نصية.</p>
 <p>البيانات النصية هي التي لا تحتوي إلا على «نصوص»، أما البيانات غير النصية فهي تحتوي على «كل شيء آخر»: الصور والصوتيات والبرامج التنفيذية، إلخ.</p>
-<p>هذا التفريق تفريق عملي بحت. فأغلب الأوقات الفرق الوحيد في تعامل البرامج مع النوعين هو اعتبار وجود ال<a href="candidate.md#char">مِحرَف</a> الصفري (<code dir="ltr">U+0000</code>) من عدمه، فهو غير موجود في البيانات النصية لكن قد يوجد في البيانات الرقمية.</p>
-<p>فرق آخر هو معاملة سلسلة إنهاء السطر على أنظمة التشغيل المختلفة، فويندوز يستعمل السلسلة CRLF (أي <code dir="ltr">"\r\n"</code> في الكثير من لغات البرمجة)، ولكن الأنظمة اليونكسية مثل ماك (منذ Mac OS X) وغنو/لينكس وأنظمة BSD الحرة وغيرهم، جميعها تستعمل مِحرَف LF (<code dir="ltr">U+000A</code>، أي <code dir="ltr">"\n"</code>) وحده. أما مِحرَف CL (<code dir="ltr">U+000D</code>، أي <code dir="ltr">"\r"</code>) فله سلوك آخر على هذه الأنظمة.</p>
-<p>يظهر هذا الفرق عند فتح الملفات في عدد من لغات البرمجة: الوضع النصي (text) يحوّل سلسلة إنهاء السطر عند القراءة من الملف أو الكتابة إليه إلى ما يستعمله نظام تشغيلك الذي تشغّل عليه البرنامج. وفي الوضع الرقمي (binary) تكون القراءة والكتابة أمينة بغير تحويل أي مِحرَف. (ويظهر هذا في FTP، خصوصا لأن بعض البرامج تفترض الوضع النصي ما لم تغيره إلى الرقمي باختيار صريح، فتتدمر الملفات التنفيذية وغيرها عند النقل.)<br>
-(فرق آخر عند فتح الملفات بالوضع النصي هو إمكانية تحديد ترميز المحارف، بل وجوب تحديده.)</p>
-<p>(وهذا التفريق أيضا له سبب تاريخي: كانت النصوص بترميز ASCII، الذي استعمل وقتئذٍ ٧ بِتّات فقط، وتستعمل الملفات الرقمية دوما ٨ بتّات.)</p>
-<p>الواقع أن البيانات النصية (text data) جزء من البيانات الرقمية (binary data)، ولكن لها معاملة خاصة نظرا لطبيعتها.<br>
+<p>هذا التفريق تفريق عملي بحت. فأغلب الأوقات الفرق الوحيد في تعامل البرامج مع النوعين هو اعتبار وجود ال<a href="candidate.md#character">مِحرَف</a> الصفري (<code dir="ltr">U+0000</code>) من عدمه، فهو غير موجود في البيانات النصية لكن قد يوجد في البيانات الرقمية.</p>
+<p>فرق آخر هو معاملة <a href="#string">سلسلة</a> إنهاء السطر على <a href="index.md#operating_system">أنظمة التشغيل</a> المختلفة، فويندوز يستعمل السلسلة CRLF (أي <code dir="ltr">"\r\n"</code> في الكثير من لغات البرمجة)، ولكن الأنظمة اليونكسية مثل ماك (منذ Mac OS X) وغنو/لينكس وأنظمة BSD الحرة وغيرهم، جميعها تستعمل مِحرَف LF (<code dir="ltr">U+000A</code>، أي <code dir="ltr">"\n"</code>) وحده. أما مِحرَف CL (<code dir="ltr">U+000D</code>، أي <code dir="ltr">"\r"</code>) فله سلوك آخر على هذه الأنظمة.</p>
+<p>يظهر هذا الفرق عند فتح <a href="index.md#file">الملفات</a> في عدد من لغات البرمجة: <a href="index.md#mode">الوضع</a> النصي (text) يحوّل سلسلة إنهاء السطر عند القراءة من الملف أو الكتابة فيه إلى ما يستعمله نظام تشغيلك الذي تشغّل عليه <a href="index.md#program">البرنامج</a>. وفي الوضع الرقمي (binary) تكون القراءة والكتابة أمينة بغير تحويل أي مِحرَف. (ويظهر هذا في FTP خصوصا لأن بعض البرامج تفترض الوضع النصي ما لم تغيره إلى الرقمي باختيار صريح، فتتدمر الملفات التنفيذية وغيرها عند النقل.)<br>
+(فرق آخر عند فتح الملفات بالوضع النصي هو إمكانية تحديد <a href="candidate.md#character_encoding">ترميز المحارف</a>، بل وجوب تحديده.)</p>
+<p>(وهذا التفريق أيضا له سبب تاريخي: كانت النصوص بترميز ASCII، الذي استعمل وقتئذٍ ٧ <a href="candidate.md#bit">بِتّات</a> فقط، وتستعمل الملفات الرقمية دوما ٨ بتّات.)</p>
+<p>الواقع أن <a href="candidate.md#data">البيانات</a> النصية (text data) جزء من البيانات الرقمية (binary data)، ولكن لها معاملة خاصة نظرا لطبيعتها.<br>
 والجميل أن المصطلح العربي يحمل هذا المعنى أيضا، بل يجعله أوضح.</p></div></article>
 <article><span class="anch" id="blob"><h2><a dir="ltr" href="#blob">blob</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>كُتْلَة رَقْمِيَّة (ج: كُتَل رَقْمِيَّة).</td></tr></tbody></table><div class="gl-note"><p>كلمة ”blob“ في الإنجليزية تعني «كتلة ذات شكل غير محدد»، وهذا أصل الاسم (نسبةً إلى كائن خرافي في فلم رعب). ثم جعلوها اختصار العبارة الإنجليزية ”binary large object“. فكانت تكتب BLOB أحيانا.</p>
@@ -88,10 +91,22 @@ hide:
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>مُؤَشِّر (ج: مُؤَشِّرَات).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="#pointer">pointer</a></li>
 </ul></footer></article>
+<article><span class="anch" id="form"><h2><a dir="ltr" href="#form">form</a></h2></span>
+<table class="gl-def"><tbody><tr class="gl-full"><td colspan="2">⸨في المستندات والواجهات الرسومية⸩</td></tr><tr class=""><th scope="row">اسم</th><td>نموذج [طلب] (ج: نماذج).</td></tr><tr class="gl-full"><td colspan="2">⸨في تصميم الواجهات الرسومية⸩</td></tr><tr class=""><th scope="row">اسم</th><td>نموذج [نافذة] (ج: نماذج).</td></tr></tbody></table><div class="gl-note"><p>لها معنيان في التقانة. أشهرهما امتداد المعنى المستعمل في <a rel="noreferrer noopener" href="https://en.wikipedia.org/wiki/Form_(document)">المستندات</a>: ورقة ذات خانات لإدخال البيانات. ومثلها <a rel="noreferrer noopener" href="https://en.wikipedia.org/wiki/HTML_form">نماذج HTML</a>.</p>
+<p>أما المعنى الآخر فهو معنًى محدود ببعض أنظمة بناء البرامج الرسومية، وتعني فيه <a rel="noreferrer noopener" href="https://en.wikipedia.org/wiki/Form_(programming)">نماذج النافذة</a>، أي: تخطيط الشيء الذي سيكون <a href="index.md#window">نافذةً</a> عند تشغيل البرنامج.</p></div></article>
+<article><span class="anch" id="hexadecimal"><span class="anch" id="hex"><h2><a dir="ltr" href="#hexadecimal">hexadecimal (hex)</a></h2></span></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">صفة</th><td>سداسي عشري، ستعشري [قيد النقاش].</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="#binary">binary</a></li>
+  <li><a dir="ltr" href="candidate.md#octal">octal (oct)</a></li>
+  <li><a dir="ltr" href="candidate.md#decimal">decimal (dec)</a></li>
+  <li><a dir="ltr" href="#hexadecimal">hexadecimal (hex)</a></li>
+</ul></footer></article>
 <article><span class="anch" id="hook"><h2><a dir="ltr" href="#hook">hook</a></h2></span>
-<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>خُطَّاف (ج: خَطاطيف).</td></tr></tbody></table><div class="gl-note"><p>وهي الحديدة المعوجة التي تعلّق فيها الأشياء.</p>
+<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>خُطَّاف (ج: خَطاطيف)، أو مِشْبَك (ج: مَشابِك).</td></tr></tbody></table><div class="gl-note"><p>والخطاف هو الحديدة المعوجة التي تعلّق فيها الأشياء.</p>
 <p>وتستعمل في البرمجيات لأنها المواضع التي يمكن إضافة أوامر إليها (أو تعلق عليها، مجازا).</p>
-<p>والجمع «خطاطيف» وليس «خطافات».</p></div></article>
+<p>والجمع «خطاطيف» وليس «خطافات».</p>
+<hr>
+<p>أما «مِشْبَك» فهي اختيار معجم <a rel="noreferrer noopener" href="https://archive.org/details/CAI1980ENAR/page/n76/mode/1up">ألفاظ الحضارة ومصطلحات الفنون</a> (١٩٨٠م) من مجمع اللغة العربية بالقاهرة لمعنًى قريبٍ في الصناعات.</p></div></article>
 <article><span class="anch" id="internationalize"><span class="anch" id="internationalization"><span class="anch" id="i18n"><h2><a dir="ltr" href="#internationalize">internationalize, internationalization (i18n)</a></h2></span></span></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>تدويل.</td></tr><tr class=""><th scope="row">الفعل</th><td>دَوَّل يُدَوِّل تدويلًا، والأمر: دَوِّل، والمفعول: دُوِّل يُدَوَّل فهو مُدَوَّل.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="#localize">localize, localization (l10n)</a></li>
@@ -108,6 +123,10 @@ hide:
 <article><span class="anch" id="reference"><h2><a dir="ltr" href="#reference">reference</a></h2></span>
 <table class="gl-def"><tbody><tr class="gl-full"><td colspan="2">⸨في البرمجة⸩ مُحِيل (ج: مُحِيلَات).</td></tr></tbody></table><div class="gl-note"><p>كلمة reference في سياق الكتب تعني الكتاب الذي نرجع إليه للبحث عن معلومة، فترجمته إلى «مرجع» عندئذٍ صحيحة. وهذا يشمل ما يكافئها كالمواقع. لكن في سياق البرمجة، الـreference لا يَرجع إلى شيء، بل يُرجعنا نحن أو يُحيلنا إلى شيء (refer to)، فترجمته إلى «مُحيل» أفضل.</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="#pointer">pointer</a></li>
+</ul></footer></article>
+<article><span class="anch" id="string"><h2><a dir="ltr" href="#string">string</a></h2></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>سلسلة نصية، سلسلة مِحرَفية، أُحروفة [قيد النقاش].</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="candidate.md#character">character (char)</a></li>
 </ul></footer></article>
 <article><span class="anch" id="technology"><h2><a dir="ltr" href="#technology">technology</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>تِقانة (ج: تقانات).</td></tr><tr class=""><th scope="row">صفة</th><td>تِقانيّ، تِقانيّة.</td></tr></tbody></table><div class="gl-note"><p>بكسر التاء مثل «قراءة» و«كتابة». ولأن هذا وزن الأسماء المختصة بفعل معين مثل «<a rel="noreferrer noopener" href="https://wiki.dorar-aliraq.net/lisan-alarab/كمم">كِمامة</a>» و«<a rel="noreferrer noopener" href="https://wiki.dorar-aliraq.net/lisan-alarab/كمد">كِمادة</a>» و«<a rel="noreferrer noopener" href="https://wiki.dorar-aliraq.net/lisan-alarab/وسد">وِسادة</a>».</p>

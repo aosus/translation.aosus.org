@@ -14,10 +14,10 @@ hide:
 <nav class="gl-stages" aria-label="مراحل المعجم">
 <div class="gl-seg">
 <a href="index.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٢</span></span></a>
-<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٠</span></span></a>
+<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٧</span></span></a>
 <a href="experimental.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢١</span></span></a>
 <i class="gl-brk" aria-hidden="true"></i>
-<a href="unstaged.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٠</span></span></a>
+<a href="unstaged.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٣</span></span></a>
 <a href="notes.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">الموارد</span></span></a>
 </div>
 </nav>
@@ -137,7 +137,7 @@ hide:
 <table class="gl-def"><tbody><tr class=""><th scope="row">الصفة</th><td>ثَبِيت، ثَبِيتَة.</td></tr><tr class=""><th scope="row">الاسم</th><td>ثَبِيتِيَّة.</td></tr></tbody></table><div class="gl-note"><p>تعني immutable أن الموصوف لا يتغير ما في داخله،</p>
 <div style="margin: -1em"></div>
 <ul style="list-style-type:'– '">
-<li>فـللـ”immutable strings“ لا يمكن تغيير أي <a href="candidate.md#char">مِحرَف</a> فيها ولا حتى إضافةٌ أو حذفٌ،</li>
+<li>فـللـ”immutable strings“ لا يمكن تغيير أي <a href="candidate.md#character">مِحرَف</a> فيها ولا حتى إضافةٌ أو حذفٌ،</li>
 <li>و”immutable objects“ لا يمكن تغيير حالتها الداخلية،</li>
 <li>و”immutable arrays“ لا يمكن تغيير عدد عناصرها ولا قِيَمها،</li>
 <li>و”immutable Linux distribution“ لا يمكن تغيير شيء في جذرها.</li>

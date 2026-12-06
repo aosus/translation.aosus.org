@@ -14,10 +14,10 @@ hide:
 <nav class="gl-stages" aria-label="مراحل المعجم">
 <div class="gl-seg">
 <a href="index.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٢</span></span></a>
-<a href="candidate.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٠</span></span></a>
+<a href="candidate.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٧</span></span></a>
 <a href="experimental.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢١</span></span></a>
 <i class="gl-brk" aria-hidden="true"></i>
-<a href="unstaged.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٠</span></span></a>
+<a href="unstaged.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٣</span></span></a>
 <a href="notes.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">الموارد</span></span></a>
 </div>
 </nav>
@@ -50,16 +50,20 @@ hide:
 <section class="gl-toc" aria-label="فهرس المصطلحات"><h3>0–9 A B C</h3>
   <a href="#application" title="اسم: تطبيق (ج: تطبيقات)." data-spell="">application</a>
   <a href="#architecture" title="⸨في عتاد الحواسيب⸩ معمارية (ج: معماريات)." data-spell="">architecture</a>
+  <a href="#argument" title="⸨في البرمجة⸩ اسم: مُعطى (ج: معطيات)." data-spell="">argument (arg)</a>
   <a href="#array" title="اسم: صَفِيفة (ج: صفائف)." data-spell="">array</a>
   <a href="#banner" title="اسم: لافتة (ج: لافتات)." data-spell="">banner</a>
   <a href="#banner_ad" title="اسم: لافتة إعلانية (ج: لافتات إعلانية)." data-spell="">banner ad</a>
   <a href="#bit" title="اسم: بِت (ج: بتات؛ وهي بلا اختصار لمنع خلطها مع «بايت»)." data-spell="">bit</a>
-  <a href="#char" title="اسم: مِحرَف (ج: مَحارف)." data-spell="">char, character</a>
+  <a href="#character" title="اسم: مِحرَف (ج: مَحارف)." data-spell="">character (char)</a>
+  <a href="#character_encoding" title="اسم: ترميز المَحارِف (ج: ترميزات المحارف)." data-spell="">character encoding</a>
   <a href="#compatible" title="صفة: مُتَوافِق، متوافقة." data-spell="">compatible</a>
   <a href="#connect" title="الاسم: اتصال (ج: اتصالات).  الفعل: اتَّصَل يَتَّصِل اتصالًا فهو مُتَّصِل، والأمر: اتَّصِل." data-spell="">connect, connection</a>
   <a href="#container" title="اسم: حاوِيَة (ج: حاويات)." data-spell="">container</a>
   <a href="#context" title="اسم: سِياق (ج: سياقات)." data-spell="">context</a>
 <h3>D E F G H I J K L M N</h3>
+  <a href="#data" title="اسم: بيانات." data-spell="entry entries graph">data</a>
+  <a href="#decimal" title="صفة: عَشْرِيّ، عَشْرِيّة." data-spell="">decimal (dec)</a>
   <a href="#design" title="الاسم: تصميم (ج: تصميمات).  الفعل: صَمَّم يُصَمِّم تصميمًا فهو مُصَمِّم، والأمر: صَمِّم، والمفعول: صُمِّم يُصمَّم فهو مُصَمَّم." data-spell="">design</a>
   <a href="#develop" title="الاسم: تطوير.  الفعل: طَوَّر يُطَوِّر تطويرًا فهو مُطَوِّر، والأمر: طَوِّر، والمفعول: طُوِّر يُطوَّر فهو مُطَوَّر." data-spell="">develop, development</a>
   <a href="#device" title="اسم: جهاز (ج: أجهزة)." data-spell="">device</a>
@@ -68,6 +72,7 @@ hide:
   <a href="#font" title="اسم: خَطّ (ج: خُطوط)." data-spell="">font</a>
   <a href="#gesture" title="الاسم: إيماءة (ج: إيماءات).  الفعل: أوْمَى يُومي إيماءً، والأمر أوْمِ؛ مثل أوحى." data-spell="">gesture</a>
   <a href="#hard_disk" title="اسم: قرص صَلب (ج: أقراص صَلبة)." data-spell="">hard disk</a>
+  <a href="#information" title="اسم: معلومات." data-spell="">information (info)</a>
   <a href="#kernel" title="اسم: نَواة (ج: أنوية)." data-spell="">kernel</a>
   <a href="#link" title="⸨في الشابكة⸩ رابط (ج: روابط).  ⸨في الاتصالات وفي أنظمة الملفات⸩ وَصلة (ج: وصلات)." data-spell="">link</a>
   <a href="#machine" title="اسم: آلة (ج: آلات)." data-spell="">machine</a>
@@ -75,7 +80,9 @@ hide:
   <a href="#member" title="اسم: عُضْو (ج: أعضاء)." data-spell="">member</a>
   <a href="#menu" title="اسم: قائمة (ج: قوائم)." data-spell="">menu</a>
 <h3>O P Q R S T U V W X Y Z</h3>
+  <a href="#octal" title="صفة: ثُمانِيّ، ثُمانِيّة." data-spell="">octal (oct)</a>
   <a href="#option" title="اسم: خيار (ج: خيارات)." data-spell="">option</a>
+  <a href="#parameter" title="اسم: وَسيط (ج: وُسطاء)." data-spell="">parameter (param)</a>
   <a href="#preference" title="اسم: تفضيل (ج: تفضيلات)." data-spell="">preference</a>
   <a href="#property" title="اسم: خَصِيصة (ج: خصائص)." data-spell="properties">property</a>
   <a href="#quality" title="اسم: جَوْدة." data-spell="">quality</a>
@@ -93,9 +100,23 @@ hide:
 <div class="gl-terms" id="gl-terms"><article><span class="anch" id="application"><h2><a dir="ltr" href="#application">application</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>تطبيق (ج: تطبيقات).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="index.md#program">program</a></li>
+  <li><a dir="ltr" href="unstaged.md#form">form</a></li>
 </ul></footer></article>
 <article><span class="anch" id="architecture"><h2><a dir="ltr" href="#architecture">architecture</a></h2></span>
 <table class="gl-def"><tbody><tr class="gl-full"><td colspan="2">⸨في عتاد الحواسيب⸩ معمارية (ج: معماريات).</td></tr></tbody></table></article>
+<article><span class="anch" id="argument"><span class="anch" id="arg"><h2><a dir="ltr" href="#argument">argument (arg)</a></h2></span></span>
+<table class="gl-def"><tbody><tr class="gl-full"><td colspan="2">⸨في البرمجة⸩ <i class="pos">اسم:</i> مُعطى (ج: معطيات).</td></tr></tbody></table><div class="gl-note"><p>من <a rel="noreferrer noopener" href="https://foldoc.org/argument"><span dir="ltr" style="font-variant:small-caps">foldoc</span></a>:</p>
+<blockquote lang="en">
+(Or "arg") A value or reference passed to a function, procedure, subroutine, command or program, by the caller.
+</blockquote>
+<p>فهي «٩» في التعبير: «تربيع(٩)»، التي تعريفها قد يكون مثل:</p>
+<blockquote>
+دالة تربيع(ن) = ن × ن
+</blockquote>
+<p>أما «ن» نفسها فتسمى <a href="#parameter">الوسيط</a>.</p>
+<p><strong>انتبه:</strong> ”actual argument“ ترادف ”argument“ المجرّدة من الصفة (أي: «معطى»). أما ”formal argument“ فترادف ”<a dir="ltr" href="#parameter">parameter (param)</a>“ («وسيط [الدالة]»). لا تستعمل هذين الاسمين الموصوفين؛ بل قل: «معطى» و«وسيط» مجرّدين من الوصف.</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="#parameter">parameter (param)</a></li>
+</ul></footer></article>
 <article><span class="anch" id="array"><h2><a dir="ltr" href="#array">array</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>صَفِيفة (ج: صفائف).</td></tr></tbody></table><div class="gl-note"><p>لتمييزها عن <a dir="ltr" href="#matrix">matrix</a> مصفوفة، لأن «مصفوفة» أشهر كثيرا بمعنى ”matrix“ في الرياضيات.</p>
 <p>و«الصفيفة» اختيار المعجم السوري، و«الصفيف» الاختيار الثاني في المعجم المصري (واختياره الأول «منظومة»).</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
@@ -109,10 +130,18 @@ hide:
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>بِت (ج: بتات؛ وهي بلا اختصار لمنع خلطها مع «بايت»).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="experimental.md#byte">byte</a></li>
 </ul></footer></article>
-<article><span class="anch" id="char"><span class="anch" id="character"><h2><a dir="ltr" href="#char">char, character</a></h2></span></span>
+<article><span class="anch" id="character"><span class="anch" id="char"><h2><a dir="ltr" href="#character">character (char)</a></h2></span></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>مِحرَف (ج: مَحارف).</td></tr></tbody></table><div class="gl-note"><p>وهو وَحدة في الحواسيب تمثّل حرفًا أو رقْمًا أو رمزًا أو مسافةً أو أمر تنسيق أو أمر تحكم. (والأخيرة تسمى «محارف التحكم» ”control characters“، وأشهرها مِحرف فصل الأسطر <code dir="ltr">U+0A LINE FEED</code>.) ويصل طول المِحرف الواحد إلى ٢١ بتًّا (يونيكود). وتصاغ المحارف في <a href="experimental.md#byte">أثامين</a> (بايتات) بطرائق عدة، أشهرها صيغة UTF-8 ثم UTF-16.</p>
 <p>والِمحرَف <code dir="ltr">char</code> في بعض الأنظمة واللغات مثل لغة سي (C)، هو الأثمون (البايت) بالضبط بلا زيادة؛ فهذا الاسم عُرف وانتشر قبل يونيكود بنحو عقدين، فكان المحرف وقتئذٍ أثمونًا واحدًا فحسب.</p>
-<p>و«المِحرَف» (بكسر الميم) اختيار معجم المعلوماتية السوري واختيار المعجم الموحد لتقانة المعلومات.</p></div></article>
+<p>و«المِحرَف» (بكسر الميم) اختيار معجم المعلوماتية السوري واختيار المعجم الموحد لتقانة المعلومات.</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="#character_encoding">character encoding</a></li>
+  <li><a dir="ltr" href="unstaged.md#string">string</a></li>
+</ul></footer></article>
+<article><span class="anch" id="character_encoding"><h2><a dir="ltr" href="#character_encoding">character encoding</a></h2></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>ترميز المَحارِف (ج: ترميزات المحارف).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="#character">character (char)</a></li>
+  <li><a dir="ltr" href="unstaged.md#string">string</a></li>
+</ul></footer></article>
 <article><span class="anch" id="compatible"><h2><a dir="ltr" href="#compatible">compatible</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">صفة</th><td>مُتَوافِق، متوافقة.</td></tr></tbody></table></article>
 <article><span class="anch" id="connect"><span class="anch" id="connection"><h2><a dir="ltr" href="#connect">connect, connection</a></h2></span></span>
@@ -121,6 +150,19 @@ hide:
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>حاوِيَة (ج: حاويات).</td></tr></tbody></table></article>
 <article><span class="anch" id="context"><h2><a dir="ltr" href="#context">context</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>سِياق (ج: سياقات).</td></tr></tbody></table></article>
+<article><span class="anch" id="data"><h2><a dir="ltr" href="#data">data</a></h2></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>بيانات.</td></tr></tbody></table><div class="gl-note"><p>«البَيان: ما بُيِّنَ به الشيءُ من الدلالة وغيرِها» (لسان العرب). فهو ما بان (ظهر) لنا من الدلائل. واصطُلح على استعمال هذه الكلمة - التي بمعنى «ما ظهر من الدلائل» - لتعني «ما نستنبط منه [المعلومات]». واصطُلح على تسمية ما نستنبطه بـ«المعلومات».</p>
+<p>فالبيانات لغةً هي ما أُظهر من الدلائل، واصطلاحًا هي الدلائل التي نستنبط منها.</p>
+<p>ولا التباس في ترجمة ”data“ بـ«بيانات»، فمادة ”entry“ تترجم بشيء من الجذر د/خ/ل، مثل ”entries“ = «مُدخَلات»، ومادة graph تترجم بشيء من جذر خ/ط/ط أو من ر/س/م، فتكون ”<a rel="noreferrer noopener" href="https://ar.wikipedia.org/wiki/نظرية_البيان#التسمية">graph theory</a>“ بـ«نظرية المخططات» أو «نظرية الرسوم» أو «نظرية البيان» (نسبةً إلى «الرسم البياني» = ”graph“).</p>
+<p>ولا تناسب «معطيات» لالتباسها مع ”<a rel="noreferrer noopener" href="https://en.wiktionary.org/wiki/given#Noun">givens</a>“ («معطيات [مسألة]»، «المفترَضات») ومع ”<a href="#argument">arguments</a>“ («المعطيات»، القيم المعطاة لدالة).</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="#information">information (info)</a></li>
+</ul></footer></article>
+<article><span class="anch" id="decimal"><span class="anch" id="dec"><h2><a dir="ltr" href="#decimal">decimal (dec)</a></h2></span></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">صفة</th><td>عَشْرِيّ، عَشْرِيّة.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="unstaged.md#binary">binary</a></li>
+  <li><a dir="ltr" href="#octal">octal (oct)</a></li>
+  <li><a dir="ltr" href="unstaged.md#hexadecimal">hexadecimal (hex)</a></li>
+</ul></footer></article>
 <article><span class="anch" id="design"><h2><a dir="ltr" href="#design">design</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>تصميم (ج: تصميمات).</td></tr><tr class=""><th scope="row">الفعل</th><td>صَمَّم يُصَمِّم تصميمًا فهو مُصَمِّم، والأمر: صَمِّم، والمفعول: صُمِّم يُصمَّم فهو مُصَمَّم.</td></tr></tbody></table></article>
 <article><span class="anch" id="develop"><span class="anch" id="development"><h2><a dir="ltr" href="#develop">develop, development</a></h2></span></span>
@@ -139,6 +181,10 @@ hide:
 <table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>إيماءة (ج: إيماءات).</td></tr><tr class=""><th scope="row">الفعل</th><td>أوْمَى يُومي إيماءً، والأمر أوْمِ؛ مثل أوحى.</td></tr></tbody></table></article>
 <article><span class="anch" id="hard_disk"><h2><a dir="ltr" href="#hard_disk">hard disk</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>قرص صَلب (ج: أقراص صَلبة).</td></tr></tbody></table></article>
+<article><span class="anch" id="information"><span class="anch" id="info"><h2><a dir="ltr" href="#information">information (info)</a></h2></span></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>معلومات.</td></tr></tbody></table><div class="gl-note"><p>هي ما يُستنبط من <a href="#data">البيانات</a>.</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="#data">data</a></li>
+</ul></footer></article>
 <article><span class="anch" id="kernel"><h2><a dir="ltr" href="#kernel">kernel</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>نَواة (ج: أنوية).</td></tr></tbody></table></article>
 <article><span class="anch" id="link"><h2><a dir="ltr" href="#link">link</a></h2></span>
@@ -153,10 +199,30 @@ hide:
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>عُضْو (ج: أعضاء).</td></tr></tbody></table></article>
 <article><span class="anch" id="menu"><h2><a dir="ltr" href="#menu">menu</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>قائمة (ج: قوائم).</td></tr></tbody></table></article>
+<article><span class="anch" id="octal"><span class="anch" id="oct"><h2><a dir="ltr" href="#octal">octal (oct)</a></h2></span></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">صفة</th><td>ثُمانِيّ، ثُمانِيّة.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="index.md#octet">octet</a></li>
+  <li><a dir="ltr" href="unstaged.md#binary">binary</a></li>
+  <li><a dir="ltr" href="#decimal">decimal (dec)</a></li>
+  <li><a dir="ltr" href="unstaged.md#hexadecimal">hexadecimal (hex)</a></li>
+</ul></footer></article>
 <article><span class="anch" id="option"><h2><a dir="ltr" href="#option">option</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>خيار (ج: خيارات).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="#preference">preference</a></li>
   <li><a dir="ltr" href="#setting">setting</a></li>
+</ul></footer></article>
+<article><span class="anch" id="parameter"><span class="anch" id="param"><h2><a dir="ltr" href="#parameter">parameter (param)</a></h2></span></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>وَسيط (ج: وُسطاء).</td></tr></tbody></table><div class="gl-note"><p>من <a rel="noreferrer noopener" href="https://foldoc.org/parameter"><span dir="ltr" style="font-variant:small-caps">foldoc</span></a>:</p>
+<blockquote lang="en">
+A name in a function or subroutine definition that is replaced by, or bound to, the corresponding actual argument when the function or subroutine is called. In many languages formal arguments behave like local variables which get initialised on entry.
+</blockquote>
+<p>فهي «ن» في تعريف دالة مثل:</p>
+<blockquote>
+دالة تربيع(ن) = ن × ن
+</blockquote>
+<p>وإذا استعملناها في تعبير مثل «تربيع(٩)»، فإن «٩» تسمى <a href="#argument">المعطى</a>.</p>
+<p><strong>انتبه:</strong> ”formal argument“ ترادف ”<a dir="ltr" href="#parameter">parameter (param)</a>“ («وسيط [الدالة]»). أما ”actual argument“ فترادف ”argument“ المجرّدة من الصفة (أي: «معطى»). لا تستعمل هذين الاسمين الموصوفين؛ بل قل: «وسيط» و«معطى» مجرّدين من الوصف.</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="#argument">argument (arg)</a></li>
 </ul></footer></article>
 <article><span class="anch" id="preference"><h2><a dir="ltr" href="#preference">preference</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>تفضيل (ج: تفضيلات).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
