@@ -13,9 +13,9 @@ hide:
 
 <nav class="gl-stages" aria-label="مراحل المعجم">
 <div class="gl-seg">
-<a href="index.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٤</span></span></a>
-<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٣٩</span></span></a>
-<a href="experimental.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢٠</span></span></a>
+<a href="index.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٢</span></span></a>
+<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٠</span></span></a>
+<a href="experimental.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢١</span></span></a>
 <i class="gl-brk" aria-hidden="true"></i>
 <a href="unstaged.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٠</span></span></a>
 <a href="notes.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">الموارد</span></span></a>
@@ -57,11 +57,9 @@ hide:
   <a href="#backup" title="صفة: احتياطيّ، احتياطيّة.  اسم: نسخة احتياطية (ج: نُسَخ احتياطية).  فعل: نَسَخ احتياطيًّا ينسخ نسخًا فهو ناسِخٌ احتياطيًّا، والأمر: انسخ احتياطيًّا، والمفعول: نُسخ احتياطيًّا يُنسَخ فهو منسوخٌ احتياطيًّا." data-spell="back_up back-up backed_up backing_up">backup</a>
   <a href="#badge" title="اسم: شارة (ج: شارات)." data-spell="">badge</a>
   <a href="#binary_search" title="الاسم: بحث تنصيفي.  الفعل: بَحَثَ تنصيفيًّا يبحَث بحثًا تنصيفيًّا فهو باحثٌ تنصيفيًّا، والأمر: ابحث تنصيفيًّا، والمفعول: بُحث عنه تنصيفيًّا يُبحث فهو مبحوثٌ عنه تنصيفيًّا." data-spell="half-interval_search logarithmic_search binary_chop bisection_method interval_halving_method dichotomy_method">binary search</a>
-  <a href="#bit" title="اسم: بِت (ج: بتات؛ وهي بلا اختصار لمنع خلطها مع «بايت»)." data-spell="">bit</a>
   <a href="#blur" title="الاسم: تضبيب.  الفعل: ضَبَّب يُضَبِّب تضبيبًا، والأمر: ضَبِّب، والمفعول: ضُبِّب يُضَبَّب فهو مُضَبَّب." data-spell="">blur</a>
   <a href="#browse" title="اسم الآلة: مُتَصَفِّح (ج: متصفحات).  الفعل: تصَفَّح يَتَصَفَّح تَصَفُّحًا، فهو مُتَصَفِّح، والأمر: تَصَفَّح، والمفعول: تُصُفِّح يُتَصَفَّح، فهو مُتَصَفَّح." data-spell="">browse, browser</a>
   <a href="#button" title="اسم: زِرّ (ج: أزرار)." data-spell="">button</a>
-  <a href="#byte" title="اسم: أُثمون (ج: أثامين؛ اختصارها: أث)." data-spell="">byte</a>
 <h3>C</h3>
   <a href="#central_processing_unit" title="اسم: مُعالِج (ج: معالجات)، معالج مركزي (ج: معالجات مركزية)." data-spell="">central processing unit (CPU)</a>
   <a href="#check_in" title="⸨في أنظمة إدارة النسخ⸩  الاسم: إيداع (ج: إيداعات).  الفعل: أَوْدَع يُودِع إيداعًا فهو مُودِع، والأمر أَوْدِع، والمفعول: أُودِع يُودَع فهو مُودَع." data-spell="">check in</a>
@@ -247,10 +245,6 @@ hide:
 <article><span class="anch" id="binary_search"><h2><a dir="ltr" href="#binary_search">binary search</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>بحث تنصيفي.</td></tr><tr class=""><th scope="row">الفعل</th><td>بَحَثَ تنصيفيًّا يبحَث بحثًا تنصيفيًّا فهو باحثٌ تنصيفيًّا، والأمر: ابحث تنصيفيًّا، والمفعول: بُحث عنه تنصيفيًّا يُبحث فهو مبحوثٌ عنه تنصيفيًّا.</td></tr></tbody></table><div class="gl-note"><p>يُستعمل للبحث في بيانات متقطعة (discrete)، ويسمى بأسماء أشهرها: ”<a rel="noreferrer noopener" href="https://en.wikipedia.org/wiki/Binary_search">binary search</a>“ و”half-interval search“ و”logarithmic search“ و”binary chop“.</p>
 <p>وعند البحث عن جذور دالة متصلة (continuous) فإنه يسمى ”<a rel="noreferrer noopener" href="https://en.wikipedia.org/wiki/Bisection_method">bisection method</a>“ و”interval halving method“ و”dichotomy method“ بل و”binary search method“ كذلك.</p></div></article>
-<article><span class="anch" id="bit"><h2><a dir="ltr" href="#bit">bit</a></h2></span>
-<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>بِت (ج: بتات؛ وهي بلا اختصار لمنع خلطها مع «بايت»).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
-  <li><a dir="ltr" href="#byte">byte</a></li>
-</ul></footer></article>
 <article><span class="anch" id="blur"><h2><a dir="ltr" href="#blur">blur</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>تضبيب.</td></tr><tr class=""><th scope="row">الفعل</th><td>ضَبَّب يُضَبِّب تضبيبًا، والأمر: ضَبِّب، والمفعول: ضُبِّب يُضَبَّب فهو مُضَبَّب.</td></tr></tbody></table><div class="gl-note"><p>للاسم والفعل بدائل عربية عديدة، بعضها دقيق وبعضها بعيد قليلا أو كثيرا. من ذلك «ضبابية» و«غشاوة» و«تمويه» و«طمس».</p>
 <p>أدق لفظ عربي هو التضبيب، من الضباب. وهو لفظ مستعمل ومفهوم بهذا المعنى، بل إن <a rel="noreferrer noopener" href="https://wiki.dorar-aliraq.net/lisan-alarab/ضبب">لسان العرب</a> يشرحه بمعنى ”blur“ بالضبط:</p>
@@ -263,12 +257,6 @@ hide:
 <article><span class="anch" id="button"><h2><a dir="ltr" href="#button">button</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>زِرّ (ج: أزرار).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="#key">key</a></li>
-</ul></footer></article>
-<article><span class="anch" id="byte"><h2><a dir="ltr" href="#byte">byte</a></h2></span>
-<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>أُثمون (ج: أثامين؛ اختصارها: أث).</td></tr></tbody></table><div class="gl-note"><p>عدد من لغات العالم تقول «أثمون» أو ما في معناها، أشهرها الفرنسية octet، وهي مشهورة في الإنجليزية كذلك، خصوصا في شبكات الحواسيب. والأثمون مثل الأسبوع الذي هو «وحدة من سبعة أجزاء».</p>
-<p>ويقول معجم مصطلحات المعلوماتية السوري «ثُمانيّة»، مثل «رباعية»، لكن هذه قد تختلط مع octal (مثل ترجمتهم ”bytecode“ إلى «رماز ثمانيّ»)، إضافةً إلى اتحاد رسمها مع العدد المجرد «ثمانية».</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
-  <li><a dir="ltr" href="#bit">bit</a></li>
-  <li><a dir="ltr" href="#octet">octet</a></li>
 </ul></footer></article>
 <article><span class="anch" id="central_processing_unit"><span class="anch" id="CPU"><span class="anch" id="cpu"><h2><a dir="ltr" href="#central_processing_unit">central processing unit (CPU)</a></h2></span></span></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>مُعالِج (ج: معالجات)، معالج مركزي (ج: معالجات مركزية).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
@@ -588,8 +576,8 @@ A general state, usually used with an adjective describing the state. Use of the
 <article><span class="anch" id="octet"><h2><a dir="ltr" href="#octet">octet</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>أُثمون (ج: أثامين؛ اختصارها: أث).</td></tr></tbody></table><div class="gl-note"><p>عدد من لغات العالم تقول «أثمون» أو ما في معناها، أشهرها الفرنسية octet، وهي مشهورة في الإنجليزية كذلك، خصوصا في شبكات الحواسيب. والأثمون مثل الأسبوع الذي هو «وحدة من سبعة أجزاء».</p>
 <p>ويقول معجم مصطلحات المعلوماتية السوري «ثُمانيّة»، مثل «رباعية»، لكن هذه قد تختلط مع octal (مثل ترجمتهم ”bytecode“ إلى «رماز ثمانيّ»)، إضافةً إلى اتحاد رسمها مع العدد المجرد «ثمانية».</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
-  <li><a dir="ltr" href="#bit">bit</a></li>
-  <li><a dir="ltr" href="#byte">byte</a></li>
+  <li><a dir="ltr" href="candidate.md#bit">bit</a></li>
+  <li><a dir="ltr" href="experimental.md#byte">byte</a></li>
 </ul></footer></article>
 <article><span class="anch" id="odd"><h2><a dir="ltr" href="#odd">odd</a></h2></span>
 <table class="gl-def"><tbody><tr class="gl-full"><td colspan="2">⸨للأعداد⸩ <i class="pos">صفة:</i> فَرديّ، فردية.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
@@ -683,7 +671,7 @@ A general state, usually used with an adjective describing the state. Use of the
 <article><span class="anch" id="qubit"><h2><a dir="ltr" href="#qubit">qubit</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>كيوبت (ج: كيوبتات)، وحدة كمومية.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="#quantum">quantum</a></li>
-  <li><a dir="ltr" href="#bit">bit</a></li>
+  <li><a dir="ltr" href="candidate.md#bit">bit</a></li>
 </ul></footer></article>
 <article><span class="anch" id="rename"><h2><a dir="ltr" href="#rename">rename</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>تغيير اسم (ج: تغييرات أسماء).</td></tr><tr class=""><th scope="row">الفعل</th><td>غَيَّر الاسمَ يُغَيِّره تغييرًا فهو مُغَيِّر، والأمر: غَيِّر الاسمَ، والمفعول: غُيِّر الاسمُ يُغيَّر فهو مُغَيَّر.</td></tr></tbody></table></article>

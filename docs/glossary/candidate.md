@@ -13,9 +13,9 @@ hide:
 
 <nav class="gl-stages" aria-label="مراحل المعجم">
 <div class="gl-seg">
-<a href="index.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٤</span></span></a>
-<a href="candidate.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٣٩</span></span></a>
-<a href="experimental.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢٠</span></span></a>
+<a href="index.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٢</span></span></a>
+<a href="candidate.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٠</span></span></a>
+<a href="experimental.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢١</span></span></a>
 <i class="gl-brk" aria-hidden="true"></i>
 <a href="unstaged.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٠</span></span></a>
 <a href="notes.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">الموارد</span></span></a>
@@ -53,6 +53,7 @@ hide:
   <a href="#array" title="اسم: صَفِيفة (ج: صفائف)." data-spell="">array</a>
   <a href="#banner" title="اسم: لافتة (ج: لافتات)." data-spell="">banner</a>
   <a href="#banner_ad" title="اسم: لافتة إعلانية (ج: لافتات إعلانية)." data-spell="">banner ad</a>
+  <a href="#bit" title="اسم: بِت (ج: بتات؛ وهي بلا اختصار لمنع خلطها مع «بايت»)." data-spell="">bit</a>
   <a href="#char" title="اسم: مِحرَف (ج: مَحارف)." data-spell="">char, character</a>
   <a href="#compatible" title="صفة: مُتَوافِق، متوافقة." data-spell="">compatible</a>
   <a href="#connect" title="الاسم: اتصال (ج: اتصالات).  الفعل: اتَّصَل يَتَّصِل اتصالًا فهو مُتَّصِل، والأمر: اتَّصِل." data-spell="">connect, connection</a>
@@ -104,8 +105,12 @@ hide:
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>لافتة (ج: لافتات).</td></tr></tbody></table></article>
 <article><span class="anch" id="banner_ad"><h2><a dir="ltr" href="#banner_ad">banner ad</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>لافتة إعلانية (ج: لافتات إعلانية).</td></tr></tbody></table></article>
+<article><span class="anch" id="bit"><h2><a dir="ltr" href="#bit">bit</a></h2></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>بِت (ج: بتات؛ وهي بلا اختصار لمنع خلطها مع «بايت»).</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="experimental.md#byte">byte</a></li>
+</ul></footer></article>
 <article><span class="anch" id="char"><span class="anch" id="character"><h2><a dir="ltr" href="#char">char, character</a></h2></span></span>
-<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>مِحرَف (ج: مَحارف).</td></tr></tbody></table><div class="gl-note"><p>وهو وَحدة في الحواسيب تمثّل حرفًا أو رقْمًا أو رمزًا أو مسافةً أو أمر تنسيق أو أمر تحكم. (والأخيرة تسمى «محارف التحكم» ”control characters“، وأشهرها مِحرف فصل الأسطر <code dir="ltr">U+0A LINE FEED</code>.) ويصل طول المِحرف الواحد إلى ٢١ بتًّا (يونيكود). وتصاغ المحارف في <a href="index.md#byte">أثامين</a> (بايتات) بطرائق عدة، أشهرها صيغة UTF-8 ثم UTF-16.</p>
+<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>مِحرَف (ج: مَحارف).</td></tr></tbody></table><div class="gl-note"><p>وهو وَحدة في الحواسيب تمثّل حرفًا أو رقْمًا أو رمزًا أو مسافةً أو أمر تنسيق أو أمر تحكم. (والأخيرة تسمى «محارف التحكم» ”control characters“، وأشهرها مِحرف فصل الأسطر <code dir="ltr">U+0A LINE FEED</code>.) ويصل طول المِحرف الواحد إلى ٢١ بتًّا (يونيكود). وتصاغ المحارف في <a href="experimental.md#byte">أثامين</a> (بايتات) بطرائق عدة، أشهرها صيغة UTF-8 ثم UTF-16.</p>
 <p>والِمحرَف <code dir="ltr">char</code> في بعض الأنظمة واللغات مثل لغة سي (C)، هو الأثمون (البايت) بالضبط بلا زيادة؛ فهذا الاسم عُرف وانتشر قبل يونيكود بنحو عقدين، فكان المحرف وقتئذٍ أثمونًا واحدًا فحسب.</p>
 <p>و«المِحرَف» (بكسر الميم) اختيار معجم المعلوماتية السوري واختيار المعجم الموحد لتقانة المعلومات.</p></div></article>
 <article><span class="anch" id="compatible"><h2><a dir="ltr" href="#compatible">compatible</a></h2></span>

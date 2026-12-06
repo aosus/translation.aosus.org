@@ -13,9 +13,9 @@ hide:
 
 <nav class="gl-stages" aria-label="مراحل المعجم">
 <div class="gl-seg">
-<a href="index.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٤</span></span></a>
-<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٣٩</span></span></a>
-<a href="experimental.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢٠</span></span></a>
+<a href="index.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المتفق عليها</span><span class="gl-n">١١٢</span></span></a>
+<a href="candidate.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المرشحة للاتفاق</span><span class="gl-n">٤٠</span></span></a>
+<a href="experimental.md" data-gl-stage aria-current=page><span class="gl-stage-pill"><span class="gl-l">التجريبية</span><span class="gl-n">٢١</span></span></a>
 <i class="gl-brk" aria-hidden="true"></i>
 <a href="unstaged.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">المؤجلة</span><span class="gl-n">١٠</span></span></a>
 <a href="notes.md" data-gl-stage><span class="gl-stage-pill"><span class="gl-l">الموارد</span></span></a>
@@ -53,6 +53,7 @@ hide:
   <a href="#artificial" title="صفة: مَصْنُوع أو مُصْطَنَع." data-spell="">artificial</a>
   <a href="#artificial_intelligence" title="اسم: ذكاء مصطَنع." data-spell="">artificial intelligence (AI)</a>
   <a href="#beta" title="⸨في إصدارات البرمجيات⸩  الصفة: تجريبي.  الاسم: إصدارة تجريبية، نسخة تجريبية، إصدار تجريبي." data-spell="">beta</a>
+  <a href="#byte" title="اسم: أُثمون (ج: أثامين؛ اختصارها: أث)، بَيْتَة (ج: بَيتات؛ اختصارها: ب)." data-spell="">byte</a>
   <a href="#chat" title="الاسم: مُحَادَثَة (ج: مُحَادَثَات).  الفعل المتعدي: حادَث [أحدًا] يُحادِث محادَثَة، والأمر: حادِث، والمفعول: حودِثَ يُحادَث فهو مُحادَث.  فعل المشاركة: تَحادَث [مع أحدٍ] يَتحادَث تَحادُثًا، والأمر: تَحادَث." data-spell="">chat</a>
   <a href="#contribute" title="الاسم: مساهمة (ج: مساهمات).  الفعل: سَاهَم يُساهِم مُساهَمةً فهو مُساهِم، والأمر: ساهِم، والمفعول: سوهِم يُساهَم فهو مُساهَم." data-spell="">contribute, contribution</a>
   <a href="#convenient" title="الصفة: مُريح، مُريحة.  الاسم: وسيلة راحة (ج: وسائل راحة)." data-spell="">convenient, convenience</a>
@@ -103,6 +104,13 @@ hide:
 <table class="gl-def"><tbody><tr class="gl-full"><td colspan="2">⸨في إصدارات البرمجيات⸩</td></tr><tr class=""><th scope="row">الصفة</th><td>تجريبي.</td></tr><tr class=""><th scope="row">الاسم</th><td>إصدارة تجريبية، نسخة تجريبية، إصدار تجريبي.</td></tr></tbody></table><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
   <li><a dir="ltr" href="#alpha">alpha</a></li>
   <li><a dir="ltr" href="index.md#stable">stable</a></li>
+</ul></footer></article>
+<article><span class="anch" id="byte"><h2><a dir="ltr" href="#byte">byte</a></h2></span>
+<table class="gl-def"><tbody><tr class=""><th scope="row">اسم</th><td>أُثمون (ج: أثامين؛ اختصارها: أث)، بَيْتَة (ج: بَيتات؛ اختصارها: ب).</td></tr></tbody></table><div class="gl-note"><p>عدد من لغات العالم تقول «أثمون» أو ما في معناها، أشهرها الفرنسية ”octet“ التي تستعمل هذا اللفظ لكل ما يستعمل فيه ”byte“ و”octet“ في الإنجليزية وغيرها. و”octet“ مشهورة في الإنجليزية كذلك، خصوصا في شبكات الحواسيب. و«الأثمون» مثل «الأسبوع» الذي هو «وحدة من سبعة أجزاء».</p>
+<p>و«الأثمون» اختيار معجم <a rel="noreferrer noopener" href="https://archive.org/details/physics-dic/page/325/mode/1up">مصطلحات الفيزياء</a> السوري في ”octet“. أما معجم <a rel="noreferrer noopener" href="https://scs.org.sy/scs/qamous/search?q=scs/qamous/showterm/415">مصطلحات المعلوماتية</a> السوري فاختار «ثُمانيّة»، مثل «رباعية»، لكن هذه قد تختلط مع octal (مثل <a rel="noreferrer noopener" href="https://scs.org.sy/scs/qamous/search?q=scs/qamous/showterm/5523">ترجمتهم</a> ”bytecode“ بـ«رماز ثمانيّ»)، إضافةً إلى اتحاد رسمها مع العدد المجرد «ثمانية».</p>
+<p>والتعريب «بَيْتَة» في معجم <a rel="noreferrer noopener" href="https://archive.org/details/BAL2008ENAR/page/176/mode/1up">المورد الحديث</a>. ولا يصح «بايت» (بالألف أو بغيرها) لأن فيه صوتًا غير عربي هو الباء المفخمة.</p></div><footer class="gl-rel"><p class="seealso">انظر:</p><ul>
+  <li><a dir="ltr" href="candidate.md#bit">bit</a></li>
+  <li><a dir="ltr" href="index.md#octet">octet</a></li>
 </ul></footer></article>
 <article><span class="anch" id="chat"><h2><a dir="ltr" href="#chat">chat</a></h2></span>
 <table class="gl-def"><tbody><tr class=""><th scope="row">الاسم</th><td>مُحَادَثَة (ج: مُحَادَثَات).</td></tr><tr class=""><th scope="row">الفعل المتعدي</th><td>حادَث [أحدًا] يُحادِث محادَثَة، والأمر: حادِث، والمفعول: حودِثَ يُحادَث فهو مُحادَث.</td></tr><tr class=""><th scope="row">فعل المشاركة</th><td>تَحادَث [مع أحدٍ] يَتحادَث تَحادُثًا، والأمر: تَحادَث.</td></tr></tbody></table><div class="gl-note"><p>أما كلمة «دردشة»، فأقدم معجم يذكرها هو معجم تاج العروس (لمرتضى الزَّبيدي، ت: ١٢٠٥هـ/١٧٩٠م):</p>
